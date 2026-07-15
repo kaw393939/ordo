@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% from "macros/ui.html" import public_hero, icon %}
+
+{% block title %}{{ page.title }} | {{ site.name }}{% endblock %}
+{% block description %}{{ page.description }}{% endblock %}
+{% block keywords %}{{ page.keywords }}{% endblock %}
+
+{% block content %}
+<div class="services-page">
+    {% set service_stats = [
+        {"number": "Free", "label": "First strategy"},
+        {"number": "Local", "label": "Pittsburgh pilot"},
+        {"number": "Records", "label": "Executor-ready"}
+    ] %}
+    {{ public_hero(page, stats=service_stats) }}
+
+    <section class="section-spacing">
+        <div class="container">
+            <div class="content-page public-content">
+                {{ content | safe }}
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}

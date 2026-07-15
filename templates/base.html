@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+{% from "macros/ui.html" import icon %}
+<html lang="{{ site.language }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Primary Meta Tags -->
+    <title>{{ page.title }}</title>
+    <meta name="title" content="{{ page.title }}">
+    <meta name="description" content="{{ page.description }}">
+    <meta name="keywords" content="{{ site.keywords | join(', ') }}">
+
+    <!-- Geo Tags -->
+    <meta name="geo.region" content="US-PA">
+    <meta name="geo.placename" content="{{ site.location.city }}">
+    <meta name="geo.position" content="{{ site.location.coordinates.latitude }};{{ site.location.coordinates.longitude }}">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="{{ page.seo.og_type | default('website') }}">
+    {% set canonical_path = page.seo.canonical | default('/') %}
+    {% set robots_directive = page.seo.robots | default('index, follow') %}
+    <meta property="og:url" content="{{ site.url }}{{ canonical_path }}">
+    <meta property="og:title" content="{{ page.title }}">
+    <meta property="og:description" content="{{ page.description }}">
+    <meta property="og:image" content="{{ page.seo.og_image | default(site.url ~ '/images/social/og-image.jpg') }}">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:locale:alternate" content="en_US">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="{{ page.seo.twitter_card | default('summary_large_image') }}">
+    <meta property="twitter:url" content="{{ site.url }}{{ canonical_path }}">
+    <meta property="twitter:title" content="{{ page.title }}">
+    <meta property="twitter:description" content="{{ page.description }}">
+    <meta property="twitter:image" content="{{ page.seo.twitter_image | default(site.url ~ '/images/social/twitter-card.jpg') }}">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="{{ site.url }}{{ canonical_path }}">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="images/logos/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="images/logos/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="images/logos/apple-touch-icon.png">
+
+    <!-- Robots -->
+    <meta name="robots" content="{{ robots_directive }}">
+    <meta name="googlebot" content="{{ robots_directive }}">
+
+    <!-- Resource Hints for Performance -->
+    {% set stylesheet_name = 'styles.css' %}
+    <link rel="preload" href="{{ stylesheet_name }}?v={{ asset_version }}" as="style">
+    {% if page.hero and page.hero.image %}
+    <link rel="preload" href="{{ page.hero.image }}" as="image">
+    {% endif %}
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="{{ stylesheet_name }}?v={{ asset_version }}">
+
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
+
+    <!-- Structured Data - Local Business -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "LocalBusiness",
+      "name": "{{ site.title }}",
+      "description": "{{ site.description }}",
+      "url": "{{ site.url }}",
+      "email": "{{ site.email }}",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "{{ site.location.city }}",
+        "addressRegion": "{{ site.location.region }}",
+        "addressCountry": "US"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": "{{ site.location.coordinates.latitude }}",
+        "longitude": "{{ site.location.coordinates.longitude }}"
+      },
+      "areaServed": {
+        "@type": "GeoCircle",
+        "geoMidpoint": {
+          "@type": "GeoCoordinates",
+          "latitude": "{{ site.location.coordinates.latitude }}",
+          "longitude": "{{ site.location.coordinates.longitude }}"
+        },
+        "geoRadius": "50000"
+      },
+      "priceRange": "Varies by approved scope",
+      "openingHours": "Mo-Fr 09:00-17:00"
+    }
+    </script>
+</head>
+<body class="page-{{ page.page_id|default('site') }} project-shell-{{ project_shell.id|default('hub') }}"
+      data-project-shell="{{ project_shell.id|default('hub') }}">
+    <!-- Skip to Content Link for Accessibility -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    {# TOP BAR REMOVED - Contact button in nav is sufficient #}
+    {# {% include 'components/top-bar.html' %} #}
+    {% if page.page_id not in ['estate-strategy-report', 'legacy-defenders-home'] and page.layout not in ['mini_brief', 'estate_strategy_report'] %}
+    {% include 'components/header.html' %}
+    {% endif %}
+
+    <!-- Main Content -->
+    <main id="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    {% if page.page_id not in ['estate-strategy-report', 'legacy-defenders-home'] and page.layout not in ['mini_brief', 'estate_strategy_report'] %}
+    {% include 'components/footer.html' %}
+    {% endif %}
+
+    {% include 'components/cookie-consent.html' %}
+
+    {% set suppress_strategy_float = project_shell.id|default('hub') != 'legacy-defenders' or page.page_id in ['legacy-defenders-home', 'estate-strategy-report'] or page.layout in ['mini_brief', 'estate_strategy_report'] %}
+    {% if not suppress_strategy_float %}
+    <a href="legacy-defenders.html?intent=start"
+       class="strategy-float"
+       aria-label="Continue Legacy Defenders strategy chat">
+        {{ icon("fa-comments") }}
+        <span>Continue Legacy Strategy</span>
+    </a>
+    {% endif %}
+
+    {% if features.show_whatsapp_float %}
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/{{ site.whatsapp }}?text=Hi!%20I%20need%20help%20with%20an%20inherited%20home"
+       class="whatsapp-float flex items-center justify-center"
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="Chat on WhatsApp">
+        {{ icon("fa-whatsapp", "fab") }}
+    </a>
+    {% endif %}
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-top" aria-label="Scroll to top">
+        {{ icon("fa-arrow-up") }}
+    </button>
+
+    <script type="module" src="main.js?v={{ asset_version }}"></script>
+</body>
+</html>

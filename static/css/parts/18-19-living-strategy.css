@@ -1,0 +1,673 @@
+﻿/* Living Preliminary Estate Strategy */
+.living-strategy { --living-max: 76rem; }
+
+.living-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 35;
+    display: grid;
+    grid-template-columns: minmax(12rem, auto) minmax(0, 1fr) auto;
+    gap: 1rem;
+    align-items: center;
+    min-height: 4.05rem;
+    padding: 0.62rem clamp(0.9rem, 2vw, 1.5rem);
+    border-bottom: 1px solid var(--site-line);
+    background: rgba(13, 15, 18, 0.95);
+    backdrop-filter: blur(18px);
+}
+
+.living-brand {
+    display: grid;
+    gap: 0.06rem;
+    color: var(--site-text);
+    text-decoration: none;
+}
+
+.living-brand span,
+.living-kicker,
+.living-brief-card span,
+.living-metrics span,
+.living-intake-grid span,
+.living-sequence span,
+.living-path-list span,
+.living-service-grid span,
+.living-photo-grid span,
+.living-record-list span,
+.living-source-grid span {
+    color: var(--site-green);
+    font-size: 0.72rem;
+    font-weight: var(--font-weight-bold);
+    letter-spacing: 0;
+    line-height: 1.1;
+    text-transform: uppercase;
+}
+
+.living-brand strong {
+    color: var(--site-text);
+    font-size: 1.02rem;
+    line-height: 1.08;
+}
+
+.living-status,
+.living-actions,
+.living-primary-row,
+.living-revision-row,
+.living-service-grid article > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.living-status {
+    justify-content: center;
+}
+
+.living-status span {
+    display: inline-flex;
+    gap: 0.42rem;
+    align-items: baseline;
+    min-height: 2rem;
+    padding: 0.34rem 0.62rem;
+    border: 1px solid var(--site-line);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.035);
+}
+
+.living-status small {
+    color: var(--site-muted);
+    font-size: 0.78rem;
+    font-weight: var(--font-weight-semibold);
+}
+
+.living-status b {
+    color: var(--site-text);
+    font-size: 0.82rem;
+    line-height: 1;
+}
+
+.living-actions {
+    justify-content: end;
+}
+
+.living-actions button,
+.living-button,
+.living-primary-row button,
+.living-path-list button,
+.living-revision-row button,
+.living-service-grid button,
+.living-photo-grid button,
+.living-handoff-card button {
+    min-height: 2.28rem;
+    padding: 0.5rem 0.82rem;
+    border: 1px solid var(--site-line-strong);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.045);
+    color: var(--site-text);
+    font: inherit;
+    font-size: 0.88rem;
+    font-weight: var(--font-weight-bold);
+    line-height: 1.1;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.living-button-primary,
+.living-actions button:first-child,
+.living-path-list article.is-selected button {
+    border-color: rgba(102, 214, 187, 0.44);
+    background: rgba(102, 214, 187, 0.14);
+}
+
+.living-actions button:hover,
+.living-button:hover,
+.living-primary-row button:hover,
+.living-path-list button:hover,
+.living-revision-row button:hover,
+.living-service-grid button:hover,
+.living-service-grid a:hover,
+.living-photo-grid button:hover,
+.living-detail-grid a:hover,
+.living-handoff-card button:hover {
+    border-color: rgba(102, 214, 187, 0.5);
+    background: rgba(102, 214, 187, 0.09);
+}
+
+.living-main {
+    width: min(var(--living-max), calc(100vw - clamp(1rem, 5vw, 5rem)));
+    margin: 0 auto;
+    padding: clamp(1.4rem, 3.6vw, 3.4rem) 0 clamp(4rem, 9vw, 7rem);
+}
+
+.living-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(18rem, 0.42fr);
+    gap: clamp(1.2rem, 4vw, 3rem);
+    align-items: center;
+    min-height: min(40rem, calc(100dvh - 4.2rem));
+}
+
+.living-hero-copy {
+    display: grid;
+    gap: 1rem;
+    align-content: center;
+}
+
+.living-hero h1 {
+    max-width: 15ch;
+    margin: 0;
+    color: var(--site-text);
+    font-size: clamp(2.65rem, 5.6vw, 5.4rem);
+    font-weight: var(--font-weight-extrabold);
+    line-height: 0.94;
+    letter-spacing: 0;
+}
+
+.living-answer {
+    max-width: 56rem;
+    margin: 0;
+    color: var(--site-soft);
+    font-size: clamp(1rem, 1.45vw, 1.22rem);
+    line-height: 1.52;
+}
+
+.living-human-note {
+    max-width: 46rem;
+    margin: 0;
+    color: var(--site-green);
+    font-weight: var(--font-weight-bold);
+    line-height: 1.45;
+}
+
+.living-brief-card,
+.living-panel,
+.living-metrics article,
+.living-intake-grid article,
+.living-sequence article,
+.living-runway-card,
+.living-waterfall,
+.living-path-list article,
+.living-option-focus,
+.living-service-grid article,
+.living-photo-grid article,
+.living-record-list article,
+.living-detail-grid a,
+.living-source-grid article,
+.living-handoff-card {
+    border: 1px solid var(--site-line);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.035);
+}
+
+.living-brief-card {
+    display: grid;
+    gap: 0.72rem;
+    padding: 1rem;
+    background: linear-gradient(180deg, rgba(102, 214, 187, 0.08), rgba(255, 255, 255, 0.03));
+}
+
+.living-brief-card strong {
+    color: var(--site-text);
+    font-size: clamp(1.65rem, 3vw, 2.35rem);
+    line-height: 1;
+}
+
+.living-brief-card p {
+    margin: 0;
+    color: var(--site-soft);
+    line-height: 1.4;
+}
+
+.living-brief-card dl {
+    display: grid;
+    gap: 0.52rem;
+    margin: 0;
+}
+
+.living-brief-card div {
+    padding-top: 0.52rem;
+    border-top: 1px solid var(--site-line);
+}
+
+.living-brief-card dt {
+    color: var(--site-muted);
+    font-size: 0.72rem;
+    font-weight: var(--font-weight-bold);
+    text-transform: uppercase;
+}
+
+.living-brief-card dd {
+    margin: 0.1rem 0 0;
+    color: var(--site-text);
+}
+
+.living-metrics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.7rem;
+    margin-top: 1rem;
+}
+
+.living-metrics article {
+    display: grid;
+    gap: 0.35rem;
+    min-height: 7.6rem;
+    padding: 0.95rem;
+}
+
+.living-metrics strong {
+    color: var(--site-text);
+    font-size: clamp(1.55rem, 3vw, 2.2rem);
+    line-height: 1;
+}
+
+.living-metrics .is-good strong {
+    color: var(--site-green);
+}
+
+.living-metrics .is-warning strong,
+.living-metrics .is-risk strong {
+    color: var(--site-coral);
+}
+
+.living-metrics p {
+    margin: 0;
+    color: var(--site-muted);
+    line-height: 1.35;
+}
+
+.living-panel {
+    display: grid;
+    gap: 1rem;
+    margin-top: clamp(1rem, 2.5vw, 1.5rem);
+    padding: clamp(1rem, 2.5vw, 1.35rem);
+    background: rgba(255, 255, 255, 0.026);
+    scroll-margin-top: 5rem;
+}
+
+.living-services-priority {
+    border-color: rgba(102, 214, 187, 0.24);
+    background: linear-gradient(180deg, rgba(102, 214, 187, 0.055), rgba(255, 255, 255, 0.026));
+}
+
+.living-section-head {
+    display: grid;
+    gap: 0.42rem;
+    max-width: 56rem;
+}
+
+.living-section-head h2 {
+    margin: 0;
+    color: var(--site-text);
+    font-size: clamp(1.55rem, 2.7vw, 2.55rem);
+    line-height: 1.05;
+    letter-spacing: 0;
+}
+
+.living-section-head p {
+    margin: 0;
+    color: var(--site-soft);
+    font-size: clamp(0.97rem, 1.12vw, 1.06rem);
+    line-height: 1.5;
+}
+
+.living-intake-grid,
+.living-sequence,
+.living-photo-grid,
+.living-record-list,
+.living-detail-grid,
+.living-source-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.72rem;
+}
+
+.living-intake-grid article,
+.living-sequence article,
+.living-photo-grid article,
+.living-record-list article,
+.living-source-grid article {
+    display: grid;
+    gap: 0.34rem;
+    padding: 0.92rem;
+}
+
+.living-intake-grid strong,
+.living-sequence strong,
+.living-photo-grid strong,
+.living-record-list strong,
+.living-source-grid strong {
+    color: var(--site-text);
+    font-size: 1.05rem;
+    line-height: 1.18;
+}
+
+.living-intake-grid p,
+.living-sequence p,
+.living-photo-grid p,
+.living-record-list p,
+.living-source-grid p {
+    margin: 0;
+    color: var(--site-muted);
+    line-height: 1.42;
+}
+
+.living-disclosure {
+    border: 1px solid var(--site-line);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.035);
+}
+
+.living-disclosure summary {
+    padding: 0.9rem;
+    color: var(--site-text);
+    font-weight: var(--font-weight-bold);
+    cursor: pointer;
+}
+
+.living-disclosure ul {
+    display: grid;
+    gap: 0.45rem;
+    padding: 0 1rem 1rem 1.35rem;
+    margin: 0;
+    color: var(--site-soft);
+    line-height: 1.45;
+}
+
+.living-money-layout {
+    display: grid;
+    grid-template-columns: minmax(16rem, 0.38fr) minmax(0, 1fr);
+    gap: 0.72rem;
+    align-items: stretch;
+}
+
+.living-runway-card,
+.living-waterfall {
+    display: grid;
+    gap: 0.7rem;
+    padding: 1rem;
+}
+
+.living-runway-card span {
+    color: var(--site-green);
+    font-size: 0.78rem;
+    font-weight: var(--font-weight-bold);
+    text-transform: uppercase;
+}
+
+.living-runway-card strong {
+    color: var(--site-text);
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
+    line-height: 1;
+}
+
+.living-runway-card p {
+    margin: 0;
+    color: var(--site-soft);
+    line-height: 1.35;
+}
+
+.living-waterfall div {
+    display: grid;
+    grid-template-columns: 8rem minmax(0, 1fr) 7.2rem;
+    gap: 0.65rem;
+    align-items: center;
+}
+
+.living-waterfall span {
+    color: var(--site-muted);
+    font-size: 0.78rem;
+}
+
+.living-waterfall b {
+    display: block;
+    width: 50%;
+    height: 0.7rem;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--site-green), var(--site-amber));
+}
+
+.living-waterfall .width-35 b { width: 35%; } .living-waterfall .width-36 b { width: 36%; } .living-waterfall .width-72 b { width: 72%; } .living-waterfall .width-92 b { width: 92%; }
+
+.living-waterfall .is-warning b {
+    background: linear-gradient(90deg, var(--site-coral), var(--site-amber));
+}
+
+.living-waterfall strong {
+    color: var(--site-text);
+    font-size: 0.95rem;
+    text-align: right;
+}
+
+.living-delay-strip {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.6rem;
+}
+
+.living-delay-strip span {
+    display: grid;
+    gap: 0.18rem;
+    padding: 0.7rem;
+    border: 1px solid rgba(243, 111, 108, 0.24);
+    border-radius: 8px;
+    background: rgba(243, 111, 108, 0.06);
+}
+
+.living-delay-strip small {
+    color: var(--site-muted);
+}
+
+.living-delay-strip b {
+    color: var(--site-coral);
+    font-size: 1.25rem;
+}
+
+.living-path-list {
+    display: grid;
+    gap: 0.65rem;
+}
+
+.living-option-focus {
+    display: grid;
+    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1fr);
+    gap: 0.85rem;
+    align-items: center;
+    padding: 1rem;
+    border-color: rgba(102, 214, 187, 0.46);
+    background: rgba(102, 214, 187, 0.08);
+}
+
+.living-option-focus span {
+    color: var(--site-green);
+    font-size: 0.72rem;
+    font-weight: var(--font-weight-bold);
+    text-transform: uppercase;
+}
+
+.living-option-focus strong {
+    display: block;
+    margin-top: 0.18rem;
+    color: var(--site-text);
+    font-size: clamp(1.35rem, 2.5vw, 2rem);
+    line-height: 1.05;
+}
+
+.living-option-focus p {
+    margin: 0.34rem 0 0;
+    color: var(--site-soft);
+}
+
+.living-option-focus dl {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.6rem;
+    margin: 0;
+}
+
+.living-option-focus dt {
+    color: var(--site-green);
+    font-size: 0.68rem;
+    font-weight: var(--font-weight-bold);
+    text-transform: uppercase;
+}
+
+.living-option-focus dd {
+    margin: 0.15rem 0 0;
+    color: var(--site-text);
+    line-height: 1.25;
+}
+
+.living-option-details .living-path-list {
+    padding: 0 0.9rem 0.9rem;
+}
+
+.living-path-list article {
+    display: grid;
+    grid-template-columns: minmax(14rem, 0.86fr) minmax(0, 1fr) auto;
+    gap: 0.85rem;
+    align-items: center;
+    padding: 0.9rem;
+}
+
+.living-path-list article.is-selected {
+    border-color: rgba(102, 214, 187, 0.46);
+    background: rgba(102, 214, 187, 0.08);
+}
+
+.living-path-list strong {
+    color: var(--site-text);
+    font-size: 1.15rem;
+}
+
+.living-path-list p {
+    margin: 0.25rem 0 0;
+    color: var(--site-soft);
+    line-height: 1.4;
+}
+
+.living-path-list dl {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.55rem;
+    margin: 0;
+}
+
+.living-path-list dt {
+    color: var(--site-green);
+    font-size: 0.68rem;
+    font-weight: var(--font-weight-bold);
+    text-transform: uppercase;
+}
+
+.living-path-list dd {
+    margin: 0.12rem 0 0;
+    color: var(--site-muted);
+    line-height: 1.35;
+}
+
+.living-revision-row {
+    padding-top: 0.2rem;
+}
+
+.living-service-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.72rem;
+}
+
+.living-service-grid article {
+    display: grid;
+    gap: 0.62rem;
+    align-content: start;
+    padding: 0.92rem;
+}
+
+.living-service-grid strong {
+    color: var(--site-text);
+    font-size: 1.12rem;
+    line-height: 1.15;
+}
+
+.living-service-grid p,
+.living-service-grid small {
+    margin: 0;
+    color: var(--site-muted);
+    line-height: 1.42;
+}
+
+.living-service-grid article > div {
+    margin-top: 0.2rem;
+}
+
+.living-service-grid a {
+    min-height: 2.2rem;
+    padding: 0.5rem 0.72rem;
+    border: 1px solid var(--site-line-strong);
+    border-radius: 999px;
+    color: var(--site-text);
+    font-weight: var(--font-weight-bold);
+    text-align: center;
+    text-decoration: none;
+}
+
+.living-detail-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.living-detail-grid a {
+    display: grid;
+    gap: 0.25rem;
+    padding: 0.82rem;
+    color: var(--site-text);
+    text-decoration: none;
+}
+
+.living-detail-grid small {
+    color: var(--site-muted);
+    line-height: 1.35;
+}
+
+.living-source-grid {
+    padding: 0 0.9rem 0.9rem;
+}
+
+.living-handoff {
+    grid-template-columns: minmax(0, 0.9fr) minmax(18rem, 0.62fr);
+    align-items: start;
+}
+
+.living-handoff h2 {
+    margin: 0.35rem 0 0;
+    color: var(--site-text);
+    font-size: clamp(1.6rem, 3vw, 2.8rem);
+    line-height: 1.04;
+}
+
+.living-handoff p {
+    color: var(--site-soft);
+    line-height: 1.5;
+}
+
+.living-handoff-card {
+    display: grid;
+    gap: 0.8rem;
+    padding: 1rem;
+}
+
+.living-handoff-card ul {
+    display: grid;
+    gap: 0.45rem;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.living-handoff-card li {
+    padding-left: 0.82rem;
+    border-left: 2px solid rgba(102, 214, 187, 0.45);
+    color: var(--site-soft);
+    line-height: 1.4;
+}
+

@@ -1,0 +1,559 @@
+main_nav:
+  - title: "Projects"
+    url: "index.html"
+    id: "hub"
+
+  - title: "Framework"
+    url: "projects/framework/"
+    id: "appliance"
+
+  - title: "Legacy Defenders"
+    url: "projects/legacy-defenders/"
+    id: "legacy"
+
+  - title: "Consulting"
+    url: "projects/consulting/"
+    id: "consulting"
+
+  - title: "Elixir"
+    url: "projects/elixir-runtime/"
+    id: "elixir"
+
+  - title: "UX"
+    url: "projects/ux-research/"
+    id: "ux-research"
+
+  - title: "Internal"
+    url: "internal/"
+    id: "internal"
+    highlight: true
+
+project_shells:
+  hub:
+    label: "Agentic Business Appliance Lab"
+    title: "Project Hub"
+    home_url: "index.html"
+    show_contact: false
+    aria_label: "Project hub navigation"
+    nav:
+      - title: "Projects"
+        url: "index.html"
+        id: "hub"
+      - title: "System Brief"
+        url: "system-brief.html"
+        id: "system-brief"
+      - title: "Framework"
+        url: "projects/framework/"
+        id: "appliance"
+      - title: "Legacy Proof"
+        url: "projects/legacy-defenders/"
+        id: "legacy"
+      - title: "UX Research"
+        url: "projects/ux-research/"
+        id: "ux-research"
+      - title: "Internal"
+        url: "internal/"
+        id: "internal"
+        highlight: true
+    footer_action:
+      label: "Agentic Business Appliance Lab"
+      text: "Use the hub to choose the framework, proof business, runtime, or UX surface."
+      links:
+        - title: "Project hub"
+          url: "index.html"
+        - title: "System brief"
+          url: "system-brief.html"
+        - title: "Agent orientation"
+          url: "system-orientation.html"
+    footer_sections:
+      projects:
+        title: "Projects"
+        links:
+          - title: "Framework"
+            url: "projects/framework/"
+          - title: "Legacy Defenders"
+            url: "projects/legacy-defenders/"
+          - title: "Consulting Appliance"
+            url: "projects/consulting/"
+          - title: "Elixir Runtime"
+            url: "projects/elixir-runtime/"
+          - title: "UX Research"
+            url: "projects/ux-research/"
+      orientation:
+        title: "Orientation"
+        links:
+          - title: "System Brief"
+            url: "system-brief.html"
+          - title: "System Orientation"
+            url: "system-orientation.html"
+          - title: "One-Page Thesis"
+            url: "thesis.html"
+      legal:
+        title: "Legal"
+        links:
+          - title: "Privacy"
+            url: "privacy.html"
+          - title: "Terms"
+            url: "terms.html"
+          - title: "Accessibility"
+            url: "accessibility.html"
+
+  framework:
+    label: "Framework"
+    title: "Agentic Business Appliance"
+    home_url: "projects/framework/"
+    show_contact: false
+    aria_label: "Framework navigation"
+    nav:
+      - title: "Framework Home"
+        url: "projects/framework/"
+        id: "appliance"
+      - title: "System Map"
+        url: "framework.html"
+        id: "framework"
+      - title: "Governance"
+        url: "governance.html"
+        id: "governance"
+      - title: "Thesis"
+        url: "thesis.html"
+        id: "thesis"
+      - title: "Education"
+        url: "education.html"
+        id: "education"
+      - title: "Project Hub"
+        url: "index.html"
+        id: "hub"
+        highlight: true
+    footer_action:
+      label: "Framework"
+      text: "The framework defines how conversations become artifacts, workflows, reviews, ledgers, and recoverable business action."
+      links:
+        - title: "System map"
+          url: "framework.html"
+        - title: "Governance"
+          url: "governance.html"
+        - title: "Project hub"
+          url: "index.html"
+    footer_sections:
+      doctrine:
+        title: "Framework"
+        links:
+          - title: "Agentic Business Appliance"
+            url: "agentic-business-appliance.html"
+          - title: "System Map"
+            url: "framework.html"
+          - title: "Governance"
+            url: "governance.html"
+          - title: "One-Page Thesis"
+            url: "thesis.html"
+      proofs:
+        title: "Proofs"
+        links:
+          - title: "Legacy Defenders"
+            url: "projects/legacy-defenders/"
+          - title: "Consulting Appliance"
+            url: "projects/consulting/"
+          - title: "Elixir Runtime"
+            url: "projects/elixir-runtime/"
+      orientation:
+        title: "Orientation"
+        links:
+          - title: "System Brief"
+            url: "system-brief.html"
+          - title: "Agent Orientation"
+            url: "system-orientation.html"
+          - title: "Internal Docs"
+            url: "internal/"
+
+  legacy-defenders:
+    label: "Legacy Defenders"
+    title: "Estate Strategy"
+    home_url: "legacy-defenders.html"
+    show_contact: true
+    aria_label: "Legacy Defenders navigation"
+    nav:
+      - title: "Talk to Keith"
+        url: "legacy-defenders.html"
+        id: "legacy-defenders-home"
+      - title: "Example Strategy"
+        url: "estate-strategy-report.html"
+        id: "estate-strategy-report"
+      - title: "Guide"
+        url: "guide.html"
+        id: "guide"
+      - title: "How We Help"
+        url: "services.html"
+        id: "services"
+      - title: "Our Story"
+        url: "keith-story.html"
+        id: "keith-story"
+      - title: "Talk to Us"
+        url: "human-help.html"
+        id: "human-help"
+        highlight: true
+    footer_action:
+      label: "Legacy Defenders"
+      text: "Inherited a house and not sure what to do first? Keith can help you get a preliminary strategy before you pay for major help."
+      links:
+        - title: "Talk to Keith"
+          url: "legacy-defenders.html"
+        - title: "Example strategy"
+          url: "estate-strategy-report.html"
+        - title: "Talk to us"
+          url: "human-help.html"
+    footer_sections:
+      start:
+        title: "Start"
+        links:
+          - title: "Talk to Keith"
+            url: "legacy-defenders.html"
+          - title: "Example Strategy"
+            url: "estate-strategy-report.html"
+          - title: "Guide"
+            url: "guide.html"
+          - title: "Estate Workspace"
+            url: "estate-workspace.html"
+      help:
+        title: "How We Help"
+        links:
+          - title: "What We Can Help With"
+            url: "services.html"
+          - title: "Property Strategy"
+            url: "keith-house-plan.html"
+          - title: "Belongings Strategy"
+            url: "keith-belongings-plan.html"
+          - title: "Cleaning Strategy"
+            url: "estate-cleaning-plan.html"
+      situations:
+        title: "Situations"
+        links:
+          - title: "Out-of-State Executor"
+            url: "out-of-state-executor.html"
+          - title: "Low As-Is Offer"
+            url: "lowball-offer.html"
+          - title: "Full House"
+            url: "house-full-of-belongings.html"
+          - title: "Smoker Or Hoarder House"
+            url: "smoker-hoarder-house.html"
+      trust:
+        title: "Trust & Records"
+        links:
+          - title: "Our Story"
+            url: "keith-story.html"
+          - title: "PA Probate Records"
+            url: "pa-probate.html"
+          - title: "Service Boundaries"
+            url: "service-boundaries.html"
+          - title: "Referral Disclosure"
+            url: "referral-disclosure.html"
+
+  consulting-appliance:
+    label: "Consulting Appliance"
+    title: "Consulting Proof"
+    home_url: "projects/consulting/"
+    show_contact: false
+    aria_label: "Consulting appliance navigation"
+    nav:
+      - title: "Project Entry"
+        url: "projects/consulting/"
+        id: "consulting-project"
+      - title: "Proof"
+        url: "consulting-appliance.html"
+        id: "consulting"
+      - title: "Talk Path"
+        url: "human-help.html"
+        id: "human-help"
+      - title: "Framework"
+        url: "projects/framework/"
+        id: "appliance"
+      - title: "Project Hub"
+        url: "index.html"
+        id: "hub"
+        highlight: true
+    footer_action:
+      label: "Consulting Appliance"
+      text: "The consulting proof shows QR/referral context, opportunity briefing, proposal preparation, and follow-up workflows."
+      links:
+        - title: "Open proof"
+          url: "consulting-appliance.html"
+        - title: "Framework"
+          url: "projects/framework/"
+        - title: "Project hub"
+          url: "index.html"
+    footer_sections:
+      proof:
+        title: "Proof"
+        links:
+          - title: "Consulting Appliance"
+            url: "consulting-appliance.html"
+          - title: "Talk Path"
+            url: "human-help.html"
+      framework:
+        title: "Framework"
+        links:
+          - title: "System Map"
+            url: "framework.html"
+          - title: "Governance"
+            url: "governance.html"
+          - title: "System Brief"
+            url: "system-brief.html"
+
+  elixir-runtime:
+    label: "Elixir Runtime"
+    title: "Runtime Path"
+    home_url: "projects/elixir-runtime/"
+    show_contact: false
+    aria_label: "Elixir runtime navigation"
+    nav:
+      - title: "Project Entry"
+        url: "projects/elixir-runtime/"
+        id: "elixir-project"
+      - title: "Runtime Hub"
+        url: "elixir-runtime.html"
+        id: "elixir-runtime"
+      - title: "Framework"
+        url: "framework.html"
+        id: "framework"
+      - title: "Governance"
+        url: "governance.html"
+        id: "governance"
+      - title: "Project Hub"
+        url: "index.html"
+        id: "hub"
+        highlight: true
+    footer_action:
+      label: "Elixir Runtime"
+      text: "The runtime path tracks Phoenix/LiveView, event ledgers, workflow DAGs, credits, artifacts, and realtime UI."
+      links:
+        - title: "Runtime hub"
+          url: "elixir-runtime.html"
+        - title: "Architecture"
+          url: "framework.html"
+        - title: "Project hub"
+          url: "index.html"
+    footer_sections:
+      runtime:
+        title: "Runtime"
+        links:
+          - title: "Elixir Runtime"
+            url: "elixir-runtime.html"
+          - title: "System Map"
+            url: "framework.html"
+          - title: "Governance"
+            url: "governance.html"
+      context:
+        title: "Context"
+        links:
+          - title: "System Brief"
+            url: "system-brief.html"
+          - title: "Agent Orientation"
+            url: "system-orientation.html"
+          - title: "Internal Docs"
+            url: "internal/"
+
+  ux-research:
+    label: "UX Research"
+    title: "Research Library"
+    home_url: "projects/ux-research/"
+    show_contact: false
+    aria_label: "UX research navigation"
+    nav:
+      - title: "Project Entry"
+        url: "projects/ux-research/"
+        id: "ux-project"
+      - title: "UX Hub"
+        url: "ux-research.html"
+        id: "ux-research"
+      - title: "Personas"
+        url: "ux-persona-out-of-town-executor.html"
+        id: "ux-persona-out-of-town-executor"
+      - title: "Think-Aloud"
+        url: "ux-think-aloud-protocol.html"
+        id: "ux-think-aloud-protocol"
+      - title: "Report Library"
+        url: "ux-report-library.html"
+        id: "ux-report-library"
+      - title: "Report Scenarios"
+        url: "ux-report-scenarios.html"
+        id: "ux-report-scenarios"
+      - title: "Project Hub"
+        url: "index.html"
+        id: "hub"
+        highlight: true
+    footer_action:
+      label: "UX Research"
+      text: "Research keeps the product honest about grief, cognitive load, short attention, trust, and decision pressure."
+      links:
+        - title: "UX hub"
+          url: "ux-research.html"
+        - title: "Report library"
+          url: "ux-report-library.html"
+        - title: "Report scenarios"
+          url: "ux-report-scenarios.html"
+        - title: "Project hub"
+          url: "index.html"
+    footer_sections:
+      personas:
+        title: "Personas"
+        links:
+          - title: "Erin: Out-of-Town"
+            url: "ux-persona-out-of-town-executor.html"
+          - title: "Marcus: Local Caregiver"
+            url: "ux-persona-local-caregiver.html"
+          - title: "Denise: Cash Poor"
+            url: "ux-persona-cash-poor-equity-rich.html"
+          - title: "Tom: Estate At Risk"
+            url: "ux-persona-nearly-insolvent.html"
+      reports:
+        title: "Research"
+        links:
+          - title: "Think-Aloud Protocol"
+            url: "ux-think-aloud-protocol.html"
+          - title: "Report Library"
+            url: "ux-report-library.html"
+          - title: "Report Scenarios"
+            url: "ux-report-scenarios.html"
+          - title: "Legacy Proof"
+            url: "projects/legacy-defenders/"
+
+  internal-docs:
+    label: "Internal"
+    title: "Private Workbench"
+    home_url: "internal/"
+    show_contact: false
+    aria_label: "Internal documentation navigation"
+    nav:
+      - title: "Internal Index"
+        url: "internal/"
+        id: "internal"
+      - title: "Founder Vision"
+        url: "founder-plan.html"
+        id: "founder-plan"
+      - title: "Problem"
+        url: "founder-problem.html"
+        id: "founder-problem"
+      - title: "Market"
+        url: "founder-market-model.html"
+        id: "founder-market-model"
+      - title: "Economics"
+        url: "founder-economics.html"
+        id: "founder-economics"
+      - title: "Project Hub"
+        url: "index.html"
+        id: "hub"
+        highlight: true
+    footer_action:
+      label: "Internal Workbench"
+      text: "Keep founder, operating, pricing, and market material out of customer navigation unless it is intentionally rewritten for public use."
+      links:
+        - title: "Internal index"
+          url: "internal-info.html"
+        - title: "Founder vision"
+          url: "founder-plan.html"
+        - title: "Project hub"
+          url: "index.html"
+    footer_sections:
+      founder:
+        title: "Founder Docs"
+        links:
+          - title: "Founder Vision"
+            url: "founder-plan.html"
+          - title: "Problem And Customer"
+            url: "founder-problem.html"
+          - title: "AI Platform"
+            url: "founder-ai-platform.html"
+          - title: "Trust And Guardrails"
+            url: "founder-trust.html"
+      business:
+        title: "Business"
+        links:
+          - title: "Market Model"
+            url: "founder-market-model.html"
+          - title: "Startup Costs"
+            url: "founder-startup-costs.html"
+          - title: "Go To Market"
+            url: "founder-go-to-market.html"
+          - title: "Franchise Model"
+            url: "founder-franchise-model.html"
+          - title: "Economics"
+            url: "founder-economics.html"
+      system:
+        title: "System"
+        links:
+          - title: "System Brief"
+            url: "system-brief.html"
+          - title: "Agent Orientation"
+            url: "system-orientation.html"
+          - title: "UX Research"
+            url: "projects/ux-research/"
+
+footer_nav:
+  projects:
+    title: "Projects"
+    links:
+      - title: "Project hub"
+        url: "index.html"
+      - title: "Framework"
+        url: "projects/framework/"
+      - title: "Legacy Defenders"
+        url: "projects/legacy-defenders/"
+      - title: "Consulting Appliance"
+        url: "projects/consulting/"
+      - title: "Elixir Runtime"
+        url: "projects/elixir-runtime/"
+
+  framework:
+    title: "Framework"
+    links:
+      - title: "Agentic Business Appliance"
+        url: "agentic-business-appliance.html"
+      - title: "System map"
+        url: "framework.html"
+      - title: "Governance"
+        url: "governance.html"
+      - title: "Education"
+        url: "education.html"
+
+  legacy:
+    title: "Legacy Proof"
+    links:
+      - title: "Talk to Keith"
+        url: "legacy-defenders.html"
+      - title: "Example strategy"
+        url: "estate-strategy-report.html"
+      - title: "Guide"
+        url: "guide.html"
+      - title: "What we can help with"
+        url: "services.html"
+
+  research:
+    title: "Research"
+    links:
+      - title: "UX Research"
+        url: "projects/ux-research/"
+      - title: "Report Library"
+        url: "ux-report-library.html"
+      - title: "Report Scenarios"
+        url: "ux-report-scenarios.html"
+      - title: "Internal Info"
+        url: "internal/"
+
+  legal:
+    title: "Legal"
+    links:
+      - title: "Service Boundaries"
+        url: "service-boundaries.html"
+      - title: "Provider Notice"
+        url: "provider-notice.html"
+      - title: "Referral Disclosure"
+        url: "referral-disclosure.html"
+      - title: "Privacy Policy"
+        url: "privacy.html"
+      - title: "Terms of use"
+        url: "terms.html"
+      - title: "Cookie Policy"
+        url: "cookie-policy.html"
+      - title: "Visit Credit Terms"
+        url: "refund-cancellation.html"
+      - title: "Accessibility"
+        url: "accessibility.html"

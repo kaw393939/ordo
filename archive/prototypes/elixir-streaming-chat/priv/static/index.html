@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Elixir Runtime Chat</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Runtime context">
+        <a class="brand" href="/">
+          <span class="brand-mark">ER</span>
+          <span>
+            <strong>Elixir Runtime</strong>
+            <small>Streaming AI companion</small>
+          </span>
+        </a>
+
+        <section class="context-card">
+          <span>Work Matter</span>
+          <strong>Agentic Business Appliance</strong>
+          <p>Conversation, artifact draft, handoff, and runtime notes stay attached to one managed thread.</p>
+        </section>
+
+        <nav class="rail-nav" aria-label="Runtime surfaces">
+          <a class="is-active" href="#chat">Chat</a>
+          <a href="#artifact">Artifact</a>
+          <a href="#handoff">Handoff</a>
+          <a href="#ledger">Ledger</a>
+        </nav>
+
+        <section class="context-card compact">
+          <span>Provider</span>
+          <strong data-provider-label>Checking...</strong>
+          <p data-model-label>Model pending.</p>
+        </section>
+
+        <section class="context-card compact" data-user-card hidden>
+          <span>Signed in</span>
+          <strong data-user-name>Operator</strong>
+          <p data-user-email></p>
+        </section>
+      </aside>
+
+      <main class="workspace" id="chat">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Runtime bridge</p>
+            <h1>Talk to the appliance AI</h1>
+          </div>
+          <div class="topbar-actions">
+            <button class="text-button" type="button" data-reset hidden>Reset</button>
+            <button class="text-button" type="button" data-logout hidden>Log out</button>
+            <button class="text-button primary" type="button" data-focus-composer hidden>New turn</button>
+          </div>
+        </header>
+
+        <section class="status-strip" aria-label="Runtime status">
+          <article>
+            <span>Status</span>
+            <strong data-status-label>Connecting</strong>
+            <small data-status-detail>Opening local runtime projection.</small>
+          </article>
+          <article>
+            <span>Conversation</span>
+            <strong data-message-count>0</strong>
+            <small>messages attached</small>
+          </article>
+          <article>
+            <span>Gateway</span>
+            <strong>Responses API</strong>
+            <small>SSE stream normalized server-side</small>
+          </article>
+          <article>
+            <span>Boundary</span>
+            <strong>Review first</strong>
+            <small>No final commitments from chat</small>
+          </article>
+        </section>
+
+        <section class="auth-gate" data-auth-gate>
+          <article class="auth-card">
+            <div>
+              <p class="eyebrow">Create operator account</p>
+              <h2>Register</h2>
+            </div>
+            <form class="auth-form" data-register-form>
+              <label>
+                Display name
+                <input name="display_name" autocomplete="name" required minlength="2" maxlength="80">
+              </label>
+              <label>
+                Email
+                <input name="email" type="email" autocomplete="email" required>
+              </label>
+              <label>
+                Password
+                <input name="password" type="password" autocomplete="new-password" required minlength="12">
+              </label>
+              <button class="send-button" type="submit">Create account</button>
+            </form>
+          </article>
+
+          <article class="auth-card">
+            <div>
+              <p class="eyebrow">Existing operator</p>
+              <h2>Log in</h2>
+            </div>
+            <form class="auth-form" data-login-form>
+              <label>
+                Email
+                <input name="email" type="email" autocomplete="email" required>
+              </label>
+              <label>
+                Password
+                <input name="password" type="password" autocomplete="current-password" required>
+              </label>
+              <button class="send-button" type="submit">Log in</button>
+            </form>
+          </article>
+
+          <p class="auth-error" data-auth-error role="alert" hidden></p>
+        </section>
+
+        <section class="runtime-layout" data-runtime-layout hidden>
+          <section class="chat-panel" aria-label="AI chat panel">
+            <div class="chat-header">
+              <div>
+                <span>Managed conversation</span>
+                <strong>Runtime operator</strong>
+              </div>
+              <p data-stream-state>Idle</p>
+            </div>
+
+            <div class="chat-log" data-chat-log aria-live="polite"></div>
+
+            <div class="prompt-row" aria-label="Suggested prompts">
+              <button type="button" data-prompt="Summarize the best Legacy Defenders chat patterns we should preserve.">Legacy patterns</button>
+              <button type="button" data-prompt="Turn this into a Work Matter and name the first artifact.">Work Matter</button>
+              <button type="button" data-prompt="What should the Elixir runtime prove before Phoenix LiveView?">Runtime proof</button>
+            </div>
+
+            <form class="composer" data-chat-form>
+              <textarea data-composer-input name="message" rows="1" placeholder="Ask the runtime AI to draft, revise, explain, or prepare a handoff..." required></textarea>
+              <div class="composer-actions">
+                <button class="text-button" type="button" data-abort hidden>Stop</button>
+                <button class="send-button" type="submit">Send</button>
+              </div>
+            </form>
+          </section>
+
+          <aside class="context-rail" aria-label="Artifact and handoff context">
+            <section class="artifact-card" id="artifact">
+              <span>Artifact Draft</span>
+              <strong>Runtime Brief</strong>
+              <p data-artifact-summary>Waiting for the first live turn.</p>
+            </section>
+
+            <section class="artifact-card" id="handoff">
+              <span>Human Handoff</span>
+              <strong>Bounded review</strong>
+              <ul>
+                <li>Missing facts stay visible.</li>
+                <li>Final promises require approval.</li>
+                <li>Provider calls become commands later.</li>
+              </ul>
+            </section>
+
+            <section class="artifact-card" id="ledger">
+              <span>Event Ledger</span>
+              <div class="event-list" data-event-list>
+                <p>No runtime events yet.</p>
+              </div>
+            </section>
+          </aside>
+        </section>
+      </main>
+    </div>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>

@@ -1,0 +1,51 @@
+/* Project-specific shells share dark app chrome so menus stay legible. */
+body[class*="project-shell-"] .header {
+    background: rgba(13, 15, 18, 0.97) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: none;
+}
+
+body[class*="project-shell-"] .logo-name,
+body[class*="project-shell-"] .nav-link {
+    color: #f6f2eb !important;
+    text-shadow: none;
+}
+
+body[class*="project-shell-"] .logo-kicker,
+body[class*="project-shell-"] .nav-link:hover,
+body[class*="project-shell-"] .nav-link.active {
+    color: #7ee4cf !important;
+}
+
+body[class*="project-shell-"] .nav-link.btn.btn-primary {
+    border: 1px solid rgba(126, 228, 207, 0.32);
+    border-radius: 8px;
+    background: rgba(126, 228, 207, 0.12);
+    color: #f6f2eb !important;
+    box-shadow: none;
+}
+
+body[class*="project-shell-"] .nav-link.btn.btn-primary:hover {
+    background: #f6f2eb;
+    color: #0d0f12 !important;
+}
+
+body[class*="project-shell-"] .mobile-menu-toggle span {
+    background: #f6f2eb;
+}
+
+@media (max-width: 968px) {
+    body[class*="project-shell-"] .nav {
+        background: #0d0f12;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    body[class*="project-shell-"] .nav-link {
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        background: rgba(255, 255, 255, 0.045);
+    }
+
+    body[class*="project-shell-"] .nav-link.active {
+        background: rgba(126, 228, 207, 0.12);
+    }
+}

@@ -1,0 +1,33 @@
+{% from "macros/ui.html" import cta_link, icon %}
+
+<section class="cta" id="cta">
+    {% if page.cta and page.cta.background_image %}
+    <img class="cta-bg-image" src="{{ page.cta.background_image }}" alt="" loading="lazy" decoding="async" aria-hidden="true">
+    {% endif %}
+    <div class="container">
+        <div class="cta-content">
+            <h2 class="cta-title">{{ page.cta.title if page.cta else 'Get in Touch' }}</h2>
+            <p class="cta-subtitle">{{ page.cta.description if page.cta else '' }}</p>
+            <div class="cta-buttons">
+                {% if page.cta and page.cta.buttons %}
+                {% for button in page.cta.buttons %}
+                {{ cta_link(
+                    button.url,
+                    ('btn btn-' ~ button.style),
+                    button.text,
+                    icon_name=button.icon | default(None),
+                    data_cta=('primary' if button.style == 'primary' else 'secondary'),
+                    data_section='cta',
+                    extra_attrs=('data-destination="' ~ button.url ~ '"')
+                ) }}
+                {% endfor %}
+                {% endif %}
+            </div>
+            {% if page.cta and page.cta.guarantee %}
+            <p class="cta-guarantee">
+                {{ icon(page.cta.guarantee.icon) }} {{ page.cta.guarantee.text }}
+            </p>
+            {% endif %}
+        </div>
+    </div>
+</section>

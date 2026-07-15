@@ -1,0 +1,661 @@
+/* Preliminary Estate Strategy */
+.page-estate-strategy-report,
+.strategy-module-site {
+    background: #0d0f12;
+}
+
+.estate-strategy-site,
+.strategy-module-site {
+    --site-bg: #0d0f12;
+    --site-surface: #15181d;
+    --site-panel: #1b2027;
+    --site-line: rgba(255, 255, 255, 0.09);
+    --site-line-strong: rgba(255, 255, 255, 0.17);
+    --site-text: #f6f2eb;
+    --site-soft: #d7d0c6;
+    --site-muted: #a9a299;
+    --site-green: #66d6bb;
+    --site-amber: #f2b35d;
+    --site-coral: #f36f6c;
+    min-height: 100dvh;
+    background:
+        radial-gradient(circle at 18% 6%, rgba(102, 214, 187, 0.09), transparent 25rem),
+        linear-gradient(180deg, #0d0f12 0%, #0d0f12 72%, #111820 100%);
+    color: var(--site-text);
+}
+
+.strategy-site-top {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    display: grid;
+    grid-template-columns: minmax(13rem, auto) minmax(0, 1fr) auto;
+    gap: 1rem;
+    align-items: center;
+    min-height: 4.15rem;
+    padding: 0.66rem clamp(0.9rem, 2vw, 1.6rem);
+    border-bottom: 1px solid var(--site-line);
+    background: rgba(13, 15, 18, 0.94);
+    backdrop-filter: blur(18px);
+}
+
+.strategy-site-brand {
+    display: grid;
+    gap: 0.08rem;
+    color: var(--site-text);
+    text-decoration: none;
+}
+
+.strategy-site-brand span,
+.strategy-kicker,
+.strategy-rail-card span,
+.strategy-option-top span,
+.strategy-hero-number-grid span,
+.strategy-model-head span,
+.strategy-scenario-list span,
+.strategy-route-table span,
+.strategy-source-drawer span {
+    color: var(--site-green);
+    font-size: 0.72rem;
+    font-weight: var(--font-weight-bold);
+    letter-spacing: 0;
+    line-height: 1.1;
+    text-transform: uppercase;
+}
+
+.strategy-site-brand strong {
+    font-size: 1.02rem;
+    line-height: 1.05;
+}
+
+.strategy-site-status,
+.strategy-site-actions,
+.strategy-hero-actions,
+.strategy-option-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.strategy-site-status {
+    justify-content: center;
+}
+
+.strategy-site-status span {
+    display: inline-flex;
+    gap: 0.4rem;
+    align-items: baseline;
+    min-height: 2rem;
+    padding: 0.34rem 0.62rem;
+    border: 1px solid var(--site-line);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.035);
+}
+
+.strategy-site-status small,
+.strategy-site-status strong {
+    font-size: 0.8rem;
+    line-height: 1;
+}
+
+.strategy-site-status small {
+    color: var(--site-muted);
+    font-weight: var(--font-weight-semibold);
+}
+
+.strategy-site-actions {
+    justify-content: end;
+}
+
+.strategy-site-actions button,
+.strategy-button,
+.strategy-option-actions button,
+.strategy-property-copy button {
+    min-height: 2.25rem;
+    padding: 0.5rem 0.82rem;
+    border: 1px solid var(--site-line-strong);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--site-text);
+    font: inherit;
+    font-size: 0.88rem;
+    font-weight: var(--font-weight-bold);
+    line-height: 1.1;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.strategy-button-primary,
+.strategy-site-actions button:first-child,
+.strategy-decision-matrix article.is-selected [data-option-select] {
+    border-color: rgba(102, 214, 187, 0.4);
+    background: rgba(102, 214, 187, 0.14);
+}
+
+.strategy-site-actions button:hover,
+.strategy-button:hover,
+.strategy-option-actions button:hover,
+.strategy-property-copy button:hover {
+    border-color: rgba(102, 214, 187, 0.48);
+    background: rgba(102, 214, 187, 0.09);
+}
+
+.strategy-site-layout {
+    display: grid;
+    grid-template-columns: 16rem minmax(0, 1fr);
+    min-height: calc(100dvh - 4.15rem);
+}
+
+.strategy-site-rail {
+    position: sticky;
+    top: 4.15rem;
+    align-self: start;
+    height: calc(100dvh - 4.15rem);
+    padding: 0.8rem;
+    overflow: auto;
+    border-right: 1px solid var(--site-line);
+    background: rgba(13, 15, 18, 0.68);
+}
+
+.strategy-rail-card,
+.strategy-rail-nav a {
+    display: grid;
+    gap: 0.28rem;
+    padding: 0.84rem;
+    border: 1px solid var(--site-line);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.035);
+}
+
+.strategy-rail-card {
+    margin-bottom: 0.72rem;
+}
+
+.strategy-rail-card strong,
+.strategy-rail-nav strong {
+    color: var(--site-text);
+    font-size: 0.98rem;
+    line-height: 1.12;
+}
+
+.strategy-rail-card p,
+.strategy-rail-nav small {
+    margin: 0;
+    color: var(--site-muted);
+    font-size: 0.8rem;
+    line-height: 1.35;
+}
+
+.strategy-rail-nav {
+    display: grid;
+    gap: 0.5rem;
+}
+
+.strategy-rail-nav a {
+    color: var(--site-text);
+    text-decoration: none;
+}
+
+.strategy-rail-nav a:hover {
+    border-color: rgba(102, 214, 187, 0.38);
+    background: rgba(102, 214, 187, 0.08);
+}
+
+.strategy-site-main {
+    width: min(86rem, calc(100vw - clamp(1.1rem, 4vw, 4rem)));
+    margin: 0 auto;
+    padding: clamp(1.4rem, 3vw, 3.2rem) 0 clamp(4rem, 8vw, 7rem);
+}
+
+.strategy-snapshot-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(18rem, 0.62fr);
+    gap: clamp(1.2rem, 4vw, 4rem);
+    align-items: center;
+    min-height: 22rem;
+}
+
+.strategy-snapshot-copy h1 {
+    max-width: 12ch;
+    margin: 0.7rem 0 0;
+    color: var(--site-text);
+    font-size: clamp(2.55rem, 6.1vw, 5.25rem);
+    line-height: 0.96;
+    letter-spacing: 0;
+}
+
+.strategy-lede,
+.strategy-hope,
+.strategy-section-head p,
+.strategy-decision-matrix p,
+.strategy-property-copy p,
+.strategy-handoff-card p {
+    color: var(--site-soft);
+    font-size: clamp(0.98rem, 1.2vw, 1.08rem);
+    line-height: 1.55;
+}
+
+.strategy-lede {
+    max-width: 58rem;
+    margin: 1rem 0 0;
+}
+
+.strategy-hope {
+    margin: 0.75rem 0 0;
+    color: var(--site-green);
+    font-weight: var(--font-weight-bold);
+}
+
+.strategy-hero-actions {
+    margin-top: 1.1rem;
+}
+
+.strategy-verdict-card,
+.strategy-runway-card,
+.strategy-waterfall-card,
+.strategy-decision-matrix article,
+.strategy-route-table article,
+.strategy-source-drawer,
+.strategy-handoff-card {
+    border: 1px solid var(--site-line);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.035);
+}
+
+.strategy-verdict-card {
+    display: grid;
+    gap: 0.7rem;
+    padding: 1rem;
+}
+
+.strategy-verdict-card strong {
+    color: var(--site-green);
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    line-height: 0.98;
+}
+
+.strategy-verdict-card p,
+.strategy-verdict-card small {
+    margin: 0;
+    color: var(--site-muted);
+    line-height: 1.45;
+}
+
+.strategy-verdict-card b {
+    display: block;
+    margin-top: 0.2rem;
+    color: var(--site-text);
+}
+
+.strategy-hero-number-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.7rem;
+    margin-top: 1rem;
+}
+
+.strategy-hero-number-grid article {
+    display: grid;
+    gap: 0.32rem;
+    min-height: 8.4rem;
+    padding: 0.95rem;
+    border: 1px solid var(--site-line);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.035);
+}
+
+.strategy-hero-number-grid strong {
+    color: var(--site-text);
+    font-size: clamp(1.6rem, 3vw, 2.25rem);
+    line-height: 1;
+}
+
+.strategy-hero-number-grid .is-positive strong {
+    color: var(--site-green);
+}
+
+.strategy-hero-number-grid .is-danger strong,
+.strategy-hero-number-grid .is-warning strong {
+    color: var(--site-coral);
+}
+
+.strategy-hero-number-grid small {
+    color: var(--site-muted);
+    line-height: 1.35;
+}
+
+.strategy-scenario-strip,
+.strategy-model-grid,
+.strategy-property-panel {
+    display: grid;
+    grid-template-columns: minmax(16rem, 0.48fr) minmax(0, 1fr);
+    gap: 0.9rem;
+    align-items: start;
+    padding-top: clamp(2rem, 4vw, 3.6rem);
+}
+
+.strategy-scenario-strip h2,
+.strategy-section-head h2,
+.strategy-property-copy h2 {
+    margin: 0.35rem 0 0;
+    color: var(--site-text);
+    font-size: clamp(1.95rem, 3.7vw, 3.2rem);
+    line-height: 1.03;
+    letter-spacing: 0;
+}
+
+.strategy-scenario-list,
+.strategy-decision-matrix,
+.strategy-route-table,
+.strategy-next-grid {
+    display: grid;
+    gap: 0.72rem;
+}
+
+.strategy-scenario-list {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.strategy-scenario-list button {
+    display: grid;
+    gap: 0.34rem;
+    min-height: 8.6rem;
+    padding: 0.82rem;
+    border: 1px solid var(--site-line);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.035);
+    color: var(--site-text);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.strategy-scenario-list button.is-active,
+.strategy-scenario-list button:hover {
+    border-color: rgba(102, 214, 187, 0.42);
+    background: rgba(102, 214, 187, 0.09);
+}
+
+.strategy-scenario-list strong {
+    font-size: 1rem;
+    line-height: 1.12;
+}
+
+.strategy-scenario-list small {
+    color: var(--site-muted);
+}
+
+.strategy-model-grid {
+    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+}
+
+.strategy-runway-card,
+.strategy-waterfall-card {
+    display: grid;
+    gap: 1rem;
+    padding: 1rem;
+}
+
+.strategy-model-head strong {
+    display: block;
+    margin-top: 0.18rem;
+    color: var(--site-text);
+    font-size: clamp(1.7rem, 3.2vw, 2.5rem);
+    line-height: 1;
+}
+
+.strategy-model-head p {
+    margin: 0.5rem 0 0;
+    color: var(--site-muted);
+    line-height: 1.45;
+}
+
+.strategy-runway-meter {
+    height: 0.92rem;
+    overflow: hidden;
+    border: 1px solid var(--site-line);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.strategy-runway-meter i {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--site-green), var(--site-amber));
+}
+
+.strategy-runway-card dl,
+.strategy-decision-matrix dl {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+    margin: 0;
+}
+
+.strategy-runway-card dt,
+.strategy-decision-matrix dt {
+    color: var(--site-green);
+    font-size: 0.68rem;
+    font-weight: var(--font-weight-bold);
+    text-transform: uppercase;
+}
+
+.strategy-runway-card dd,
+.strategy-decision-matrix dd {
+    margin: 0.12rem 0 0;
+    color: var(--site-soft);
+    line-height: 1.35;
+}
+
+.strategy-waterfall-bars {
+    display: grid;
+    gap: 0.78rem;
+}
+
+.strategy-waterfall-bars div {
+    display: grid;
+    grid-template-columns: 9rem minmax(0, 1fr) 7.8rem;
+    gap: 0.65rem;
+    align-items: center;
+}
+
+.strategy-waterfall-bars span,
+.strategy-deduction-strip small {
+    color: var(--site-muted);
+    font-size: 0.78rem;
+}
+
+.strategy-waterfall-bars b {
+    display: block;
+    height: 0.7rem;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--site-green), var(--site-amber));
+}
+
+.strategy-waterfall-bars .is-warning b {
+    background: linear-gradient(90deg, var(--site-coral), var(--site-amber));
+}
+
+.strategy-waterfall-bars strong {
+    color: var(--site-text);
+    font-size: 0.95rem;
+    text-align: right;
+}
+
+.strategy-deduction-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.5rem;
+}
+
+.strategy-deduction-strip span {
+    display: grid;
+    gap: 0.16rem;
+    padding: 0.6rem;
+    border: 1px solid var(--site-line);
+    border-radius: 8px;
+}
+
+.strategy-deduction-strip b {
+    color: var(--site-text);
+}
+
+.strategy-site-section {
+    padding-top: clamp(2.3rem, 5vw, 4.8rem);
+}
+
+.strategy-section-head {
+    display: grid;
+    gap: 0.4rem;
+    max-width: 48rem;
+    margin-bottom: 1rem;
+}
+
+.strategy-decision-matrix {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.strategy-decision-matrix article {
+    display: grid;
+    gap: 0.78rem;
+    align-content: start;
+    padding: 1rem;
+}
+
+.strategy-decision-matrix article.is-selected {
+    border-color: rgba(102, 214, 187, 0.42);
+    background: rgba(102, 214, 187, 0.08);
+}
+
+.strategy-option-top {
+    display: grid;
+    gap: 0.32rem;
+}
+
+.strategy-option-top strong {
+    color: var(--site-text);
+    font-size: 1.25rem;
+    line-height: 1.05;
+}
+
+.strategy-option-actions {
+    justify-content: start;
+}
+
+.strategy-print-only {
+    display: none;
+}
+
+@media (max-width: 1120px) {
+    .strategy-scenario-list,
+    .strategy-decision-matrix,
+    .strategy-route-table,
+    .strategy-next-grid,
+    .strategy-source-drawer > div {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .strategy-risk-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 920px) {
+    .strategy-site-top {
+        position: static;
+        grid-template-columns: 1fr;
+    }
+
+    .strategy-site-status,
+    .strategy-site-actions {
+        justify-content: start;
+    }
+
+    .strategy-site-layout {
+        display: block;
+    }
+
+    .strategy-site-rail {
+        display: none;
+    }
+
+    .strategy-site-main {
+        width: min(100% - 1rem, 48rem);
+        padding-top: 1rem;
+    }
+
+    .strategy-snapshot-hero,
+    .strategy-scenario-strip,
+    .strategy-model-grid,
+    .strategy-property-panel,
+    .strategy-handoff-card {
+        grid-template-columns: 1fr;
+    }
+
+    .strategy-hero-number-grid,
+    .strategy-deduction-strip,
+    .strategy-delay-grid,
+    .strategy-record-chip-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 560px) {
+    .strategy-snapshot-copy h1 {
+        font-size: 2.55rem;
+    }
+
+    .strategy-hero-number-grid,
+    .strategy-scenario-list,
+    .strategy-decision-matrix,
+    .strategy-route-table,
+    .strategy-next-grid,
+    .strategy-source-drawer > div,
+    .strategy-risk-list,
+    .strategy-deduction-strip,
+    .strategy-delay-grid,
+    .strategy-record-chip-grid,
+    .strategy-runway-card dl,
+    .strategy-decision-matrix dl {
+        grid-template-columns: 1fr;
+    }
+
+    .strategy-waterfall-bars div {
+        grid-template-columns: 1fr;
+    }
+
+    .strategy-waterfall-bars strong {
+        text-align: left;
+    }
+}
+
+@media print {
+    .estate-strategy-site {
+        background: #fff;
+        color: #111;
+    }
+
+    .strategy-site-top,
+    .strategy-site-layout,
+    .strategy-companion,
+    .brief-audio-mini {
+        display: none !important;
+    }
+
+    .strategy-print-only {
+        display: block;
+        max-width: 42rem;
+        margin: 0 auto;
+        padding: 0;
+        color: #111;
+        font-family: Georgia, "Times New Roman", serif;
+    }
+
+    .strategy-print-only h1,
+    .strategy-print-only h2 {
+        color: #111;
+    }
+}

@@ -1,0 +1,150 @@
+{% set pack = sample_estate_pack %}
+<section class="home-strategy-app" aria-label="Legacy Defenders estate strategy" data-strategy-demo data-strategy-step="1">
+  <header class="home-app-top" aria-label="Estate strategy navigation">
+    <a class="home-app-brand" href="legacy-defenders.html">
+      <span>Legacy Defenders</span>
+      <strong>Estate Strategy</strong>
+    </a>
+    <div class="home-app-status" aria-label="Current strategy status">
+      <span><small>Strategy</small><strong data-strategy-top-progress>Ready</strong></span>
+      <span><small>Estate estimate</small><strong data-strategy-top-net>Awaiting facts</strong></span>
+      <span><small>Monthly cost</small><strong data-strategy-top-burn>Not added</strong></span>
+    </div>
+    <nav class="home-app-actions" aria-label="Primary actions">
+      <a href="estate-strategy-report.html">Preliminary strategy</a>
+      <a href="keith-story.html">Our story</a>
+      <a href="guide.html">Guide</a>
+      <a class="home-account-link" href="estate-workspace.html">Log in / register</a>
+    </nav>
+  </header>
+
+  <div class="home-app-body">
+    <aside class="home-app-rail" aria-label="Estate strategy sections">
+      <nav class="strategy-area-list" aria-label="Estate strategy areas">
+        <button class="is-active" type="button" data-strategy-view="start">
+          <span><strong>Start</strong><small>Keith helps you see the first strategy.</small></span>
+          <b data-area-start>Here</b>
+        </button>
+        <button type="button" data-strategy-intent="keith">
+          <span><strong>Example</strong><small>See Keith's real strategy first.</small></span>
+          <b data-area-risk>Next</b>
+        </button>
+        <button type="button" data-strategy-view="money" disabled>
+          <span><strong>Money</strong><small>Cash, costs, offer, value.</small></span>
+          <b data-area-money>When ready</b>
+        </button>
+        <button type="button" data-strategy-view="house" disabled>
+          <span><strong>Property</strong><small>As-is, list, rent, restore, restomod.</small></span>
+          <b data-area-house>When ready</b>
+        </button>
+        <button type="button" data-strategy-view="belongings" disabled>
+          <span><strong>Belongings</strong><small>Keep, sell, store, donate, discard.</small></span>
+          <b data-area-belongings>When ready</b>
+        </button>
+        <button type="button" data-strategy-view="records" disabled>
+          <span><strong>Timeline</strong><small>Risks, deadlines, visits, next steps.</small></span>
+          <b data-area-records>When ready</b>
+        </button>
+        <button type="button" data-strategy-view="report" disabled>
+          <span><strong>Records</strong><small>Photos, bills, sale notes, questions.</small></span>
+          <b data-area-report>Preview</b>
+        </button>
+        <button type="button" data-strategy-handoff>
+          <span><strong>Talk to Us</strong><small>Bring in a person when judgment matters.</small></span>
+          <b>Ready</b>
+        </button>
+      </nav>
+
+      <div class="home-rail-status">
+        <span data-strategy-progress-step>Start here</span>
+        <strong data-strategy-progress-value>About 10 minutes or less</strong>
+        <b class="home-progress"><i data-strategy-progress-fill></i></b>
+        <small data-strategy-current-focus>No pressure. See the example or begin with Keith.</small>
+      </div>
+    </aside>
+
+    <main class="home-chat-workspace" id="strategy-chat" aria-label="Estate strategy conversation">
+      <div class="strategy-messages" data-strategy-messages role="log" aria-live="polite" aria-relevant="additions text" aria-label="Conversation with Keith">
+        <div class="strategy-message is-ai has-hero">
+          <span class="strategy-avatar">K</span>
+          <div class="strategy-message-body">
+            <div class="strategy-message-hero strategy-home-hero">
+              <div class="strategy-hero-copy">
+                <p class="strategy-message-kicker">Legacy Defenders estate strategy</p>
+                <h2>Inherited a house? Talk to Keith.</h2>
+                <p>Tell Keith what happened in plain English. He will help you get the first answer, see the money, then drill into property, belongings, records, and help only where it matters.</p>
+                <div class="strategy-chip-row strategy-primary-actions">
+                  <button type="button" data-strategy-intent="start">Start with Keith</button>
+                  <button type="button" data-strategy-intent="keith">See Keith's example</button>
+                  <button type="button" data-strategy-handoff>Talk to us</button>
+                </div>
+                <div class="strategy-trust-row"><span>Free first strategy</span><span>No SSNs or account numbers</span><span>15-minute call available</span><span>Pittsburgh pilot for local work</span></div>
+              </div>
+              <div class="strategy-report-preview is-featured">
+                <div>
+                  <span>See a preliminary strategy</span>
+                  <strong>{{ pack.title }}</strong>
+                  <div class="strategy-report-metrics">
+                    {% for item in pack.benefit_snapshot %}
+                    <span><small>{{ item.label }}</small><b>{{ item.value }}</b></span>
+                    {% endfor %}
+                  </div>
+                  <p>Keith asks for rough facts and photos, then gives a first strategy in about 10 minutes: what may be happening, what to protect first, what the house may be worth, records, and the next safe move.</p>
+                  <p class="strategy-safety-note">Please do not upload SSNs, passwords, payment cards, full account numbers, medical records, or full tax returns.</p>
+                </div>
+                <a href="estate-strategy-report.html">Open preliminary strategy</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <form class="strategy-composer" data-strategy-composer aria-label="Message Keith">
+        <div class="strategy-attachment-tray" data-strategy-attachment-tray aria-label="Attached photos and files" hidden></div>
+        <p class="strategy-composer-error" data-strategy-composer-error role="alert" hidden></p>
+        <div class="strategy-compose-row">
+          <div class="strategy-compose-tools" aria-label="Upload and voice tools">
+            <button class="strategy-tool-button" type="button" popovertarget="strategy-attach-menu" aria-label="Add photos or files">+</button>
+            <button class="strategy-tool-button" type="button" data-strategy-record-note aria-label="Add a voice note">Mic</button>
+          </div>
+          <textarea class="strategy-compose-input" data-strategy-input rows="1" placeholder="Tell Keith what happened. One sentence is enough." aria-label="Tell Keith what happened" enterkeyhint="send"></textarea>
+          <button class="strategy-send-button" type="submit" aria-label="Send message to Keith">Send</button>
+        </div>
+        <div class="strategy-attach-menu" id="strategy-attach-menu" popover="auto" aria-label="Attachment options">
+          <button type="button" data-strategy-file-trigger="camera">Take photo</button>
+          <button type="button" data-strategy-file-trigger="photos">Upload photos</button>
+          <button type="button" data-strategy-file-trigger="files">Upload PDF/records</button>
+        </div>
+        <input data-strategy-file-input="camera" type="file" accept="image/*" capture="environment" hidden>
+        <input data-strategy-file-input="photos" type="file" accept="image/*" multiple hidden>
+        <input data-strategy-file-input="files" type="file" accept="image/*,application/pdf,.pdf" multiple hidden>
+        <span class="strategy-drop-hint" data-strategy-drop-hint>Drop photos or PDFs here.</span>
+      </form>
+
+      <div hidden>
+        <span data-strategy-progress-time>10 minutes or less</span>
+        <span data-strategy-progress-note>Start with one sentence.</span>
+        <span data-strategy-progress-label>Safe start</span>
+        <span data-strategy-confidence>No data yet</span>
+        <span data-strategy-next>Choose an easy first step.</span>
+        <strong data-strategy-net>Not estimated</strong>
+        <strong data-strategy-burn>Not added</strong>
+        <strong data-strategy-unlock>Keith</strong>
+        <strong data-strategy-view-title>Start</strong>
+        <p data-strategy-view-copy>The conversation is the front door.</p>
+        <ul data-strategy-view-list></ul>
+        <ul data-strategy-todo></ul>
+        <ul data-strategy-happening></ul>
+        <ul data-strategy-asks></ul>
+        <ul data-strategy-offers></ul>
+        <span data-strategy-human-status>Legacy guide</span>
+        <strong data-strategy-belongings-headline>Not started</strong>
+        <ul data-strategy-routes><li>Nothing routed yet.</li></ul>
+        <span data-strategy-liquid>Not added</span>
+        <span data-strategy-offer>Not added</span>
+        <span data-strategy-mortgage>Not added</span>
+        <span data-strategy-funding>Not added</span>
+      </div>
+    </main>
+  </div>
+</section>

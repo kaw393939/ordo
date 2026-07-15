@@ -1,0 +1,52 @@
+name: Feature or outcome request
+description: Propose an observable product, developer, or operating outcome.
+title: "[Outcome] "
+labels:
+  - type:feature
+  - state:needs-triage
+body:
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Desired outcome
+      description: Describe what a customer, owner, operator, or developer will be able to do.
+    validations:
+      required: true
+  - type: textarea
+    id: user
+    attributes:
+      label: User and current problem
+      description: Who needs this, and what costly or confusing situation exists today?
+    validations:
+      required: true
+  - type: textarea
+    id: value
+    attributes:
+      label: Customer and business value
+      description: Explain the time, money, trust, clarity, safety, or learning created.
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Smallest complete scope
+      description: What must be included for a usable vertical slice?
+    validations:
+      required: true
+  - type: textarea
+    id: non_goals
+    attributes:
+      label: Non-goals
+      description: What related ideas should remain outside this request?
+  - type: textarea
+    id: review
+    attributes:
+      label: Human review scenario
+      description: How should Keith see, use, simulate, or judge the result without reading code?
+    validations:
+      required: true
+  - type: textarea
+    id: constraints
+    attributes:
+      label: Constraints, risks, and existing work
+      description: Relevant architecture, privacy, accessibility, recovery, compatibility, or reuse considerations.

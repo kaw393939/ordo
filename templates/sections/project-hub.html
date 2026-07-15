@@ -1,0 +1,74 @@
+<section class="project-hub-hero" aria-labelledby="project-hub-title">
+    <div class="container project-hub-shell">
+        <div class="project-hub-copy">
+            <p class="project-hub-kicker">Agentic Business Appliance Lab</p>
+            <h1 id="project-hub-title">One workspace for the framework, proofs, runtime, and UX research.</h1>
+            <p class="project-hub-lede">This site is the switchboard for a multi-project build: a reusable AI workflow framework, the Legacy Defenders vertical proof, a default consulting appliance, the Elixir runtime path, and the research that keeps the whole thing humane.</p>
+            <div class="project-hub-actions" aria-label="Primary project hub actions">
+                <a class="btn btn-primary" href="projects/framework/">Open framework</a>
+                <a class="btn btn-outline" href="projects/legacy-defenders/">Open Legacy Defenders</a>
+                <a class="btn btn-outline" href="system-brief.html">Read system brief</a>
+            </div>
+        </div>
+        <aside class="project-hub-brief" aria-label="How the system works">
+            <span>System spine</span>
+            <ol>
+                <li><strong>Conversation</strong><small>People explain the messy situation.</small></li>
+                <li><strong>Work matter</strong><small>The business case gets a durable home.</small></li>
+                <li><strong>Artifact</strong><small>AI drafts a brief, plan, packet, or proposal.</small></li>
+                <li><strong>Workflow</strong><small>DAG steps create, check, revise, and route work.</small></li>
+                <li><strong>Review</strong><small>People handle judgment, price, authority, and risk.</small></li>
+                <li><strong>Deliverable</strong><small>The approved artifact becomes useful work.</small></li>
+            </ol>
+        </aside>
+    </div>
+</section>
+
+<section class="project-hub-band" aria-labelledby="project-hub-projects-title">
+    <div class="container">
+        <div class="project-hub-section-head">
+            <p class="project-hub-kicker">Active projects</p>
+            <h2 id="project-hub-projects-title">Choose the work surface.</h2>
+            <p>Each project is allowed to have its own audience, homepage, navigation, data, and artifacts. The root page stays neutral so the projects do not overwrite each other.</p>
+        </div>
+
+        <div class="project-card-grid">
+            {% for project in project_registry.projects %}
+            <article class="project-card {{ project.card_class }}"
+                     data-project-id="{{ project.id }}"
+                     data-source-location="{{ project.current_source_location }}"
+                     data-target-location="{{ project.target_location }}"
+                     data-current-url="{{ project.current_url }}"
+                     data-intended-future-url="{{ project.intended_future_url }}">
+                <span>{{ project.status }}</span>
+                <h3>{{ project.title }}</h3>
+                <p>{{ project.description }}</p>
+                <div class="project-card-links" aria-label="{{ project.title }} start links">
+                    {% for link in project.start_links %}
+                    <a href="{{ link.url }}">{{ link.title }}</a>
+                    {% endfor %}
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="project-hub-band project-hub-band-dark" aria-labelledby="project-hub-agent-title">
+    <div class="container project-agent-grid">
+        <div>
+            <p class="project-hub-kicker">For humans and LLMs</p>
+            <h2 id="project-hub-agent-title">This is not one normal website.</h2>
+        </div>
+        <div>
+            <p>The root is the lab switchboard. Legacy Defenders is a customer-facing proof. The framework is the reusable architecture. Consulting is the default proof. Elixir is the runtime path. UX research is the evidence layer.</p>
+            <p>The system brief explains this workspace in site-friendly language. Future agents should also read the system orientation before editing because the same repo currently contains customer pages, framework doctrine, generated output, internal docs, and runtime plans.</p>
+            <div class="project-hub-actions">
+                <a class="btn btn-primary" href="system-brief.html">Read system brief</a>
+                <a class="btn btn-outline" href="system-orientation.html">Agent orientation</a>
+                <a class="btn btn-outline" href="projects/framework/">Understand the framework</a>
+                <a class="btn btn-outline" href="projects/ux-research/">Review UX evidence</a>
+            </div>
+        </div>
+    </div>
+</section>

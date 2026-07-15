@@ -1,0 +1,132 @@
+/* ====================== 13. UTILITIES ====================== */
+/* WhatsApp Float Button */
+.whatsapp-float {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, var(--whatsapp-500) 0%, var(--whatsapp-700) 100%);
+    color: var(--white);
+    border-radius: var(--radius-full);
+    font-size: 1.8rem;
+    box-shadow: var(--shadow-success);
+    z-index: 9999;
+    text-decoration: none;
+    transition: var(--transition-interactive);
+    animation: pulse-whatsapp 2s infinite
+    }
+.whatsapp-float:hover {
+    transform: scale(1.15);
+    box-shadow: var(--shadow-success-hover);
+    color: var(--white)
+    }
+.whatsapp-icon {
+    font-size: inherit
+    }
+.strategy-float {
+    position: fixed;
+    right: 12px;
+    bottom: 74px;
+    z-index: 9999;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-height: 50px;
+    max-width: min(16rem, calc(100vw - 24px));
+    padding: 0 0.95rem;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: var(--radius-full);
+    background: var(--navy-900);
+    color: var(--white);
+    font-size: 0.92rem;
+    font-weight: var(--font-weight-bold);
+    line-height: 1;
+    text-decoration: none;
+    box-shadow: 0 14px 34px rgba(16, 42, 67, 0.26);
+    transition: var(--transition-interactive);
+}
+.strategy-float:hover {
+    transform: translateY(-2px);
+    background: var(--teal-700);
+    color: var(--white);
+}
+.strategy-float i {
+    font-size: 1rem;
+}
+/* Scroll to Top Button */
+.scroll-top {
+    position: fixed;
+    bottom: 25px;
+    right: 100px;
+    width: 45px;
+    height: 45px;
+    background: var(--navy-700);
+    color: var(--white);
+    border: none;
+    border-radius: var(--radius-full);
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transition-interactive);
+    box-shadow: 0 4px 15px rgba(10, 37, 64, 0.3);
+    font-size: var(--font-size-xl);
+    z-index: 9998
+    }
+.scroll-top.visible {
+    opacity: 1;
+    visibility: visible
+    }
+.scroll-top:hover {
+    background: var(--coral-500);
+    transform: translatey(-3px)
+    }
+
+/* Floating controls final placement */
+.whatsapp-float {
+    right: 12px;
+    bottom: 12px;
+    width: 50px;
+    height: 50px;
+    font-size: 1.45rem;
+}
+
+@media (max-width: 768px) {
+    body.contact-in-view .whatsapp-float,
+    body.contact-in-view .strategy-float,
+    body.nav-open .strategy-float,
+    body.nav-open .whatsapp-float {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transform: translateY(10px) scale(0.92);
+        animation: none;
+    }
+}
+
+.scroll-top {
+    display: none !important;
+}
+
+@media (max-width: 768px) {
+    .whatsapp-float {
+        bottom: 20px;
+        right: 20px;
+        width: 55px;
+        height: 55px;
+    }
+
+    .strategy-float {
+        right: 20px;
+        bottom: 86px;
+        min-height: 46px;
+        padding-inline: 0.82rem;
+        font-size: 0.86rem;
+    }
+
+    .scroll-top {
+        right: 80px;
+        width: 40px;
+        height: 40px;
+    }
+}

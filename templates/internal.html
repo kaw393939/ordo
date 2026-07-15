@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% from "macros/ui.html" import public_hero %}
+
+{% block content %}
+{% set default_stats = [
+    {"number": "0-90", "label": "Days To Prove"},
+    {"number": "1", "label": "Completed Customer"}
+] %}
+{{ public_hero(page, stats=(page.stats if page.stats else default_stats)) }}
+
+<section class="section-spacing">
+    <div class="container">
+        {% if page.ux_docs %}
+        {% set ux_nav = [
+            {"id": "ux-research", "title": "UX Overview", "url": "ux-research.html"},
+            {"id": "ux-persona-out-of-town-executor", "title": "Erin: Out-of-Town", "url": "ux-persona-out-of-town-executor.html"},
+            {"id": "ux-persona-local-caregiver", "title": "Marcus: Local Caregiver", "url": "ux-persona-local-caregiver.html"},
+            {"id": "ux-persona-cash-poor-equity-rich", "title": "Denise: Cash Poor", "url": "ux-persona-cash-poor-equity-rich.html"},
+            {"id": "ux-persona-nearly-insolvent", "title": "Tom: Estate At Risk", "url": "ux-persona-nearly-insolvent.html"},
+            {"id": "ux-think-aloud-protocol", "title": "Think-Aloud Protocol", "url": "ux-think-aloud-protocol.html"},
+            {"id": "ux-report-library", "title": "Report Library", "url": "ux-report-library.html"}
+        ] %}
+        <div class="founder-docs-layout ux-docs-layout">
+            <aside class="founder-docs-nav ux-docs-nav" aria-label="UX docs">
+                <p>UX research</p>
+                <nav>
+                    {% for item in ux_nav %}
+                    <a href="{{ item.url }}"{% if page.page_id == item.id %} aria-current="page"{% endif %}>{{ item.title }}</a>
+                    {% endfor %}
+                </nav>
+            </aside>
+            <div class="content-page founder-docs-content ux-docs-content">
+                {{ content | safe }}
+            </div>
+        </div>
+        {% elif page.founder_docs %}
+        {% set founder_nav = [
+            {"id": "founder-plan", "title": "Overview", "url": "founder-plan.html"},
+            {"id": "founder-problem", "title": "Problem And Customer", "url": "founder-problem.html"},
+            {"id": "founder-ai-platform", "title": "AI Platform", "url": "founder-ai-platform.html"},
+            {"id": "founder-market-model", "title": "Market Model", "url": "founder-market-model.html"},
+            {"id": "founder-startup-costs", "title": "Startup Costs", "url": "founder-startup-costs.html"},
+            {"id": "founder-go-to-market", "title": "Go To Market", "url": "founder-go-to-market.html"},
+            {"id": "founder-franchise-model", "title": "Franchise Model", "url": "founder-franchise-model.html"},
+            {"id": "founder-economics", "title": "Economics And Fundraise", "url": "founder-economics.html"},
+            {"id": "founder-trust", "title": "Trust And Guardrails", "url": "founder-trust.html"}
+        ] %}
+        <div class="founder-docs-layout">
+            <aside class="founder-docs-nav" aria-label="Founder docs">
+                <p>Founder docs</p>
+                <nav>
+                    {% for item in founder_nav %}
+                    <a href="{{ item.url }}"{% if page.page_id == item.id %} aria-current="page"{% endif %}>{{ item.title }}</a>
+                    {% endfor %}
+                </nav>
+            </aside>
+            <div class="content-page founder-docs-content">
+                {{ content | safe }}
+            </div>
+        </div>
+        {% else %}
+        <div class="content-page">
+            {{ content | safe }}
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

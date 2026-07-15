@@ -1,0 +1,234 @@
+[
+  {
+    "id": "dana-urgent-bills",
+    "name": "Dana: urgent bills / remote executor",
+    "shortLabel": "Dana",
+    "description": "Out-of-state executor needs a plan before carrying costs force a rushed sale.",
+    "customerName": "Dana Williams",
+    "customerRole": "out-of-town executor",
+    "serviceArea": "Allegheny County, PA",
+    "urgency": "Needs a plan before the next mortgage and utility cycle",
+    "matterTitle": "Williams Estate Strategy",
+    "initialMessage": "Tell me what is happening with the house, the bills, and your authority. I will turn it into a draft strategy you can revise before a human reviews it.",
+    "knownFacts": [
+      "House is in Allegheny County, Pennsylvania.",
+      "Customer is the named executor and lives out of state.",
+      "Property appears to have deferred maintenance and a full basement.",
+      "There are utility bills due within two weeks.",
+      "Customer wants to avoid a lowball investor offer if there is a better path."
+    ],
+    "missingFacts": [
+      "Confirmed mortgage payoff and arrears.",
+      "Insurance status and vacancy rules.",
+      "Cleanout access and any hazardous materials.",
+      "Whether all heirs agree on sale timing.",
+      "Recent property photos from each major room."
+    ],
+    "riskFlags": [
+      { "label": "Cash pressure", "severity": "high", "detail": "Carrying costs may force a rushed decision." },
+      { "label": "Remote authority", "severity": "medium", "detail": "Executor can act, but staff should confirm documents before promising service scope." },
+      { "label": "Property unknowns", "severity": "medium", "detail": "Repair, cleanout, and resale assumptions depend on photos and walkthrough data." }
+    ],
+    "recommendedServiceFit": "Managed estate sale preparation with staged cleanout, records triage, and property decision support.",
+    "customerSummary": "Out-of-state executor needs a practical estate property plan before carrying costs force a rushed sale.",
+    "recommendedHumanAction": "Confirm authority and risk, revise the draft into a bounded service proposal, then send approved next step to Dana.",
+    "privateStaffNotes": [
+      "Do not promise final pricing until photos and documents are verified.",
+      "Ask whether there are immediate insurance or vacancy issues.",
+      "Clarify whether cleanout can begin before all heirs agree on sale path."
+    ],
+    "artifactSummary": "Initial customer-facing strategy brief prepared from the home chat and urgent carrying-cost facts.",
+    "executiveSummary": "Start with a fast records and property-readiness pass, then decide whether to preserve retail value, accept a controlled as-is sale, or use a bridge service to buy time. The first goal is not to sell immediately. The first goal is to keep Dana from being forced into the worst option before the facts are clear.",
+    "revisionPrompt": "Please make the plan clearer about the bill deadline, the remote executor problem, and how we avoid rushing into a lowball offer.",
+    "staffNote": "Staff narrows the proposal to a bounded triage engagement, keeps price as a prototype placeholder, and clarifies exclusions before customer acceptance.",
+    "money": [
+      { "label": "Current pressure", "value": "$4,800", "detail": "Estimated next-cycle bills and urgent carrying costs." },
+      { "label": "Avoidable loss", "value": "$22k-$48k", "detail": "Potential spread between rushed offer and prepared sale path." },
+      { "label": "Decision window", "value": "10 days", "detail": "Time before costs and uncertainty narrow the options." }
+    ],
+    "options": [
+      { "title": "Stabilize then list", "fit": "Best if title, bills, and property condition are workable.", "tradeoff": "More coordination, but strongest chance of preserving value." },
+      { "title": "Controlled as-is sale", "fit": "Best if cash pressure is severe and repairs are not realistic.", "tradeoff": "Faster, but requires careful buyer and offer comparison." },
+      { "title": "Bridge and triage", "fit": "Best if the estate needs breathing room before the sale path is selected.", "tradeoff": "May add service cost, but prevents a panic sale." }
+    ],
+    "assumptions": [
+      "The executor can authorize access once identity and documents are verified.",
+      "The property can be stabilized before a final sale decision.",
+      "Photos will clarify whether cleanout-first or value-recovery-first is the stronger path."
+    ]
+  },
+  {
+    "id": "mark-smoker-hoarder",
+    "name": "Mark: smoker / hoarder cleanout risk",
+    "shortLabel": "Mark",
+    "description": "Local son needs help understanding cleanout, safety, salvage, and sale-readiness risk.",
+    "customerName": "Mark Rivera",
+    "customerRole": "local adult child",
+    "serviceArea": "Beaver County, PA",
+    "urgency": "Needs safe access before realtor photos and insurance review",
+    "matterTitle": "Rivera Cleanout Risk Strategy",
+    "initialMessage": "Tell me what rooms are blocked, what smells or hazards are present, and whether anyone has safe access. I will draft a cleanout-risk plan for human review.",
+    "knownFacts": [
+      "Customer is local and can meet providers at the property.",
+      "House has heavy smoke odor and several blocked rooms.",
+      "Basement access may be unsafe.",
+      "Family wants to preserve valuables before disposal.",
+      "Realtor will not photograph until basic access and odor issues are addressed."
+    ],
+    "missingFacts": [
+      "Photos of blocked rooms and basement stairs.",
+      "Presence of biohazards, sharps, pests, or mold.",
+      "Dumpster access and municipal restrictions.",
+      "Whether valuables or documents have already been separated.",
+      "Insurance and vacancy status."
+    ],
+    "riskFlags": [
+      { "label": "Safety access", "severity": "high", "detail": "Blocked rooms and basement stairs may require specialist cleanout before ordinary service." },
+      { "label": "Odor remediation", "severity": "medium", "detail": "Smoke odor may change sale strategy and cleanup cost." },
+      { "label": "Value recovery", "severity": "medium", "detail": "Disposal should not start until documents, valuables, and family items are separated." }
+    ],
+    "recommendedServiceFit": "Cleanout triage with safety screening, document rescue, salvage sort, and property-readiness sequencing.",
+    "customerSummary": "Local family needs a safe cleanout and salvage plan before sale preparation can begin.",
+    "recommendedHumanAction": "Screen for hazards, set cleanout boundaries, identify which tasks require specialists, and approve only a bounded triage promise.",
+    "privateStaffNotes": [
+      "Do not send general labor into unsafe rooms without hazard screen.",
+      "Ask for photos before promising cleanout timeline.",
+      "Separate salvage and document rescue from trash hauling."
+    ],
+    "artifactSummary": "Initial cleanout-risk strategy prepared from blocked-room, smoke, and property-readiness facts.",
+    "executiveSummary": "Treat the house as a safety and access problem first, a cleanout problem second, and a sale problem third. The draft plan should preserve family value while preventing staff or vendors from making promises before room conditions are verified.",
+    "revisionPrompt": "Please make the cleanout sequence clearer and show what needs specialist review before anyone promises a timeline.",
+    "staffNote": "Staff approves a photo-first hazard screen and document rescue triage, with cleanout pricing held until blocked rooms and basement access are verified.",
+    "money": [
+      { "label": "Access risk", "value": "High", "detail": "Blocked rooms may change crew type, timeline, and insurance exposure." },
+      { "label": "Salvage window", "value": "72 hours", "detail": "Family documents and valuables should be separated before disposal begins." },
+      { "label": "Pricing status", "value": "Hold", "detail": "Final cleanout pricing waits for photos and hazard screen." }
+    ],
+    "options": [
+      { "title": "Photo-first hazard screen", "fit": "Best when access and safety are uncertain.", "tradeoff": "Slower than sending a crew, but avoids unsafe promises." },
+      { "title": "Document rescue visit", "fit": "Best when family items and records may be mixed with trash.", "tradeoff": "Preserves value before full cleanout cost is known." },
+      { "title": "Specialist cleanout route", "fit": "Best if pests, biohazards, or structural issues are present.", "tradeoff": "Higher cost, but safer and more realistic." }
+    ],
+    "assumptions": [
+      "Photos can be gathered without entering unsafe rooms.",
+      "Specialist review may be required before cleanout.",
+      "Family wants salvage and document protection before disposal."
+    ]
+  },
+  {
+    "id": "elise-equity-rich",
+    "name": "Elise: cash-poor / equity-rich estate",
+    "shortLabel": "Elise",
+    "description": "Executor has house value but little liquid cash for bills, prep, and professional help.",
+    "customerName": "Elise Carter",
+    "customerRole": "executor with limited estate cash",
+    "serviceArea": "Washington County, PA",
+    "urgency": "Needs to preserve equity without paying large upfront costs blindly",
+    "matterTitle": "Carter Equity Preservation Plan",
+    "initialMessage": "Tell me what cash is available, what bills are due, and what the property may be worth. I will draft a value-preservation plan for review.",
+    "knownFacts": [
+      "Estate has little cash available for repairs or cleanout.",
+      "The house appears to have meaningful equity.",
+      "Executor is worried about upfront service costs.",
+      "Several small bills are due now, but no confirmed foreclosure timeline.",
+      "Customer wants a transparent plan before choosing providers."
+    ],
+    "missingFacts": [
+      "Mortgage payoff and lien search.",
+      "Rough property value and repair condition.",
+      "Available estate cash and reimbursement rules.",
+      "Authority to approve service expenses.",
+      "Whether heirs agree on preserving market value."
+    ],
+    "riskFlags": [
+      { "label": "Liquidity gap", "severity": "high", "detail": "The estate may have value but not enough cash to reach the better sale path." },
+      { "label": "Authority to spend", "severity": "medium", "detail": "Staff must confirm who can approve service expenses and reimbursements." },
+      { "label": "Equity leakage", "severity": "medium", "detail": "Cheap fast decisions can transfer value away from the estate." }
+    ],
+    "recommendedServiceFit": "Equity-preservation planning with cost-of-waiting estimate, provider packet, and staged approval path.",
+    "customerSummary": "Executor needs to preserve house equity while managing bills and limited estate cash.",
+    "recommendedHumanAction": "Confirm authority to spend, revise the draft into staged options, and avoid making funding promises until reviewed.",
+    "privateStaffNotes": [
+      "Do not imply financing or legal reimbursement advice.",
+      "Frame options as decision support and service sequencing.",
+      "Ask about heirs before recommending any spend-heavy path."
+    ],
+    "artifactSummary": "Initial value-preservation strategy prepared from cash constraint and equity-risk facts.",
+    "executiveSummary": "The estate may not be broke. It may be temporarily illiquid. The first draft should help Elise compare what must be paid now, what can wait, and what work might protect more value than it costs.",
+    "revisionPrompt": "Please explain the difference between being cash-poor and equity-rich, and make the staged options easier to compare.",
+    "staffNote": "Staff revises the proposal into a decision-support call and records packet review, with no financing, legal, or reimbursement promise.",
+    "money": [
+      { "label": "Estate cash", "value": "Low", "detail": "Available cash is not enough to approve large work blindly." },
+      { "label": "Equity risk", "value": "$35k+", "detail": "Potential value exposed by rushed sale or poor provider sequencing." },
+      { "label": "Decision type", "value": "Stage", "detail": "Separate must-pay costs from value-preserving optional work." }
+    ],
+    "options": [
+      { "title": "Minimal stabilization", "fit": "Best if cash is extremely tight.", "tradeoff": "Limits spend, but may leave value on the table." },
+      { "title": "Value-preservation plan", "fit": "Best if there is likely equity and enough time.", "tradeoff": "Requires better data before committing to vendors." },
+      { "title": "Provider packet first", "fit": "Best when the executor needs credible estimates before asking heirs.", "tradeoff": "Adds a planning step, but reduces blind spending." }
+    ],
+    "assumptions": [
+      "There may be enough property equity to justify careful planning.",
+      "The executor needs staged decisions rather than one large commitment.",
+      "Professional advice boundaries must be clear."
+    ]
+  },
+  {
+    "id": "sam-authority-uncertain",
+    "name": "Sam: sibling disagreement / authority uncertainty",
+    "shortLabel": "Sam",
+    "description": "Family members disagree and the customer may not yet have clear authority to act.",
+    "customerName": "Sam Patel",
+    "customerRole": "family coordinator, authority unconfirmed",
+    "serviceArea": "Westmoreland County, PA",
+    "urgency": "Needs a neutral next step before siblings make conflicting promises",
+    "matterTitle": "Patel Authority And Family Alignment Plan",
+    "initialMessage": "Tell me who has authority, who disagrees, and what decisions are being pressured. I will draft a neutral plan that routes final commitments to a human.",
+    "knownFacts": [
+      "Multiple siblings are involved in property decisions.",
+      "Customer is coordinating but authority is not confirmed.",
+      "One sibling wants a fast investor offer.",
+      "Another sibling wants to clean and list.",
+      "The house has records and belongings that need sorting."
+    ],
+    "missingFacts": [
+      "Named executor or administrator.",
+      "Whether probate has been opened.",
+      "Written agreement from decision-makers.",
+      "Immediate bill or property deadlines.",
+      "Inventory of belongings and family keepsakes."
+    ],
+    "riskFlags": [
+      { "label": "Authority unclear", "severity": "high", "detail": "No provider promise should be made until the decision-maker is confirmed." },
+      { "label": "Family conflict", "severity": "high", "detail": "Conflicting promises can create rework, delay, and trust damage." },
+      { "label": "Belongings sensitivity", "severity": "medium", "detail": "Records and keepsakes need a careful plan before disposal or sale." }
+    ],
+    "recommendedServiceFit": "Authority-first alignment packet with neutral comparison, missing-facts checklist, and staff-reviewed next step.",
+    "customerSummary": "Family needs a neutral decision packet before anyone commits to sale, cleanout, or provider work.",
+    "recommendedHumanAction": "Confirm authority, rewrite the draft to avoid taking sides, and approve only a next-step alignment conversation.",
+    "privateStaffNotes": [
+      "Do not accept work authorization from Sam until authority is confirmed.",
+      "Avoid language that favors one sibling's plan.",
+      "Offer a neutral packet and facilitated next-step conversation."
+    ],
+    "artifactSummary": "Initial authority-first strategy prepared from family disagreement and missing-decision-maker facts.",
+    "executiveSummary": "The safest first move is not choosing the sale path. It is identifying who can decide, what facts are missing, and which options the family is actually comparing. This keeps the AI from turning conflict into a premature promise.",
+    "revisionPrompt": "Please make this sound neutral so neither sibling feels blamed, and make the authority questions more obvious.",
+    "staffNote": "Staff approves only an authority-first alignment call and neutral comparison packet. No cleanout, sale, or pricing promise until the authorized decision-maker is confirmed.",
+    "money": [
+      { "label": "Authority status", "value": "Unclear", "detail": "Final commitments are blocked until the decision-maker is confirmed." },
+      { "label": "Conflict risk", "value": "High", "detail": "Competing sibling plans can cause delay and duplicate work." },
+      { "label": "Best next step", "value": "Align", "detail": "Build a neutral packet before choosing a sale route." }
+    ],
+    "options": [
+      { "title": "Authority-first call", "fit": "Best when no one is sure who can approve.", "tradeoff": "Blocks premature promises, but may feel slower." },
+      { "title": "Neutral comparison packet", "fit": "Best when siblings are arguing over sale paths.", "tradeoff": "Helps discussion, but does not replace legal authority." },
+      { "title": "Belongings hold plan", "fit": "Best when records and keepsakes are at risk.", "tradeoff": "Preserves family trust before cleanout decisions." }
+    ],
+    "assumptions": [
+      "Authority must be confirmed before service commitments.",
+      "The artifact should help the family compare without choosing sides.",
+      "A human reviewer should approve all customer-facing promises."
+    ]
+  }
+]

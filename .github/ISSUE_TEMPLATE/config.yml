@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/kaw393939/ordo/security/advisories/new
+    about: Report vulnerabilities and sensitive security information privately.
+  - name: Development documentation
+    url: https://github.com/kaw393939/ordo/tree/main/development-docs
+    about: Read the current state, roadmap, architecture, and contribution process first.

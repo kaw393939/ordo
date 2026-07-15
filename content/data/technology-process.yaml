@@ -1,0 +1,90 @@
+technology_process:
+  section_title: "Technology First, People When It Counts"
+  section_subtitle: "Legacy Defenders is being built as an inherited-home operating system. Families get education, strategy chat, a free first prequalification report, checklists, photos, deadlines, records, and Estate Math online first. We charge for revisions, heavier workspace usage, and when a human needs to review, visit, sort, coordinate, package records, or execute."
+  image: "images/technology/ai-care-planning.jpg"
+  image_alt: "A care coordinator using a tablet with an heir to review home planning and tagged belongings"
+  kicker: "Client-first estate technology"
+  intro: "The app should help a grieving executor think clearly from a phone: upload photos, see what the house could become, ask questions, track deadlines, understand carrying costs, sort belongings, compare financial paths, and decide when human help is worth paying for."
+  proof_line: "Keith's home is the original case study: smoke, hoarding, title confusion, insurance mistakes, legal quotes, belongings, and a restomod path that preserved roughly $80,000-$100,000 in value."
+  chips:
+    - "Estate strategy chat"
+    - "Free first report"
+    - "Estate Math dashboard"
+    - "House Vision previews"
+    - "Photo and document upload"
+    - "QR item tracking"
+    - "Executor and heir views"
+    - "Deadline notifications"
+    - "Provider and lawyer portals"
+  cards:
+    - id: ai-chat
+      title: "Strategy Chat Built Into The Workspace"
+      icon: "fa-comments"
+      description: "The customer should be able to send photos, bills, notices, item images, and questions from a phone while standing in the house."
+      bullets:
+        - "Ask what to do first"
+        - "Extract tasks and missing records from messages"
+        - "Update the dashboard, item log, and document checklist"
+
+    - id: estate-math
+      title: "Compare The Real Financial Paths"
+      icon: "fa-calculator"
+      description: "Estate Math helps the executor compare sell-fast, clear-and-list, rent-ready, market-ready, restomod, or hold paths before irreversible choices."
+      bullets:
+        - "As-is offer vs appraised current and future value"
+        - "Cash, vehicle sale, item sale, loan, and sale-proceeds offset paths"
+        - "Carrying costs, timeline, risk, and likely net outcome"
+
+    - id: house-vision
+      title: "House Vision: Now, Intended, Progress"
+      icon: "fa-wand-magic-sparkles"
+      description: "Families should be able to upload room photos and see practical restomod concepts before approving expensive work."
+      bullets:
+        - "Preserve wood floors, trim, doors, masonry, and character where practical"
+        - "Preview kitchens, baths, lighting, paint, tile, drywall, and layout options"
+        - "Track current condition, intended result, contractor scope, and progress photos"
+
+    - id: market-data
+      title: "Price Belongings With Better Information"
+      icon: "fa-chart-line"
+      description: "The workspace helps identify items and organize research. The first preliminary strategy is free; credits meter heavier follow-up usage, and real sold-comps and sale-time signals help decide what is worth selling, storing, donating, bundling, or discarding."
+      bullets:
+        - "Estimated range, not an appraisal"
+        - "Likely time-to-sell and storage tradeoffs"
+        - "Handling fees and pass-through costs shown clearly"
+
+    - id: heir-portal
+      title: "Executor And Heir Item Views"
+      icon: "fa-people-arrows"
+      description: "The executor needs control; heirs need clarity. Item views can reduce calls, confusion, and emotional conflict."
+      bullets:
+        - "Executor-approved item assignments and notes"
+        - "Heir pickup, shipping, handling, and delivery choices"
+        - "Distribution, sale, donation, return, and disposal records"
+
+    - id: executor-portal
+      title: "Executor Workspace"
+      icon: "fa-table-columns"
+      description: "Each estate should have tasks, deadlines, documents, photos, item routes, provider approvals, cost scenarios, and a full decision history."
+      bullets:
+        - "First 48 hours, first week, first 30 days"
+        - "Mortgage, tax, insurance, utility, and lawn reminders"
+        - "Professional-ready records export"
+
+    - id: professional-portal
+      title: "Lawyer, CPA & Realtor Handoff"
+      icon: "fa-folder-open"
+      description: "Professionals should receive clean, client-authorized packets instead of scattered texts, photos, and invoices."
+      bullets:
+        - "REV-1500 readiness checklist"
+        - "Deed/title and appraisal questions"
+        - "Asset, debt, expense, receipt, and property-work summaries"
+
+    - id: provider-portal
+      title: "Provider Work Orders"
+      icon: "fa-clipboard-check"
+      description: "Service providers should see only what they need: scope, schedule, access notes, required photos, invoice upload, and completion status."
+      bullets:
+        - "Cleaner, mover, appraiser, storage, lawn, repair, and trade workflows"
+        - "Client approval before work and spending"
+        - "Photos, receipts, and closeout records"

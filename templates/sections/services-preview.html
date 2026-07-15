@@ -1,0 +1,50 @@
+{% from "macros/ui.html" import section_header, cta_content, icon %}
+
+<section class="services-preview site-process" id="services">
+    <div class="container">
+        {{ section_header('A Simple Process For A Complicated Moment', 'Start with the house, the costs, and the next decision. Then coordinate only the work that helps the estate move forward.') }}
+
+        <div class="process-flow" aria-label="Legacy Defenders process">
+            <article class="process-step">
+                <span class="process-number">1</span>
+                <div class="process-icon">{{ icon("fa-calculator") }}</div>
+                <h3>Understand The Estate Math</h3>
+                <p>Identify urgent risks, carrying costs, belongings pressure, provider needs, and what must happen before larger money is spent.</p>
+            </article>
+
+            <article class="process-step">
+                <span class="process-number">2</span>
+                <div class="process-icon">{{ icon("fa-qrcode") }}</div>
+                <h3>Inventory & Clear The Bottleneck</h3>
+                <p>Photograph and route belongings so cleaning, repairs, sale prep, move-in, storage, donation, or family distribution can happen with records.</p>
+            </article>
+
+            <article class="process-step">
+                <span class="process-number">3</span>
+                <div class="process-icon">{{ icon("fa-handshake") }}</div>
+                <h3>Coordinate Trusted Services</h3>
+                <p>Use proven local providers and clear scopes for cleaning, moving, storage, disposal, maintenance, repairs, and market-ready work.</p>
+            </article>
+        </div>
+
+        <div class="process-outcome">
+            <div>
+                <span class="outcome-label">The goal</span>
+                <strong>Help the executor perform the house-side work with less friction.</strong>
+            </div>
+            <p>We help families save time, reduce scattered coordination, and keep the executor's records clear.</p>
+        </div>
+
+        <div class="services-cta">
+            {{ cta_content(
+                'Need To Understand A Specific House?',
+                'Start with the free estate strategy. If the estate needs a person, talk to us. If local eyes would help, a home visit turns the house, belongings, costs, and provider needs into a practical snapshot.',
+                'index.html',
+                'Talk to Keith',
+                'btn btn-primary btn-lg',
+                data_cta='view_service_details',
+                data_section='services-preview'
+            ) }}
+        </div>
+    </div>
+</section>

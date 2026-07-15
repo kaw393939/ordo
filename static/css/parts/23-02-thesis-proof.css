@@ -1,0 +1,349 @@
+/* Thesis, governance diagram, consulting proof, and Legacy workflow */
+.thesis-line {
+    max-width: 980px;
+    margin: clamp(1.5rem, 4vw, 2.4rem) 0;
+    padding: clamp(1.2rem, 3vw, 1.8rem);
+    border-radius: 8px;
+    background: #11161a;
+    color: #f6f2eb;
+    font-size: clamp(1.35rem, 3vw, 2.2rem);
+    line-height: 1.15;
+}
+
+.thesis-line strong {
+    color: inherit;
+}
+
+.thesis-artifact-stack,
+.legacy-workflow {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1px;
+    overflow: hidden;
+    margin: clamp(1.5rem, 4vw, 2.4rem) 0;
+    border: 1px solid rgba(22, 59, 81, 0.12);
+    border-radius: 8px;
+    background: rgba(22, 59, 81, 0.12);
+}
+
+.legacy-workflow {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.thesis-artifact-stack article,
+.legacy-workflow article {
+    min-width: 0;
+    padding: clamp(1rem, 2vw, 1.35rem);
+    background: #ffffff;
+}
+
+.thesis-artifact-stack span,
+.legacy-workflow span {
+    display: inline-grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    margin-bottom: 0.8rem;
+    border-radius: 50%;
+    background: #12231f;
+    color: #7ee4cf;
+    font-weight: 850;
+}
+
+.thesis-artifact-stack strong,
+.legacy-workflow strong {
+    display: block;
+    color: #102a43;
+}
+
+.thesis-artifact-stack p,
+.legacy-workflow p {
+    margin: 0.45rem 0 0;
+    color: #52606d;
+    line-height: 1.52;
+}
+
+.thesis-path {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.6rem;
+    margin: 1.4rem 0;
+}
+
+.thesis-path span {
+    display: grid;
+    min-height: 4rem;
+    place-items: center;
+    padding: 0.8rem;
+    border: 1px solid rgba(8, 123, 111, 0.24);
+    border-radius: 8px;
+    background: #f0fcfb;
+    color: #17322d;
+    font-weight: 800;
+    text-align: center;
+}
+
+.race-diagram {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.82fr);
+    grid-template-areas:
+        "track pit"
+        "finish pit"
+        "telemetry telemetry";
+    gap: 1rem;
+    margin: clamp(1.5rem, 4vw, 2.6rem) 0;
+}
+
+.race-lane,
+.pit-lane,
+.finish-lane,
+.telemetry-lane {
+    min-width: 0;
+    padding: clamp(1rem, 2.4vw, 1.5rem);
+    border: 1px solid rgba(22, 59, 81, 0.14);
+    border-radius: 8px;
+    background: #ffffff;
+}
+
+.race-lane {
+    grid-area: track;
+    background: #f0fcfb;
+}
+
+.pit-lane {
+    grid-area: pit;
+    background: #fff7ed;
+    border-color: rgba(250, 82, 82, 0.22);
+}
+
+.finish-lane {
+    grid-area: finish;
+    background: #11161a;
+    color: #f6f2eb;
+}
+
+.telemetry-lane {
+    grid-area: telemetry;
+    background: #fbfaf6;
+}
+
+.race-diagram span,
+.consulting-proof-demo span,
+.review-queue span {
+    display: block;
+    margin-bottom: 0.45rem;
+    color: #087b6f;
+    font-size: 0.76rem;
+    font-weight: 850;
+    letter-spacing: 0;
+    text-transform: uppercase;
+}
+
+.pit-lane span {
+    color: #b42318;
+}
+
+.race-diagram strong {
+    display: block;
+    color: #102a43;
+    font-size: clamp(1.2rem, 2vw, 1.7rem);
+    line-height: 1.15;
+}
+
+.race-diagram .finish-lane span,
+.race-diagram .finish-lane strong,
+.race-diagram .finish-lane p {
+    color: #f6f2eb;
+}
+
+.race-diagram p {
+    margin: 0.85rem 0 0;
+}
+
+.race-steps,
+.pit-grid {
+    display: grid;
+    gap: 0.45rem;
+    margin-top: 1rem;
+}
+
+.race-steps {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.pit-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.race-steps b,
+.pit-grid b {
+    display: grid;
+    min-height: 2.5rem;
+    place-items: center;
+    padding: 0.45rem;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.82);
+    color: #102a43;
+    font-size: 0.86rem;
+    text-align: center;
+}
+
+.consulting-proof-demo {
+    display: grid;
+    gap: clamp(1rem, 2.5vw, 1.5rem);
+    margin: clamp(1.5rem, 4vw, 2.5rem) 0;
+    padding: clamp(1rem, 3vw, 1.6rem);
+    border: 1px solid rgba(22, 59, 81, 0.14);
+    border-radius: 8px;
+    background: #fbfaf6;
+}
+
+.proof-controls {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.8rem;
+}
+
+.proof-controls label {
+    display: grid;
+    gap: 0.35rem;
+    min-width: 0;
+}
+
+.proof-controls select {
+    width: 100%;
+    min-height: 2.9rem;
+    padding: 0.55rem 0.7rem;
+    border: 1px solid rgba(22, 59, 81, 0.18);
+    border-radius: 8px;
+    background: #ffffff;
+    color: #102a43;
+    font: inherit;
+    font-weight: 700;
+}
+
+.scenario-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+}
+
+.scenario-row button {
+    min-height: 2.5rem;
+    padding: 0.55rem 0.8rem;
+    border: 1px solid rgba(22, 59, 81, 0.16);
+    border-radius: 8px;
+    background: #ffffff;
+    color: #102a43;
+    font: inherit;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.scenario-row button[aria-pressed="true"] {
+    background: #12231f;
+    color: #7ee4cf;
+}
+
+.opportunity-brief {
+    display: grid;
+    grid-template-columns: minmax(0, 0.75fr) minmax(20rem, 1fr);
+    gap: 1rem;
+    padding: clamp(1rem, 3vw, 1.5rem);
+    border-radius: 8px;
+    background: #11161a;
+    color: #f6f2eb;
+}
+
+.opportunity-brief h3 {
+    margin: 0;
+    color: #f6f2eb;
+    font-size: clamp(1.6rem, 3vw, 2.5rem);
+    line-height: 1.05;
+}
+
+.opportunity-brief p {
+    color: rgba(246, 242, 235, 0.78);
+}
+
+.opportunity-brief dl {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px;
+    overflow: hidden;
+    margin: 0;
+    border: 1px solid rgba(246, 242, 235, 0.14);
+    border-radius: 8px;
+    background: rgba(246, 242, 235, 0.14);
+}
+
+.opportunity-brief dl div {
+    min-width: 0;
+    padding: 0.85rem;
+    background: rgba(246, 242, 235, 0.06);
+}
+
+.opportunity-brief dt {
+    color: #7ee4cf;
+    font-size: 0.74rem;
+    font-weight: 850;
+    text-transform: uppercase;
+}
+
+.opportunity-brief dd {
+    margin: 0.35rem 0 0;
+    color: #f6f2eb;
+    line-height: 1.38;
+}
+
+.review-queue {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1px;
+    overflow: hidden;
+    border: 1px solid rgba(22, 59, 81, 0.12);
+    border-radius: 8px;
+    background: rgba(22, 59, 81, 0.12);
+}
+
+.review-queue article {
+    min-width: 0;
+    padding: clamp(1rem, 2.2vw, 1.35rem);
+    background: #ffffff;
+}
+
+.review-queue strong {
+    display: block;
+    color: #102a43;
+}
+
+.review-queue p {
+    margin: 0.45rem 0 0;
+    color: #52606d;
+}
+
+@media (max-width: 980px) {
+    .thesis-artifact-stack,
+    .legacy-workflow,
+    .thesis-path,
+    .proof-controls,
+    .review-queue {
+        grid-template-columns: 1fr;
+    }
+
+    .race-diagram {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "track"
+            "pit"
+            "finish"
+            "telemetry";
+    }
+
+    .race-steps,
+    .pit-grid,
+    .opportunity-brief,
+    .opportunity-brief dl {
+        grid-template-columns: 1fr;
+    }
+}

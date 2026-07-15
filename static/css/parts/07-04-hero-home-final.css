@@ -1,0 +1,520 @@
+/* Home strategy app */
+.page-home .header,
+.page-home .scroll-top {
+    display: none !important;
+}
+
+.page-home #main-content {
+    min-height: 100dvh;
+}
+
+.home-strategy-app {
+    --strategy-bg: #0d0f12;
+    --strategy-surface: #13161b;
+    --strategy-surface-2: #1a1e25;
+    --strategy-surface-3: #232832;
+    --strategy-line: rgba(255, 255, 255, 0.085);
+    --strategy-line-strong: rgba(255, 255, 255, 0.15);
+    --strategy-text: #f6f2eb;
+    --strategy-muted: #aaa49a;
+    --strategy-soft: #d6d0c6;
+    --strategy-green: #66d6bb;
+    --strategy-amber: #f2b35d;
+    --strategy-coral: #f36f6c;
+    --strategy-user: #edf8f5;
+    --strategy-user-text: #12201d;
+    --strategy-ai: #1d2129;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    height: 100dvh;
+    min-height: 40rem;
+    overflow: hidden;
+    background: var(--strategy-bg);
+    color: var(--strategy-text);
+}
+
+.home-app-top {
+    display: grid;
+    grid-template-columns: minmax(12rem, auto) minmax(0, 1fr) auto;
+    gap: clamp(0.75rem, 1.5vw, 1.4rem);
+    align-items: center;
+    min-height: 3.85rem;
+    padding: 0.58rem clamp(0.9rem, 2vw, 1.6rem);
+    border-bottom: 1px solid var(--strategy-line);
+    background: rgba(13, 15, 18, 0.98);
+}
+
+.home-app-brand {
+    display: grid;
+    gap: 0.04rem;
+    color: var(--strategy-text);
+    text-decoration: none;
+}
+
+.home-app-brand span,
+.home-rail-status span {
+    color: var(--strategy-green);
+    font-size: 0.72rem;
+    font-weight: var(--font-weight-bold);
+    letter-spacing: 0;
+    text-transform: uppercase;
+}
+
+.home-app-brand strong {
+    color: var(--strategy-text);
+    font-size: 1.02rem;
+    line-height: 1.05;
+}
+
+.home-app-status {
+    display: flex;
+    min-width: 0;
+    gap: 0.42rem;
+    align-items: center;
+    justify-content: center;
+}
+
+.home-strategy-app[data-strategy-step="1"] .home-app-status span:nth-child(n+2),
+.home-strategy-app[data-strategy-step="2"] .home-app-status span:nth-child(n+2) {
+    display: none;
+}
+
+.home-strategy-app[data-strategy-step="1"] .home-app-status {
+    visibility: hidden;
+}
+
+.home-app-status span {
+    display: grid;
+    grid-template-columns: auto auto;
+    gap: 0.38rem;
+    align-items: baseline;
+    min-width: 0;
+    padding: 0.42rem 0.58rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.035);
+}
+
+.home-app-status small {
+    color: var(--strategy-muted);
+    font-size: 0.72rem;
+    font-weight: var(--font-weight-semibold);
+    line-height: 1;
+}
+
+.home-app-status strong {
+    overflow: hidden;
+    color: var(--strategy-text);
+    font-size: 0.8rem;
+    line-height: 1;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.home-app-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.home-app-actions a,
+.home-app-actions button {
+    min-height: 2.18rem;
+    padding: 0.46rem 0.68rem;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--strategy-soft);
+    font: inherit;
+    font-size: 0.86rem;
+    font-weight: var(--font-weight-semibold);
+    line-height: 1.1;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.home-app-actions a:hover,
+.home-app-actions button:hover {
+    border-color: var(--strategy-line);
+    background: var(--strategy-surface-2);
+    color: var(--strategy-text);
+}
+
+.home-app-actions .home-account-link {
+    border-color: rgba(102, 214, 187, 0.42);
+    background: rgba(102, 214, 187, 0.12);
+    color: var(--strategy-text);
+}
+
+.home-app-body {
+    display: grid;
+    grid-template-columns: clamp(15.25rem, 17vw, 18rem) minmax(0, 1fr);
+    min-height: 0;
+    overflow: hidden;
+}
+
+.home-app-rail {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: 0.75rem;
+    min-width: 0;
+    min-height: 0;
+    padding: 0.7rem;
+    border-right: 1px solid var(--strategy-line);
+    overflow: hidden;
+    background: #101216;
+}
+
+.home-strategy-app .home-app-rail .strategy-area-list {
+    display: grid;
+    align-content: start;
+    gap: 0.48rem;
+    min-height: 0;
+    overflow: auto;
+    padding-right: 0.1rem;
+}
+
+.home-strategy-app .home-app-rail .strategy-area-list button {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.7rem;
+    align-items: center;
+    min-height: 3.82rem;
+    padding: 0.72rem 0.78rem;
+    border: 1px solid rgba(255, 255, 255, 0.065);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.028);
+    color: var(--strategy-soft);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 160ms ease, border-color 160ms ease, opacity 160ms ease;
+}
+
+.home-strategy-app .home-app-rail .strategy-area-list button > span {
+    display: grid;
+    gap: 0.22rem;
+    min-width: 0;
+}
+
+.home-strategy-app .home-app-rail .strategy-area-list strong {
+    display: block;
+    color: inherit;
+    font-size: 0.95rem;
+    line-height: 1.12;
+}
+
+.home-strategy-app .home-app-rail .strategy-area-list small {
+    display: block;
+    color: var(--strategy-muted);
+    font-size: 0.74rem;
+    font-weight: var(--font-weight-medium);
+    line-height: 1.28;
+}
+
+.home-strategy-app .home-app-rail .strategy-area-list button.is-active,
+.home-strategy-app .home-app-rail .strategy-area-list button:not([disabled]):hover {
+    border-color: rgba(102, 214, 187, 0.38);
+    background: linear-gradient(135deg, rgba(102, 214, 187, 0.14), rgba(255, 255, 255, 0.045));
+    box-shadow: inset 3px 0 0 rgba(102, 214, 187, 0.78);
+    color: var(--strategy-text);
+}
+
+.home-strategy-app .home-app-rail .strategy-area-list button[disabled] {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.home-strategy-app[data-strategy-step="1"] .home-app-rail .strategy-area-list button[disabled] b {
+    display: none;
+}
+
+.home-strategy-app .home-app-rail .strategy-area-list b {
+    align-self: start;
+    padding: 0.22rem 0.38rem;
+    border: 1px solid var(--strategy-line);
+    border-radius: 999px;
+    color: var(--strategy-muted);
+    font-size: 0.62rem;
+    font-weight: var(--font-weight-bold);
+    line-height: 1;
+}
+
+.home-strategy-app .home-app-rail .strategy-area-list button.is-active b,
+.home-strategy-app .home-app-rail .strategy-area-list button.is-unlocked:not(.is-active) b {
+    border-color: rgba(102, 214, 187, 0.38);
+    background: rgba(102, 214, 187, 0.12);
+    color: var(--strategy-green);
+}
+
+.home-rail-status {
+    display: grid;
+    gap: 0.42rem;
+    min-width: 0;
+    padding: 0.68rem;
+    border: 1px solid var(--strategy-line);
+    border-radius: 8px;
+    background: var(--strategy-surface-2);
+}
+
+.home-rail-status strong {
+    color: var(--strategy-text);
+    font-size: 0.96rem;
+    line-height: 1.08;
+}
+
+.home-rail-status small {
+    color: var(--strategy-muted);
+    font-size: 0.82rem;
+    line-height: 1.32;
+}
+
+.home-progress {
+    display: block;
+    height: 0.45rem;
+    overflow: hidden;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.home-progress i {
+    display: block;
+    width: 5%;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--strategy-green), var(--strategy-amber), var(--strategy-coral));
+    transition: width 280ms ease;
+}
+
+.home-strategy-app[data-strategy-step="1"] .home-progress {
+    display: none;
+}
+
+.home-chat-workspace {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: 0.65rem;
+    min-width: 0;
+    min-height: 0;
+    padding: clamp(0.72rem, 1.45vw, 1.08rem);
+    overflow: hidden;
+    background: linear-gradient(180deg, #101216 0%, #0d0f12 100%);
+}
+
+.home-strategy-app .strategy-messages {
+    min-height: 0;
+    overflow: auto;
+    padding: clamp(0.4rem, 1.25vw, 1rem) 0.2rem 0.2rem;
+    scrollbar-color: rgba(255, 255, 255, 0.24) transparent;
+    scrollbar-width: thin;
+}
+
+.home-strategy-app .strategy-messages::-webkit-scrollbar,
+.home-strategy-app .home-app-rail .strategy-area-list::-webkit-scrollbar {
+    width: 0.55rem;
+    height: 0.55rem;
+}
+
+.home-strategy-app .strategy-messages::-webkit-scrollbar-track,
+.home-strategy-app .home-app-rail .strategy-area-list::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.home-strategy-app .strategy-messages::-webkit-scrollbar-thumb,
+.home-strategy-app .home-app-rail .strategy-area-list::-webkit-scrollbar-thumb {
+    border: 2px solid transparent;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.22);
+    background-clip: padding-box;
+}
+
+.home-strategy-app .strategy-message {
+    width: min(80rem, 100%);
+    max-width: none;
+    margin: 0 auto;
+}
+
+.home-strategy-app .strategy-message-hero h2 {
+    max-width: 13ch;
+    font-size: clamp(2.45rem, 4.65vw, 4.2rem);
+    font-weight: 720;
+    line-height: 1.02;
+}
+
+.home-strategy-app .strategy-message-body {
+    border-radius: 8px;
+}
+
+.home-strategy-app .strategy-message.has-hero .strategy-message-body {
+    padding: clamp(1.1rem, 2.6vw, 2.35rem) clamp(0.75rem, 1.6vw, 1.35rem) 0.35rem;
+    border: 0;
+    background: transparent;
+}
+
+.home-strategy-app .strategy-chip-row {
+    gap: 0.42rem;
+}
+
+.home-strategy-app .strategy-chip-row a,
+.home-strategy-app .strategy-chip-row button {
+    min-height: 2.24rem;
+    padding: 0.52rem 0.78rem;
+    font-size: 0.85rem;
+}
+
+.home-strategy-app .strategy-composer {
+    width: min(80rem, 100%);
+    margin: 0 auto;
+    border-radius: 16px;
+}
+
+@media (max-width: 1100px) {
+    .home-app-status {
+        display: none;
+    }
+
+    .home-strategy-app .strategy-message-hero h2 {
+        font-size: clamp(2rem, 5vw, 3.25rem);
+    }
+}
+
+@media (max-width: 860px) {
+    .home-strategy-app {
+        min-height: 100dvh;
+    }
+
+    .home-app-top,
+    .home-app-body {
+        grid-template-columns: 1fr;
+    }
+
+    .home-app-top {
+        gap: 0.5rem;
+        min-height: auto;
+        padding: 0.55rem;
+    }
+
+    .home-app-actions {
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+
+    .home-app-actions::-webkit-scrollbar,
+    .home-strategy-app .home-app-rail .strategy-area-list::-webkit-scrollbar {
+        display: none;
+    }
+
+    .home-app-actions a,
+    .home-app-actions button {
+        min-height: 2.05rem;
+        padding: 0.42rem 0.55rem;
+        font-size: 0.8rem;
+        white-space: nowrap;
+    }
+
+    .home-app-body {
+        grid-template-rows: auto minmax(0, 1fr);
+        overflow: hidden;
+    }
+
+    .home-app-rail {
+        grid-template-rows: auto auto;
+        gap: 0.5rem;
+        padding: 0.5rem;
+        border-right: 0;
+        border-bottom: 1px solid var(--strategy-line);
+        overflow: hidden;
+    }
+
+    .home-strategy-app .home-app-rail .strategy-area-list {
+        display: flex;
+        gap: 0.4rem;
+        overflow-x: auto;
+        padding-right: 0;
+    }
+
+    .home-strategy-app .home-app-rail .strategy-area-list button {
+        flex: 0 0 auto;
+        min-height: 2.3rem;
+        padding: 0.48rem 0.68rem;
+        border-color: var(--strategy-line);
+        border-radius: 999px;
+        background: var(--strategy-surface-2);
+        font-size: 0.82rem;
+    }
+
+    .home-strategy-app .home-app-rail .strategy-area-list small,
+    .home-strategy-app .home-app-rail .strategy-area-list b {
+        display: none;
+    }
+
+    .home-rail-status {
+        grid-template-columns: minmax(0, auto) minmax(0, 1fr);
+        align-items: center;
+        padding: 0.55rem;
+    }
+
+    .home-rail-status strong {
+        font-size: 0.86rem;
+    }
+
+    .home-rail-status small {
+        display: none;
+    }
+
+    .home-progress {
+        grid-column: 1 / -1;
+    }
+
+    .home-chat-workspace {
+        padding: 0.55rem;
+    }
+
+    .home-strategy-app .strategy-messages {
+        padding: 0.1rem 0.05rem 0.35rem;
+    }
+
+    .home-strategy-app .strategy-message,
+    .home-strategy-app .strategy-message.is-user {
+        grid-template-columns: 1.75rem minmax(0, 1fr);
+        width: 100%;
+    }
+
+    .home-strategy-app .strategy-message.is-user .strategy-avatar {
+        order: 0;
+    }
+
+    .home-strategy-app .strategy-message.has-hero .strategy-message-body {
+        padding: 0.75rem 0.2rem 0.2rem;
+    }
+
+    .home-strategy-app .strategy-message-hero h2 {
+        max-width: 18ch;
+        font-size: 1.65rem;
+        line-height: 1.06;
+    }
+
+    .home-strategy-app .strategy-composer {
+        width: 100%;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        border-radius: 14px;
+    }
+
+    .home-strategy-app .strategy-compose-tools {
+        grid-column: auto;
+    }
+}
+
+@media (max-width: 560px) {
+    .home-app-brand strong {
+        font-size: 0.95rem;
+    }
+
+    .home-strategy-app .strategy-message-hero h2 {
+        font-size: 1.46rem;
+    }
+}

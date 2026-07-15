@@ -1,0 +1,349 @@
+@container (max-width: 44rem) {
+    .page-estate-strategy-report .recommended-path,
+    .page-estate-strategy-report .brief-service-grid,
+    .page-estate-strategy-report .funding-strip,
+    .page-estate-strategy-report .choice-comparison,
+    .page-estate-strategy-report .unlock-module-grid,
+    .page-estate-strategy-report .briefing-grid,
+    .page-estate-strategy-report .brief-next-grid,
+    .page-estate-strategy-report .next-action-row,
+    .page-estate-strategy-report .evidence-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .page-estate-strategy-report .brief-photo-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .page-estate-strategy-report .brief-route-flow {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .page-estate-strategy-report .brief-audio-card {
+        grid-template-columns: auto minmax(0, 1fr);
+    }
+
+    .page-estate-strategy-report .brief-audio-duration {
+        justify-self: start;
+    }
+
+    .page-estate-strategy-report .brief-transcript {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 76rem) {
+    .page-estate-strategy-report .brief-app-top {
+        grid-template-columns: minmax(11rem, auto) 1fr;
+    }
+
+    .page-estate-strategy-report .brief-app-status {
+        justify-content: flex-end;
+    }
+
+    .page-estate-strategy-report .brief-app-actions {
+        grid-column: 1 / -1;
+        justify-content: flex-start;
+    }
+
+    .page-estate-strategy-report .brief-hero {
+        grid-template-columns: 1fr;
+    }
+
+    .page-estate-strategy-report .brief-metric-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .page-estate-strategy-report .brief-service-grid,
+    .page-estate-strategy-report .funding-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .page-estate-strategy-report .workflow-strip {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .page-estate-strategy-report .brief-next-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 56rem) {
+    .page-estate-strategy-report .brief-app-top {
+        position: static;
+        grid-template-columns: 1fr;
+        min-height: auto;
+    }
+
+    .page-estate-strategy-report .brief-app-status {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.35rem;
+        justify-content: flex-start;
+        overflow: visible;
+    }
+
+    .page-estate-strategy-report .brief-app-status::-webkit-scrollbar {
+        display: none;
+    }
+
+    .page-estate-strategy-report .brief-app-status span {
+        grid-template-columns: 1fr;
+        gap: 0.18rem;
+        padding: 0.48rem 0.52rem;
+    }
+
+    .page-estate-strategy-report .brief-app-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.28rem;
+        overflow: visible;
+    }
+
+    .page-estate-strategy-report .brief-app-actions::-webkit-scrollbar {
+        display: none;
+    }
+
+    .page-estate-strategy-report .brief-app-actions a,
+    .page-estate-strategy-report .brief-app-actions button {
+        border-color: var(--brief-line-strong);
+        background: rgba(255, 255, 255, 0.04);
+        width: 100%;
+    }
+
+    .page-estate-strategy-report .brief-mobile-nav {
+        display: flex;
+        top: 0;
+    }
+
+    .page-estate-strategy-report .brief-app-body {
+        display: block;
+    }
+
+    .page-estate-strategy-report .brief-rail {
+        display: none;
+    }
+
+    .page-estate-strategy-report .brief-main {
+        padding: 0.85rem;
+        padding-bottom: 3rem;
+    }
+
+    .page-estate-strategy-report .briefing-section.is-mobile-collapsible {
+        display: block;
+        padding: 0;
+        overflow: hidden;
+    }
+
+    .page-estate-strategy-report .brief-section-toggle {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        gap: 0.18rem 0.65rem;
+        align-items: center;
+        width: 100%;
+        min-height: 4.45rem;
+        padding: 0.82rem 0.92rem;
+        border: 0;
+        border-bottom: 1px solid var(--brief-line);
+        background: rgba(255, 255, 255, 0.026);
+        color: var(--brief-text);
+        font: inherit;
+        text-align: left;
+    }
+
+    .page-estate-strategy-report .brief-section-toggle::after {
+        content: "+";
+        grid-column: 3;
+        grid-row: 1 / span 2;
+        align-self: center;
+        color: var(--brief-green);
+        font-size: 1.2rem;
+        font-weight: var(--font-weight-bold);
+    }
+
+    .page-estate-strategy-report .brief-section-toggle[aria-expanded="true"]::after {
+        content: "-";
+    }
+
+    .page-estate-strategy-report .brief-section-toggle span {
+        grid-row: 1 / span 2;
+        color: var(--brief-green);
+        font-size: 0.72rem;
+        font-weight: var(--font-weight-bold);
+    }
+
+    .page-estate-strategy-report .brief-section-toggle strong {
+        overflow: hidden;
+        color: var(--brief-text);
+        font-size: 0.95rem;
+        line-height: 1.15;
+        text-overflow: ellipsis;
+    }
+
+    .page-estate-strategy-report .brief-section-toggle small {
+        color: var(--brief-muted);
+        font-size: 0.72rem;
+        font-weight: var(--font-weight-semibold);
+        line-height: 1.12;
+    }
+
+    .page-estate-strategy-report .brief-section-toggle:focus-visible {
+        outline: 2px solid var(--brief-green);
+        outline-offset: -3px;
+    }
+
+    .page-estate-strategy-report .brief-section-content {
+        display: grid;
+        gap: 0.85rem;
+        padding: 0.9rem;
+    }
+
+    .page-estate-strategy-report .briefing-section.is-collapsed .brief-section-content {
+        display: none;
+    }
+
+    .page-estate-strategy-report .brief-hero h1 {
+        font-size: clamp(1.85rem, 7.4vw, 2.85rem);
+        line-height: 1.04;
+    }
+
+    .page-estate-strategy-report .brief-section-head h2 {
+        font-size: clamp(1.5rem, 5.7vw, 2.1rem);
+        line-height: 1.08;
+    }
+
+    .page-estate-strategy-report .brief-metric-row,
+    .page-estate-strategy-report .recommended-path,
+    .page-estate-strategy-report .brief-abstract-grid,
+    .page-estate-strategy-report .brief-service-grid,
+    .page-estate-strategy-report .funding-strip,
+    .page-estate-strategy-report .choice-comparison,
+    .page-estate-strategy-report .unlock-module-grid,
+    .page-estate-strategy-report .brief-next-grid,
+    .page-estate-strategy-report .next-action-row,
+    .page-estate-strategy-report .evidence-grid,
+    .page-estate-strategy-report .briefing-grid,
+    .page-estate-strategy-report .brief-photo-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .page-estate-strategy-report .workflow-strip,
+    .page-estate-strategy-report .workflow-strip.is-inline {
+        grid-template-columns: 1fr;
+    }
+
+    .page-estate-strategy-report .brief-burn-meter article {
+        grid-template-columns: 5.4rem minmax(6rem, 1fr) 4.8rem;
+    }
+
+    .page-estate-strategy-report .companion-panel {
+        grid-template-columns: 1fr;
+    }
+
+    .page-estate-strategy-report .brief-audio-mini {
+        right: 0.65rem;
+        bottom: 0.65rem;
+        left: 0.65rem;
+        width: auto;
+    }
+}
+
+@media (max-width: 38rem) {
+    .page-estate-strategy-report .brief-app-actions a,
+    .page-estate-strategy-report .brief-app-actions button,
+    .page-estate-strategy-report .brief-button,
+    .page-estate-strategy-report .next-action-row a,
+    .page-estate-strategy-report .brief-next-grid a,
+    .page-estate-strategy-report .companion-actions a {
+        min-height: 2.55rem;
+        padding-right: 0.8rem;
+        padding-left: 0.8rem;
+    }
+
+    .page-estate-strategy-report .brief-mobile-nav {
+        top: 0;
+    }
+
+    .page-estate-strategy-report .briefing-section {
+        padding: 0.9rem;
+    }
+
+    .page-estate-strategy-report .brief-hero-visual figcaption {
+        position: static;
+        border-width: 1px 0 0;
+        border-radius: 0;
+    }
+
+    .page-estate-strategy-report .brief-route-flow {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .page-estate-strategy-report .strategy-abstract h1 {
+        font-size: clamp(1.82rem, 7.6vw, 2.75rem);
+        line-height: 1.05;
+    }
+
+    .page-estate-strategy-report .brief-audio-mini {
+        grid-template-columns: 1fr auto;
+    }
+
+    .page-estate-strategy-report .brief-audio-mini button:first-child {
+        order: 2;
+    }
+
+    .page-estate-strategy-report .brief-audio-mini div {
+        grid-column: 1 / -1;
+    }
+}
+
+@media print {
+    @page {
+        margin: 0.55in;
+    }
+
+    .page-estate-strategy-report {
+        background: #fff !important;
+    }
+
+    .page-estate-strategy-report .strategy-brief-app {
+        min-height: auto;
+        background: #fff !important;
+        color: #102a43 !important;
+    }
+
+    .page-estate-strategy-report .brief-app-top,
+    .page-estate-strategy-report .brief-mobile-nav,
+    .page-estate-strategy-report .brief-app-body,
+    .page-estate-strategy-report .brief-audio-mini {
+        display: none !important;
+    }
+
+    .page-estate-strategy-report .print-brief {
+        display: block !important;
+        max-width: 7.35in;
+        margin: 0 auto;
+        color: #102a43;
+        font-family: Arial, sans-serif;
+    }
+
+    .page-estate-strategy-report .print-brief h1 {
+        margin: 0 0 0.25in;
+        color: #102a43;
+        font-size: 28pt;
+        line-height: 1.05;
+    }
+
+    .page-estate-strategy-report .print-brief h2 {
+        margin: 0.22in 0 0.08in;
+        color: #102a43;
+        font-size: 14pt;
+    }
+
+    .page-estate-strategy-report .print-brief p,
+    .page-estate-strategy-report .print-brief li {
+        color: #102a43;
+        font-size: 10.5pt;
+        line-height: 1.45;
+    }
+}
+

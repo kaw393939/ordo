@@ -1,0 +1,139 @@
+/* Preliminary Estate Strategy responsive and print behavior */
+@media (max-width: 1180px) {
+    .prequal-package-list article,
+    .prequal-option-list article,
+    .prequal-property,
+    .prequal-next,
+    .prequal-decision-hero {
+        grid-template-columns: 1fr;
+    }
+
+    .prequal-record-spine,
+    .prequal-source-grid,
+    .prequal-recommendation-grid,
+    .prequal-detail-links {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 980px) {
+    .prequal-topbar {
+        position: static;
+        grid-template-columns: 1fr;
+    }
+
+    .prequal-status,
+    .prequal-actions {
+        justify-content: start;
+    }
+
+    .prequal-shell {
+        grid-template-columns: 1fr;
+    }
+
+    .prequal-rail {
+        position: static;
+        display: flex;
+        height: auto;
+        padding: 0.72rem;
+        overflow-x: auto;
+        border-right: 0;
+        border-bottom: 1px solid var(--site-line);
+    }
+
+    .prequal-rail a {
+        min-width: 10rem;
+    }
+
+    .prequal-rail-note {
+        display: none;
+    }
+
+    .prequal-main {
+        width: min(100%, 58rem);
+        padding: 1rem;
+        margin: 0 auto;
+    }
+
+    .prequal-hero,
+    .prequal-decision-hero,
+    .prequal-money-grid {
+        grid-template-columns: 1fr;
+        min-height: auto;
+    }
+
+    .prequal-number-strip,
+    .prequal-sequence,
+    .prequal-route-table,
+    .prequal-photo-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .prequal-delay {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 620px) {
+    .prequal-topbar {
+        padding: 0.72rem;
+    }
+
+    .prequal-status {
+        display: none;
+    }
+
+    .prequal-actions,
+    .prequal-primary-actions,
+    .prequal-inline-actions {
+        align-items: stretch;
+    }
+
+    .prequal-actions a,
+    .prequal-actions button,
+    .prequal-button,
+    .prequal-primary-actions button,
+    .prequal-inline-actions a,
+    .prequal-inline-actions button {
+        flex: 1 1 auto;
+    }
+
+    .prequal-hero h1 {
+        font-size: clamp(2.25rem, 12vw, 3.28rem);
+    }
+
+    .prequal-number-strip,
+    .prequal-sequence,
+    .prequal-route-table,
+    .prequal-record-spine,
+    .prequal-photo-list,
+    .prequal-source-grid,
+    .prequal-recommendation-grid,
+    .prequal-detail-links,
+    .prequal-delay,
+    .prequal-package-list dl,
+    .prequal-option-list dl {
+        grid-template-columns: 1fr;
+    }
+
+    .prequal-equity div {
+        grid-template-columns: 1fr;
+        gap: 0.35rem;
+    }
+
+    .prequal-equity strong {
+        text-align: left;
+    }
+
+    .prequal-panel {
+        padding: 0.9rem;
+    }
+}
+
+@media print {
+    .prequal-topbar,
+    .prequal-shell,
+    .prequal-strategy .strategy-companion {
+        display: none !important;
+    }
+}

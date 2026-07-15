@@ -1,0 +1,64 @@
+# Site Configuration
+
+site:
+  title: "Agentic Business Appliance Lab"
+  tagline: "Framework, proofs, runtime, and UX research"
+  description: "A multi-project workspace for building the Agentic Business Appliance framework, Legacy Defenders, consulting proof, Elixir runtime, and UX research."
+  url: "https://legsontheground.com"
+  author: "Keith Williams"
+  language: "en"
+
+  # Contact Information
+  email: "care@legacydefenders.com"
+  phone: "9736377079"
+  phone_display: "(973) 637-7079"
+  whatsapp: "19736377079"
+
+  # Location
+  location:
+    city: "Pittsburgh"
+    region: "Pennsylvania"
+    coordinates:
+      latitude: 40.4406
+      longitude: -79.9959
+
+  social:
+    facebook: ""
+    instagram: ""
+    linkedin: ""
+    twitter: ""
+
+  keywords:
+    - "agentic business appliance"
+    - "AI workflow framework"
+    - "reviewable AI artifacts"
+    - "managed conversation"
+    - "artifact workflow"
+    - "Elixir Phoenix LiveView AI"
+    - "AI UX research"
+    - "inherited home help Pennsylvania"
+    - "estate cleanout Pittsburgh"
+    - "probate home support"
+    - "inherited house cleanout"
+    - "estate property coordination"
+    - "inherited home repairs"
+    - "estate inventory QR tracking"
+    - "estate strategy workspace"
+    - "estate math calculator"
+    - "REV-1500 readiness"
+    - "inherited house lowball offer"
+    - "executor property help"
+    - "Legacy Defenders"
+
+build:
+  output_dir: "docs"
+  static_dir: "static"
+  template_dir: "templates"
+
+features:
+  show_blog: false
+  show_testimonials: true
+  show_whatsapp_float: false
+  show_pricing: false
+  enable_analytics: false
+  analytics_measurement_id: "G-KE98KY192J"

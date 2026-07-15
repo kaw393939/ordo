@@ -1,0 +1,306 @@
+{
+  "matter": {
+    "id": "matter-ld-0427",
+    "businessPackId": "legacy-defenders",
+    "managedConversationId": "conv-0427",
+    "title": "Williams Estate Strategy",
+    "customerName": "Dana Williams",
+    "customerRole": "out-of-town executor",
+    "serviceArea": "Allegheny County, PA",
+    "urgency": "Needs a plan before the next mortgage and utility cycle",
+    "source": "Legacy Defenders home chat",
+    "status": "draft_in_progress"
+  },
+  "activeStage": "home",
+  "stages": [
+    {
+      "id": "home",
+      "label": "Home chat",
+      "route": "/",
+      "owner": "customer",
+      "status": "ready",
+      "summary": "Customer explains the estate problem and asks AI for a clear starting point."
+    },
+    {
+      "id": "customer_prequal",
+      "label": "Customer pre-qual",
+      "route": "/customer/prequal",
+      "owner": "customer",
+      "status": "ready",
+      "summary": "AI turns the chat into facts, missing inputs, risk flags, and a recommended path."
+    },
+    {
+      "id": "customer_draft",
+      "label": "AI first draft",
+      "route": "/customer/draft",
+      "owner": "customer",
+      "status": "ready",
+      "summary": "Customer reviews the first Estate Strategy Brief with data, image concepts, assumptions, and options."
+    },
+    {
+      "id": "customer_revise",
+      "label": "Customer revision",
+      "route": "/customer/revise",
+      "owner": "customer",
+      "status": "waiting",
+      "summary": "Customer uses AI to revise the draft before sending it to staff."
+    },
+    {
+      "id": "human_review",
+      "label": "Human review",
+      "route": "/staff/review",
+      "owner": "staff",
+      "status": "waiting",
+      "summary": "Business owner reviews scope, price, exclusions, risk, and customer-facing promises."
+    },
+    {
+      "id": "customer_acceptance",
+      "label": "Customer acceptance",
+      "route": "/customer/approval",
+      "owner": "customer",
+      "status": "blocked",
+      "summary": "Customer receives the approved staff version and accepts the proposed next step."
+    }
+  ],
+  "participants": [
+    {
+      "id": "customer-dana",
+      "type": "customer",
+      "name": "Dana Williams",
+      "capabilities": ["chat", "revise_draft", "request_human_review", "accept_customer_visible_artifact"]
+    },
+    {
+      "id": "staff-owner",
+      "type": "staff",
+      "name": "Legacy Defenders Owner",
+      "capabilities": ["review_queue", "revise_staff_version", "approve_artifact", "send_customer_response"]
+    },
+    {
+      "id": "ai-companion",
+      "type": "ai",
+      "name": "Legacy Strategy Companion",
+      "capabilities": ["draft_artifact", "suggest_revision", "prepare_handoff_packet"]
+    }
+  ],
+  "qualification": {
+    "knownFacts": [
+      "House is in Allegheny County, Pennsylvania.",
+      "Customer is the named executor and lives out of state.",
+      "Property appears to have deferred maintenance and a full basement.",
+      "There are utility bills due within two weeks.",
+      "Customer wants to avoid a lowball investor offer if there is a better path."
+    ],
+    "missingFacts": [
+      "Confirmed mortgage payoff and arrears.",
+      "Insurance status and vacancy rules.",
+      "Cleanout access and any hazardous materials.",
+      "Whether all heirs agree on sale timing.",
+      "Recent property photos from each major room."
+    ],
+    "riskFlags": [
+      {
+        "label": "Cash pressure",
+        "severity": "high",
+        "detail": "Carrying costs may force a rushed decision."
+      },
+      {
+        "label": "Remote authority",
+        "severity": "medium",
+        "detail": "Executor can act, but staff should confirm documents before promising service scope."
+      },
+      {
+        "label": "Property unknowns",
+        "severity": "medium",
+        "detail": "Repair, cleanout, and resale assumptions depend on photos and walkthrough data."
+      }
+    ],
+    "recommendedServiceFit": "Managed estate sale preparation with staged cleanout, records triage, and property decision support."
+  },
+  "artifact": {
+    "id": "artifact-estate-strategy-0427",
+    "type": "estate_strategy_brief",
+    "title": "Estate Strategy Brief",
+    "businessPackId": "legacy-defenders",
+    "managedConversationId": "conv-0427",
+    "activeVersion": 1,
+    "approvedVersion": null,
+    "origin": "free_personalized",
+    "reviewStatus": "draft",
+    "publicationStatus": "private",
+    "archiveStatus": "active",
+    "versions": [
+      {
+        "version": 1,
+        "label": "AI first draft",
+        "createdBy": "ai-companion",
+        "createdAt": "2026-07-13T09:00:00.000Z",
+        "reviewStatus": "draft",
+        "publicationStatus": "private",
+        "summary": "Initial customer-facing strategy brief prepared from the home chat and sample intake facts.",
+        "customerVisible": true,
+        "staffNotes": "AI-generated draft. Needs human review before final price, promise, or service commitment.",
+        "assumptions": [
+          "The executor can authorize access once identity and documents are verified.",
+          "The property can be stabilized before a final sale decision.",
+          "Photos will clarify whether cleanout-first or value-recovery-first is the stronger path."
+        ],
+        "money": [
+          { "label": "Current pressure", "value": "$4,800", "detail": "Estimated next-cycle bills and urgent carrying costs." },
+          { "label": "Avoidable loss", "value": "$22k-$48k", "detail": "Potential spread between rushed offer and prepared sale path." },
+          { "label": "Decision window", "value": "10 days", "detail": "Time before costs and uncertainty narrow the options." }
+        ],
+        "sections": [
+          {
+            "id": "executive-summary",
+            "label": "Recommended path",
+            "kind": "narrative",
+            "content": "Start with a fast records and property-readiness pass, then decide whether to preserve retail value, accept a controlled as-is sale, or use a bridge service to buy time. The first goal is not to sell immediately. The first goal is to keep Dana from being forced into the worst option before the facts are clear."
+          },
+          {
+            "id": "decision-map",
+            "label": "Decision map",
+            "kind": "steps",
+            "items": [
+              "Confirm authority, insurance, mortgage status, and deadlines.",
+              "Collect photos from exterior, basement, kitchen, baths, mechanicals, and problem areas.",
+              "Separate documents, valuables, family items, trash, and resale inventory.",
+              "Price three paths: prepared market sale, controlled as-is sale, and bridge support.",
+              "Route the draft to staff for service promise, price range, and exclusions."
+            ]
+          },
+          {
+            "id": "options",
+            "label": "Three options",
+            "kind": "options",
+            "items": [
+              {
+                "title": "Stabilize then list",
+                "fit": "Best if title, bills, and property condition are workable.",
+                "tradeoff": "More coordination, but strongest chance of preserving value."
+              },
+              {
+                "title": "Controlled as-is sale",
+                "fit": "Best if cash pressure is severe and repairs are not realistic.",
+                "tradeoff": "Faster, but requires careful buyer and offer comparison."
+              },
+              {
+                "title": "Bridge and triage",
+                "fit": "Best if the estate needs breathing room before the sale path is selected.",
+                "tradeoff": "May add service cost, but prevents a panic sale."
+              }
+            ]
+          },
+          {
+            "id": "boundaries",
+            "label": "Boundaries",
+            "kind": "list",
+            "items": [
+              "This is not legal, tax, insurance, or financial advice.",
+              "Final price and service promise require human review.",
+              "Property and document assumptions must be verified before staff approval."
+            ]
+          }
+        ],
+        "generatedAssets": [
+          {
+            "id": "asset-room-risk-map",
+            "type": "image",
+            "status": "storyboard",
+            "title": "Room risk map concept",
+            "alt": "A generated visual concept showing rooms grouped by cleanout and inspection priority.",
+            "prompt": "Create a realistic but privacy-safe estate planning visual: room-by-room risk map for an inherited house, clean editorial style, no personal documents visible."
+          },
+          {
+            "id": "asset-decision-curve",
+            "type": "data_visual",
+            "status": "storyboard",
+            "title": "Cost of waiting curve",
+            "alt": "A data concept showing urgency rising as bills, vacancy risk, and uncertainty compound.",
+            "prompt": "Generate a clean business report visual showing the cost of waiting for an estate property decision over ten days."
+          }
+        ]
+      }
+    ]
+  },
+  "reviewPacket": {
+    "id": "packet-0427",
+    "status": "prepared",
+    "assignment": "unassigned",
+    "customerSummary": "Out-of-state executor needs a practical estate property plan before carrying costs force a rushed sale.",
+    "recommendedHumanAction": "Confirm authority and risk, revise the draft into a bounded service proposal, then send approved next step to Dana.",
+    "privateStaffNotes": [
+      "Do not promise final pricing until photos and documents are verified.",
+      "Ask whether there are immediate insurance or vacancy issues.",
+      "Clarify whether cleanout can begin before all heirs agree on sale path."
+    ],
+    "customerVisibleStatus": "Draft is being prepared."
+  },
+  "workflow": {
+    "id": "workflow-0427",
+    "steps": [
+      { "id": "qualify", "label": "Qualify customer", "status": "complete" },
+      { "id": "draft", "label": "Draft artifact", "status": "complete" },
+      { "id": "customer-revise", "label": "Customer revision", "status": "ready" },
+      { "id": "human-review", "label": "Human review", "status": "waiting" },
+      { "id": "staff-approval", "label": "Staff approval", "status": "blocked" },
+      { "id": "customer-acceptance", "label": "Customer acceptance", "status": "blocked" }
+    ]
+  },
+  "conversation": {
+    "id": "conv-0427",
+    "messages": [
+      {
+        "id": "msg-1",
+        "role": "assistant",
+        "actorType": "ai",
+        "page": "/",
+        "text": "Tell me what is happening with the house, the bills, and your authority. I will turn it into a draft strategy you can revise before a human reviews it.",
+        "createdAt": "2026-07-13T09:00:00.000Z"
+      }
+    ]
+  },
+  "commands": [
+    {
+      "id": "cmd-seed",
+      "type": "create_free_artifact",
+      "actorType": "ai",
+      "targetType": "artifact",
+      "targetId": "artifact-estate-strategy-0427",
+      "idempotencyKey": "seed-create-free-artifact",
+      "status": "accepted",
+      "timestamp": "2026-07-13T09:00:00.000Z"
+    }
+  ],
+  "events": [
+    {
+      "id": "evt-seed-1",
+      "type": "artifact.created",
+      "aggregateType": "artifact",
+      "aggregateId": "artifact-estate-strategy-0427",
+      "aggregateSequence": 1,
+      "actorType": "ai",
+      "correlationId": "corr-seed",
+      "causationId": "cmd-seed",
+      "schemaVersion": 1,
+      "privacyClassification": "customer_private",
+      "payload": { "version": 1, "reviewStatus": "draft" },
+      "timestamp": "2026-07-13T09:00:00.000Z"
+    },
+    {
+      "id": "evt-seed-2",
+      "type": "artifact.version_created",
+      "aggregateType": "artifact",
+      "aggregateId": "artifact-estate-strategy-0427",
+      "aggregateSequence": 2,
+      "actorType": "ai",
+      "correlationId": "corr-seed",
+      "causationId": "cmd-seed",
+      "schemaVersion": 1,
+      "privacyClassification": "customer_private",
+      "payload": { "version": 1, "label": "AI first draft" },
+      "timestamp": "2026-07-13T09:00:01.000Z"
+    }
+  ],
+  "promptPackets": [],
+  "idempotencyKeys": []
+}

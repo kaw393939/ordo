@@ -1,0 +1,35 @@
+value_props:
+  - id: care-led
+    title: "Free Estate Strategy"
+    icon: "fa-table-columns"
+    order: 1
+    description: |
+      Start online with a free chat-first strategy. The workspace collects safe photos, goals, costs, deadlines, belongings, and rough Estate Math assumptions before you commit to paid help or open the full Estate Workspace.
+
+  - id: documented
+    title: "House Vision & Estate Math"
+    icon: "fa-wand-magic-sparkles"
+    order: 2
+    description: |
+      Compare sell-fast, clear-and-list, rent-ready, market-ready, and restomod paths while showing current photos, intended results, market-rate ranges, carrying costs, timeline, and risk.
+
+  - id: inventory-records
+    title: "Inventory, Memories & Records"
+    icon: "fa-qrcode"
+    order: 3
+    description: |
+      Color-coded QR tags, executor-controlled heir views, photos, item records, storage logs, shipping notes, receipts, repair scopes, invoices, and project updates create a record everyone can understand.
+
+  - id: provider-network
+    title: "People When It Matters"
+    icon: "fa-handshake"
+    order: 4
+    description: |
+      Families should not have to call movers, cleaners, storage, disposal, appraisers, contractors, lawyers, and emergency help from scratch while grieving. Technology organizes the facts; people help when judgment, care, local eyes, or professional handoff matters.
+
+  - id: preserve-value
+    title: "Client-First Records"
+    icon: "fa-shield-heart"
+    order: 5
+    description: |
+      We do not replace lawyers, CPAs, lenders, realtors, appraisers, or licensed trades. We organize the practical work and records so the client can make clearer decisions with the right professionals.

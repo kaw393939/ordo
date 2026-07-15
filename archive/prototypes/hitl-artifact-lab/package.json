@@ -1,0 +1,15 @@
+{
+  "name": "hitl-artifact-lab",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Rapid HITL artifact workflow prototype for Legacy Defenders and the Agentic Business Appliance.",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "test": "node tests/smoke-test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

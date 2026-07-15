@@ -1,0 +1,26 @@
+/* ====================== 15. GLOBAL RESPONSIVE TOKENS ====================== */
+@media (max-width: 968px) {
+    :root {
+        --font-size-5xl: 2.5rem;
+        --font-size-4xl: 2rem;
+    }
+}
+
+@media (max-width: 768px) {
+    :root {
+        --space-4xl: 3rem;
+        --space-3xl: 2.5rem;
+    }
+
+    .container,
+    .container-fluid {
+        padding: 0 var(--space-lg);
+    }
+}
+
+@media (max-width: 480px) {
+    .container,
+    .container-fluid {
+        padding: 0 var(--space-base);
+    }
+}

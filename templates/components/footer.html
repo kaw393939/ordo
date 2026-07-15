@@ -1,0 +1,78 @@
+{% from "macros/ui.html" import icon %}
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container">
+        {% set footer_action = project_shell.footer_action|default({}) %}
+        <div class="footer-action-band" aria-label="{{ project_shell.title|default(site.title) }} next steps">
+            <div>
+                <span>{{ footer_action.label|default(project_shell.label|default(site.title)) }}</span>
+                <strong>{{ footer_action.text|default(site.tagline) }}</strong>
+            </div>
+            <nav aria-label="Footer primary actions">
+                {% for link in footer_action.links|default([]) %}
+                <a href="{{ link.url }}">{{ link.title }}</a>
+                {% endfor %}
+            </nav>
+        </div>
+
+        <div class="footer-content">
+            <div class="footer-section footer-brand">
+                <h3 class="footer-title">{{ project_shell.title|default(site.title) }}</h3>
+                <p class="footer-text">{{ footer_action.text|default(site.tagline) }}</p>
+                {% if project_shell.show_contact %}
+                <div class="footer-contact">
+                    <p><strong>Phone:</strong> <a href="tel:+1{{ site.phone }}">{{ site.phone_display }}</a></p>
+                    <p><strong>Email:</strong> <a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+                    <p><strong>Location:</strong> {{ site.location.city }}, {{ site.location.region }}</p>
+                </div>
+                {% endif %}
+                <div class="footer-social">
+                    <h4 class="footer-social-heading">Share this page</h4>
+                    {% set share_label = project_shell.title|default(site.title) %}
+                    <div class="social-links" aria-label="Share {{ project_shell.title|default(site.title) }}">
+                        <a class="social-link" href="https://www.linkedin.com/sharing/share-offsite/?url={{ site.url | urlencode }}" aria-label="Share {{ share_label }} on LinkedIn" target="_blank" rel="noopener noreferrer">
+                            {{ icon("fa-linkedin-in", "fab") }}
+                        </a>
+                        <a class="social-link" href="https://www.facebook.com/sharer/sharer.php?u={{ site.url | urlencode }}" aria-label="Share {{ share_label }} on Facebook" target="_blank" rel="noopener noreferrer">
+                            {{ icon("fa-facebook-f", "fab") }}
+                        </a>
+                        <a class="social-link" href="https://twitter.com/intent/tweet?url={{ site.url | urlencode }}&text={{ site.title | urlencode }}" aria-label="Share {{ share_label }} on X" target="_blank" rel="noopener noreferrer">
+                            {{ icon("fa-twitter", "fab") }}
+                        </a>
+                        {% if site.social.instagram %}
+                        <a class="social-link" href="{{ site.social.instagram }}" aria-label="Follow {{ share_label }} on Instagram" target="_blank" rel="noopener noreferrer">
+                            {{ icon("fa-instagram", "fab") }}
+                        </a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            {% set footer_sections = project_shell.footer_sections|default(navigation['footer_nav']) %}
+            {% for section_name, section in footer_sections.items() %}
+            <div class="footer-section">
+                <h4 class="footer-heading">{{ section.title }}</h4>
+                <ul class="footer-links">
+                    {% for link in section.links %}
+                    <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="footer-bottom flex flex-col items-center">
+            <p>&copy; {{ current_year }} {{ site.title }}. All rights reserved.</p>
+            <p class="footer-legal">
+                <button class="footer-link-button" type="button" data-cookie-preferences>Cookie Preferences</button>
+                <a href="privacy.html">Privacy</a>
+                <a href="terms.html">Terms</a>
+                <a href="accessibility.html">Accessibility</a>
+            </p>
+            <p class="footer-back-top">
+                <a href="#header" class="back-to-top">Back to Top</a>
+            </p>
+        </div>
+    </div>
+</footer>

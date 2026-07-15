@@ -1,0 +1,99 @@
+/* Report-specific visual polish */
+.report-value-ladder {
+    display: grid;
+    gap: var(--space-sm);
+    margin: clamp(1.35rem, 3vw, 2rem) 0;
+    padding: var(--space-md);
+    border: 1px solid rgba(22, 59, 81, 0.12);
+    border-radius: var(--radius-md);
+    background: linear-gradient(180deg, var(--navy-50), var(--white));
+}
+
+.report-value-ladder article {
+    display: grid;
+    grid-template-columns: minmax(7rem, 0.18fr) minmax(0, 1fr) minmax(9rem, 0.2fr);
+    gap: var(--space-sm);
+    align-items: center;
+    padding: 0.8rem;
+    border: 1px solid rgba(22, 59, 81, 0.12);
+    border-radius: var(--radius-md);
+    background: var(--white);
+}
+
+.report-value-ladder span {
+    color: var(--navy-900);
+    line-height: 1.1;
+}
+
+.report-value-ladder strong {
+    justify-self: end;
+    color: var(--navy-900);
+    font-size: 0.92rem;
+    font-weight: var(--font-weight-extrabold);
+}
+
+.report-value-ladder b {
+    grid-column: 2;
+    display: block;
+    width: var(--bar, 50%);
+    height: 0.82rem;
+    border-radius: var(--radius-full);
+    background: linear-gradient(90deg, var(--teal-500), var(--coral-500));
+}
+
+.report-confidence-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-md);
+    margin: clamp(1.35rem, 3vw, 2rem) 0;
+}
+
+.report-confidence-grid article {
+    min-width: 0;
+    padding: clamp(1rem, 2vw, 1.25rem);
+    border: 1px solid rgba(22, 59, 81, 0.12);
+    border-radius: var(--radius-md);
+    background: var(--white);
+    box-shadow: var(--swiss-shadow, var(--shadow-sm));
+}
+
+.report-confidence-grid span {
+    display: inline-block;
+    margin-bottom: 0.45rem;
+    color: var(--teal-800);
+    font-size: 0.76rem;
+    font-weight: var(--font-weight-extrabold);
+    text-transform: uppercase;
+}
+
+.report-confidence-grid strong {
+    display: block;
+    margin-bottom: 0.4rem;
+    color: var(--navy-900);
+    font-size: clamp(1.05rem, 1.7vw, 1.4rem);
+    line-height: 1.15;
+}
+
+.report-confidence-grid small {
+    margin: 0;
+    color: var(--gray-700);
+    line-height: 1.48;
+}
+
+@media (max-width: 980px) {
+    .report-confidence-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .report-value-ladder article {
+        grid-template-columns: 1fr;
+    }
+
+    .report-value-ladder b {
+        grid-column: auto;
+    }
+
+    .report-value-ladder strong {
+        justify-self: start;
+    }
+}

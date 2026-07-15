@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% from "macros/ui.html" import public_hero %}
+
+{% block content %}
+{{ public_hero(page, stats=page.stats) }}
+
+<section class="section-spacing guide-hub-section">
+    <div class="container">
+        <div class="guide-hub-layout">
+            <aside class="guide-hub-nav" aria-label="Guide sections">
+                <p>Guide</p>
+                <nav>
+                    {% for item in page.guide_nav %}
+                    <a href="{{ item.url }}">{{ item.title }}</a>
+                    {% endfor %}
+                </nav>
+            </aside>
+            <div class="content-page public-content guide-hub-content">
+                {{ content | safe }}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,284 @@
+/* UX research docs */
+.ux-docs-layout .content-page {
+    max-width: 100%;
+}
+
+.ux-callout,
+.ux-path-card {
+    margin: clamp(1.25rem, 3vw, 2rem) 0;
+    padding: clamp(1.1rem, 2.5vw, 1.6rem);
+    border: 1px solid rgba(29, 139, 130, 0.24);
+    border-radius: 8px;
+    background:
+        linear-gradient(135deg, rgba(29, 139, 130, 0.10), rgba(255, 255, 255, 0.96) 58%),
+        var(--white);
+    box-shadow: var(--shadow-sm);
+}
+
+.ux-callout strong,
+.ux-path-card strong {
+    display: block;
+    margin-bottom: 0.4rem;
+    color: var(--navy-900);
+    font-size: clamp(1.15rem, 2vw, 1.45rem);
+    line-height: 1.15;
+}
+
+.ux-callout p,
+.ux-path-card p {
+    max-width: 68ch;
+    margin: 0;
+    color: var(--gray-700);
+}
+
+.ux-source-grid,
+.ux-persona-grid,
+.ux-emotion-grid,
+.ux-flow,
+.ux-note-grid {
+    display: grid;
+    gap: var(--space-md);
+    margin: clamp(1.25rem, 3vw, 2rem) 0;
+}
+
+.ux-source-grid,
+.ux-persona-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.ux-emotion-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.ux-flow,
+.ux-note-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.ux-source-grid article,
+.ux-emotion-grid article,
+.ux-flow article,
+.ux-note-grid article,
+.ux-persona-card {
+    min-width: 0;
+    border: 1px solid rgba(22, 59, 81, 0.12);
+    border-radius: 8px;
+    background: var(--white);
+    box-shadow: var(--shadow-sm);
+}
+
+.ux-source-grid article,
+.ux-emotion-grid article,
+.ux-flow article,
+.ux-note-grid article {
+    padding: clamp(1rem, 2vw, 1.25rem);
+}
+
+.ux-source-grid span,
+.ux-persona-card span,
+.ux-emotion-grid span,
+.ux-flow span,
+.ux-note-grid span,
+.ux-demo-table span {
+    display: inline-flex;
+    margin-bottom: 0.35rem;
+    color: var(--teal-800);
+    font-size: 0.74rem;
+    font-weight: var(--font-weight-extrabold);
+    letter-spacing: 0;
+    text-transform: uppercase;
+}
+
+.ux-source-grid strong,
+.ux-persona-card strong,
+.ux-emotion-grid strong,
+.ux-flow strong {
+    display: block;
+    color: var(--navy-900);
+    font-size: clamp(1.02rem, 1.6vw, 1.28rem);
+    line-height: 1.18;
+}
+
+.ux-source-grid p,
+.ux-persona-card p,
+.ux-emotion-grid p,
+.ux-flow p,
+.ux-note-grid p {
+    margin: 0.45rem 0 0;
+    color: var(--gray-700);
+    line-height: 1.46;
+}
+
+.ux-source-grid a {
+    display: inline-flex;
+    margin-top: 0.75rem;
+    color: var(--teal-800);
+    font-weight: var(--font-weight-bold);
+}
+
+.ux-persona-card {
+    display: grid;
+    gap: 0.65rem;
+    overflow: hidden;
+    padding: 0;
+    color: inherit;
+    text-decoration: none;
+}
+
+.ux-persona-card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+.ux-persona-card span,
+.ux-persona-card strong,
+.ux-persona-card p {
+    margin-left: 1rem;
+    margin-right: 1rem;
+}
+
+.ux-persona-card p {
+    margin-bottom: 1rem;
+}
+
+.ux-persona-card:hover {
+    border-color: rgba(29, 139, 130, 0.35);
+    transform: translateY(-1px);
+}
+
+.ux-persona-profile {
+    display: grid;
+    grid-template-columns: minmax(18rem, 0.75fr) minmax(0, 1fr);
+    gap: var(--space-lg);
+    align-items: stretch;
+    margin: clamp(1.25rem, 3vw, 2rem) 0;
+}
+
+.ux-persona-profile figure {
+    display: grid;
+    gap: 0.55rem;
+    margin: 0;
+}
+
+.ux-persona-profile img {
+    width: 100%;
+    height: 100%;
+    min-height: 24rem;
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: var(--shadow-md);
+}
+
+.ux-persona-profile figcaption {
+    color: var(--gray-600);
+    font-size: 0.86rem;
+}
+
+.ux-demo-table {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px;
+    overflow: hidden;
+    border: 1px solid rgba(22, 59, 81, 0.12);
+    border-radius: 8px;
+    background: rgba(22, 59, 81, 0.12);
+}
+
+.ux-demo-table div {
+    min-width: 0;
+    padding: clamp(0.95rem, 2vw, 1.2rem);
+    background: var(--white);
+}
+
+.ux-demo-table strong {
+    display: block;
+    color: var(--navy-900);
+    line-height: 1.25;
+}
+
+.ux-think-aloud {
+    display: grid;
+    gap: 0.7rem;
+    margin: clamp(1.25rem, 3vw, 2rem) 0;
+    padding: clamp(1rem, 2.5vw, 1.4rem);
+    border-left: 4px solid var(--teal-500);
+    border-radius: 0 8px 8px 0;
+    background: var(--gray-50);
+}
+
+.ux-think-aloud p {
+    margin: 0;
+    color: var(--gray-800);
+    line-height: 1.55;
+}
+
+.ux-checklist {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin: clamp(1rem, 2vw, 1.5rem) 0;
+}
+
+.ux-checklist span {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.25rem;
+    padding: 0.45rem 0.7rem;
+    border: 1px solid rgba(29, 139, 130, 0.28);
+    border-radius: 999px;
+    background: rgba(29, 139, 130, 0.08);
+    color: var(--navy-900);
+    font-weight: var(--font-weight-semibold);
+}
+
+.ux-note-grid article p {
+    word-break: break-word;
+}
+
+@media (max-width: 1100px) {
+    .ux-source-grid,
+    .ux-persona-grid,
+    .ux-flow,
+    .ux-note-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ux-persona-profile {
+        grid-template-columns: 1fr;
+    }
+
+    .ux-persona-profile img {
+        min-height: 18rem;
+    }
+}
+
+@media (max-width: 720px) {
+    .ux-source-grid,
+    .ux-persona-grid,
+    .ux-emotion-grid,
+    .ux-flow,
+    .ux-note-grid,
+    .ux-demo-table {
+        grid-template-columns: 1fr;
+    }
+
+    .ux-docs-nav {
+        position: static;
+    }
+
+    .ux-docs-nav nav {
+        display: flex;
+        gap: 0.4rem;
+        overflow-x: auto;
+        padding-bottom: 0.15rem;
+        scroll-snap-type: x proximity;
+    }
+
+    .ux-docs-nav nav a {
+        flex: 0 0 auto;
+        scroll-snap-align: start;
+        white-space: nowrap;
+    }
+}

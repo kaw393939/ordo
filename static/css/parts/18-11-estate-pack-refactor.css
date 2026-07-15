@@ -1,0 +1,588 @@
+/* Preliminary strategy support */
+.page-estate-strategy-report .estate-pack-app,
+.estate-module-page {
+    --pack-bg: #0d0f12;
+    --pack-panel: #15191f;
+    --pack-panel-2: #1d222a;
+    --pack-line: rgba(255, 255, 255, 0.095);
+    --pack-line-strong: rgba(255, 255, 255, 0.18);
+    --pack-text: #f6f2eb;
+    --pack-soft: #d8d1c5;
+    --pack-muted: #9d968c;
+    --pack-green: #66d6bb;
+    --pack-amber: #f2b35d;
+    --pack-coral: #f36f6c;
+    --pack-ink: #0d0f12;
+    background:
+        radial-gradient(circle at 76% 8%, rgba(102, 214, 187, 0.11), transparent 24rem),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.018), transparent 34rem),
+        var(--pack-bg);
+    color: var(--pack-text);
+}
+
+.page-estate-strategy-report .estate-pack-top {
+    grid-template-columns: minmax(12rem, auto) minmax(0, 1fr) auto;
+}
+
+.page-estate-strategy-report .estate-pack-pills {
+    display: flex;
+    justify-content: center;
+}
+
+.estate-pack-main {
+    width: min(96rem, calc(100vw - clamp(1.1rem, 3vw, 3rem)));
+    margin: 0 auto;
+    padding: clamp(1.25rem, 3vw, 3rem) 0 clamp(4.5rem, 7vw, 6rem);
+}
+
+.pack-hero,
+.pack-briefing-row,
+.pack-proof,
+.pack-next {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(20rem, 0.75fr);
+    gap: clamp(1rem, 2.2vw, 2rem);
+    align-items: start;
+}
+
+.pack-hero {
+    min-height: min(39rem, calc(100dvh - 8.5rem));
+    align-items: center;
+    padding: clamp(1rem, 3vw, 2.25rem) 0;
+}
+
+.pack-hero-copy,
+.pack-section-head,
+.estate-module-hero {
+    display: grid;
+    gap: 0.75rem;
+}
+
+.pack-hero h1,
+.estate-module-hero h1 {
+    max-width: 13ch;
+    margin: 0;
+    color: var(--pack-text);
+    font-size: clamp(2.6rem, 7vw, 6.5rem);
+    font-weight: var(--font-weight-extrabold);
+    line-height: 0.96;
+    letter-spacing: 0;
+}
+
+.pack-lede,
+.pack-section-head p,
+.pack-abstract-card p,
+.pack-proof p,
+.pack-next p,
+.estate-module-hero p,
+.estate-module-summary p,
+.estate-module-columns li,
+.estate-module-boundary p {
+    max-width: 72ch;
+    margin: 0;
+    color: var(--pack-soft);
+    font-size: clamp(1rem, 1.2vw, 1.12rem);
+    line-height: 1.55;
+}
+
+.pack-actions,
+.pack-next-actions,
+.estate-module-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    align-items: center;
+}
+
+.pack-case-panel,
+.pack-abstract-card,
+.pack-service-card,
+.pack-module-card,
+.pack-proof,
+.pack-next,
+.estate-module-summary > article,
+.estate-module-briefing article,
+.estate-module-boundary {
+    min-width: 0;
+    border: 1px solid var(--pack-line);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.035);
+}
+
+.pack-case-panel {
+    display: grid;
+    gap: 0.55rem;
+    padding: clamp(1rem, 2vw, 1.35rem);
+}
+
+.pack-case-panel span,
+.pack-kpi-strip span,
+.pack-section-head .brief-kicker,
+.pack-path-strip span,
+.pack-service-card span,
+.pack-funding-strip span,
+.pack-decision-list span,
+.pack-module-card span,
+.pack-workflow-strip span,
+.estate-module-briefing span,
+.estate-module-boundary span {
+    color: var(--pack-green);
+    font-size: 0.76rem;
+    font-weight: var(--font-weight-bold);
+    line-height: 1.08;
+    text-transform: uppercase;
+}
+
+.pack-case-panel strong,
+.pack-kpi-strip strong,
+.pack-path-strip strong,
+.pack-service-card strong,
+.pack-funding-strip strong,
+.pack-decision-list strong,
+.pack-module-card strong,
+.pack-workflow-strip strong,
+.estate-module-briefing strong,
+.estate-module-boundary strong {
+    color: var(--pack-text);
+    line-height: 1.15;
+}
+
+.pack-case-panel p,
+.pack-case-panel small,
+.pack-kpi-strip small,
+.pack-funding-strip small,
+.pack-module-meta small,
+.pack-service-card small,
+.pack-workflow-strip p,
+.pack-path-strip p,
+.pack-module-card p,
+.pack-service-card p,
+.pack-decision-list p,
+.pack-evidence-drawer p,
+.estate-module-briefing p,
+.estate-module-briefing small {
+    margin: 0;
+    color: var(--pack-muted);
+    line-height: 1.45;
+}
+
+.pack-kpi-strip,
+.pack-funding-strip,
+.pack-path-strip,
+.pack-service-grid,
+.pack-module-grid,
+.pack-workflow-strip,
+.estate-module-briefing {
+    display: grid;
+    gap: 0.68rem;
+}
+
+.pack-kpi-strip {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin: 0 0 clamp(1rem, 3vw, 2rem);
+}
+
+.pack-kpi-strip article {
+    display: grid;
+    gap: 0.35rem;
+    min-width: 0;
+    padding: 1rem;
+    border: 1px solid var(--pack-line);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.028);
+}
+
+.pack-kpi-strip strong {
+    font-size: clamp(1.55rem, 3vw, 2.6rem);
+}
+
+.pack-section {
+    display: grid;
+    gap: clamp(0.85rem, 2vw, 1.25rem);
+    margin-top: clamp(1.25rem, 3vw, 2.35rem);
+    padding-top: clamp(1.25rem, 3vw, 2.35rem);
+    border-top: 1px solid var(--pack-line);
+}
+
+.pack-section h2,
+.pack-path-section h2,
+.estate-module-main h2 {
+    max-width: 20ch;
+    margin: 0;
+    color: var(--pack-text);
+    font-size: clamp(1.65rem, 3vw, 3rem);
+    line-height: 1.02;
+    letter-spacing: 0;
+}
+
+.page-estate-strategy-report .pack-section h2,
+.estate-module-page .estate-module-main h2 {
+    color: var(--pack-text);
+}
+
+.estate-module-page .estate-module-main h2 {
+    font-size: clamp(1.45rem, 2.1vw, 2.35rem);
+}
+
+.pack-abstract-card {
+    display: grid;
+    gap: 0.75rem;
+    padding: clamp(1rem, 2vw, 1.35rem);
+    border-color: rgba(102, 214, 187, 0.28);
+    background: rgba(102, 214, 187, 0.065);
+}
+
+.pack-audio-card {
+    margin: 0;
+    align-self: stretch;
+}
+
+.estate-module-page .brief-audio-card {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 0.85rem;
+    align-items: center;
+    min-width: 0;
+    margin: 0;
+    padding: 1rem;
+    border: 1px solid var(--pack-line);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.035);
+}
+
+.estate-module-page .brief-audio-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 3.4rem;
+    min-height: 2.35rem;
+    padding: 0.45rem 0.72rem;
+    border: 1px solid rgba(102, 214, 187, 0.45);
+    border-radius: 999px;
+    background: rgba(102, 214, 187, 0.12);
+    color: var(--pack-text);
+    font: inherit;
+    font-weight: var(--font-weight-bold);
+    cursor: pointer;
+}
+
+.estate-module-page .brief-audio-copy {
+    display: grid;
+    gap: 0.15rem;
+    min-width: 0;
+}
+
+.estate-module-page .brief-audio-copy span,
+.estate-module-page .brief-audio-copy small,
+.estate-module-page .brief-audio-duration,
+.estate-module-page .brief-transcript p {
+    color: var(--pack-muted);
+}
+
+.estate-module-page .brief-audio-copy strong,
+.estate-module-page .brief-transcript summary {
+    color: var(--pack-text);
+}
+
+.estate-module-page .brief-transcript {
+    grid-column: 1 / -1;
+}
+
+.pack-path-strip {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.pack-path-strip article,
+.pack-workflow-strip article {
+    display: grid;
+    gap: 0.45rem;
+    min-width: 0;
+    padding: 1rem;
+    border-top: 2px solid rgba(102, 214, 187, 0.45);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.028);
+}
+
+.pack-service-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.pack-service-card,
+.pack-module-card {
+    display: grid;
+    gap: 0.65rem;
+    align-content: start;
+    padding: 1rem;
+}
+
+.pack-service-card:nth-child(2),
+.pack-module-card:hover {
+    border-color: rgba(102, 214, 187, 0.35);
+    background: rgba(102, 214, 187, 0.065);
+}
+
+.pack-service-card a,
+.pack-module-card a,
+.pack-proof a,
+.estate-module-main a {
+    color: var(--pack-text);
+    font-weight: var(--font-weight-bold);
+    text-decoration: underline;
+    text-underline-offset: 0.22em;
+}
+
+.pack-funding-strip {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.pack-funding-strip article {
+    display: grid;
+    gap: 0.28rem;
+    min-width: 0;
+    padding: 0.85rem;
+    border: 1px solid var(--pack-line);
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.16);
+}
+
+.pack-decision-list {
+    display: grid;
+    gap: 0.55rem;
+}
+
+.pack-decision-list article {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(10rem, auto);
+    gap: 1rem;
+    align-items: center;
+    min-width: 0;
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--pack-line);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.026);
+}
+
+.pack-decision-list b {
+    color: var(--pack-text);
+    font-size: clamp(1rem, 1.5vw, 1.25rem);
+    text-align: right;
+}
+
+.pack-module-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.pack-module-meta {
+    display: grid;
+    gap: 0.25rem;
+}
+
+.pack-evidence-drawer {
+    border: 1px solid var(--pack-line);
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.12);
+}
+
+.pack-evidence-drawer summary {
+    padding: 0.75rem 0.85rem;
+    color: var(--pack-soft);
+    font-weight: var(--font-weight-semibold);
+    cursor: pointer;
+}
+
+.pack-evidence-drawer div {
+    display: grid;
+    gap: 0.45rem;
+    padding: 0 0.85rem 0.85rem;
+}
+
+.pack-evidence-drawer em {
+    color: var(--pack-green);
+    font-style: normal;
+}
+
+.pack-workflow-strip {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.pack-proof,
+.pack-next {
+    padding: clamp(1rem, 2vw, 1.35rem);
+    border-color: rgba(102, 214, 187, 0.24);
+}
+
+.pack-next-actions {
+    justify-self: end;
+    align-self: center;
+}
+
+.pack-print-only {
+    display: none;
+}
+
+.estate-module-main {
+    width: min(82rem, calc(100vw - clamp(1rem, 3vw, 3rem)));
+}
+
+.estate-module-hero h1 {
+    max-width: 12ch;
+    font-size: clamp(2.4rem, 6vw, 5.4rem);
+}
+
+.estate-module-summary,
+.estate-module-columns,
+.estate-module-evidence {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(20rem, 0.8fr);
+    gap: 0.85rem;
+    align-items: start;
+}
+
+.estate-module-columns {
+    margin-top: 1rem;
+}
+
+.estate-module-columns > div {
+    min-width: 0;
+    padding: 1rem;
+    border: 1px solid var(--pack-line);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.026);
+}
+
+.estate-module-list {
+    display: grid;
+    gap: 0.55rem;
+    margin: 0.75rem 0 0;
+    padding-left: 1.1rem;
+}
+
+.estate-module-briefing {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 1rem 0;
+}
+
+.estate-module-briefing article,
+.estate-module-boundary {
+    display: grid;
+    gap: 0.45rem;
+    padding: 1rem;
+}
+
+.estate-module-workflow {
+    display: grid;
+    gap: 0.85rem;
+    margin-top: 1rem;
+}
+
+.estate-module-next {
+    margin-top: 1rem;
+}
+
+.pack-evidence-drawer summary:focus-visible,
+.estate-pack-app a:focus-visible,
+.estate-pack-app button:focus-visible,
+.estate-module-page a:focus-visible,
+.estate-module-page button:focus-visible,
+.estate-module-page summary:focus-visible {
+    outline: 2px solid var(--pack-green);
+    outline-offset: 3px;
+}
+
+@media (max-width: 68rem) {
+    .page-estate-strategy-report .estate-pack-top,
+    .estate-module-top {
+        grid-template-columns: 1fr;
+    }
+
+    .pack-hero,
+    .pack-briefing-row,
+    .pack-proof,
+    .pack-next,
+    .estate-module-summary,
+    .estate-module-columns,
+    .estate-module-evidence {
+        grid-template-columns: 1fr;
+    }
+
+    .pack-kpi-strip,
+    .pack-path-strip,
+    .pack-service-grid,
+    .pack-funding-strip,
+    .pack-module-grid,
+    .pack-workflow-strip,
+    .estate-module-briefing {
+        grid-template-columns: 1fr;
+    }
+
+    .pack-hero {
+        min-height: auto;
+        padding-top: 1.2rem;
+    }
+
+    .pack-next-actions {
+        justify-self: start;
+    }
+}
+
+@media (max-width: 44rem) {
+    .estate-pack-main,
+    .estate-module-main {
+        width: min(100% - 1rem, 82rem);
+        padding-bottom: 3rem;
+    }
+
+    .pack-hero h1,
+    .estate-module-hero h1 {
+        font-size: clamp(2.25rem, 13vw, 3.55rem);
+    }
+
+    .pack-decision-list article {
+        grid-template-columns: 1fr;
+    }
+
+    .pack-decision-list b {
+        text-align: left;
+    }
+
+    .page-estate-strategy-report .estate-pack-pills {
+        justify-content: flex-start;
+    }
+}
+
+@media print {
+    .page-estate-strategy-report .estate-pack-top,
+    .page-estate-strategy-report .estate-pack-pills,
+    .page-estate-strategy-report .estate-pack-main,
+    .page-estate-strategy-report .brief-audio-mini,
+    .estate-module-page .mini-brief-top,
+    .estate-module-page .brief-audio-mini {
+        display: none !important;
+    }
+
+    .page-estate-strategy-report .pack-print-only {
+        display: block;
+        padding: 0;
+        color: #111;
+        background: #fff;
+    }
+
+    .page-estate-strategy-report .strategy-brief-app {
+        min-height: auto;
+        color: #111;
+        background: #fff;
+    }
+
+    .page-estate-strategy-report .pack-print-only h1 {
+        margin: 0 0 1rem;
+        font-size: 24pt;
+        line-height: 1.05;
+    }
+
+    .page-estate-strategy-report .pack-print-only p,
+    .page-estate-strategy-report .pack-print-only li {
+        font-size: 11pt;
+        line-height: 1.4;
+    }
+}
+

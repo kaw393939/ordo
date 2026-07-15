@@ -1,0 +1,238 @@
+{% extends "base.html" %}
+
+{% block content %}
+{% set modules = sample_estate_pack.modules if sample_estate_pack and sample_estate_pack.modules else {} %}
+{% set module = modules.get(page.module_key) if page.module_key else none %}
+<article class="mini-brief-shell estate-module-page strategy-module-site"
+         aria-label="{{ module.title if module else page.title }}"
+         data-artifact-origin="{{ page.artifact_origin | default('sample') }}"
+         data-brief-module="{{ page.module_key | default('custom') }}"
+         {% if module %}data-specialist="{{ module.specialist }}"{% endif %}>
+  <header class="estate-module-top">
+    <a class="brief-app-brand" href="estate-strategy-report.html">
+      <span>Legacy Defenders</span>
+      <strong>Preliminary Strategy</strong>
+    </a>
+    <nav class="brief-app-actions" aria-label="Module actions">
+      <a href="estate-strategy-report.html">Back to strategy</a>
+      {% if module %}
+      <button type="button"
+              data-context-ask
+              data-specialist="{{ module.specialist }}"
+              data-ask-topic="{{ module.title }}"
+              data-context-summary="{{ module.recommendation }}"
+              data-target-artifact="{{ sample_estate_pack.strategy_site.artifact_version }}">Ask {{ module.specialist|title }}</button>
+      {% endif %}
+      <a href="human-help.html?interest=Talk%20to%20us#contact">Talk to us</a>
+    </nav>
+  </header>
+
+  <main class="estate-module-main">
+    {% if module %}
+    <section class="estate-module-hero" data-strategy-section="{{ page.module_key }}">
+      <div class="estate-module-hero-copy">
+        <p class="brief-kicker">{{ module.eyebrow }}</p>
+        <h1>{{ module.title }}</h1>
+        <p>{{ module.description }}</p>
+        <div class="estate-module-actions">
+          <button class="brief-button brief-button-primary"
+                  type="button"
+                  data-context-ask
+                  data-specialist="{{ module.specialist }}"
+                  data-ask-topic="{{ module.title }}"
+                  data-context-summary="{{ module.recommendation }}"
+                  data-target-artifact="{{ sample_estate_pack.strategy_site.artifact_version }}">Ask {{ module.specialist|title }}</button>
+          <a class="brief-button" href="estate-strategy-report.html">Back to strategy</a>
+        </div>
+      </div>
+      {% if module.image %}
+      <figure class="estate-module-visual">
+        <img src="{{ module.image }}" alt="{{ module.image_alt }}">
+        <figcaption>{{ module.image_caption | default(module.recommendation) }}</figcaption>
+      </figure>
+      {% endif %}
+    </section>
+
+    <section class="estate-module-answer" aria-label="{{ module.title }} answer">
+      <article>
+        <span>Diagnosis</span>
+        <strong>{{ module.diagnosis }}</strong>
+        <p>{{ module.recommendation }}</p>
+      </article>
+      <article class="brief-audio-card estate-module-audio" data-brief-audio data-brief-audio-title="{{ module.audio_title }}">
+        <button class="brief-audio-button" type="button" data-brief-audio-button aria-label="Listen to {{ module.audio_title }}" aria-pressed="false">
+          <span data-brief-audio-button-text>Listen</span>
+        </button>
+        <div class="brief-audio-copy">
+          <span>Audio guide</span>
+          <strong>{{ module.audio_title }}</strong>
+          <small>{{ module.audio_duration }}. Short version of this module.</small>
+        </div>
+        <span class="brief-audio-duration">{{ module.audio_duration }}</span>
+        <details class="brief-transcript">
+          <summary>Transcript</summary>
+          <p data-brief-audio-text>{{ module.audio_text }}</p>
+        </details>
+      </article>
+    </section>
+
+    <section class="estate-module-next-inputs" aria-label="What to send next">
+      <div>
+        <p class="brief-kicker">What to send next</p>
+        <h2>Small inputs make this page more useful.</h2>
+      </div>
+      <div class="estate-module-input-grid">
+        {% if page.module_key == 'property' %}
+        <article><span>House photos</span><strong>Exterior, every room, basement, attic, electric panel, plumbing, HVAC, roof clues, yard, smoke, water, and floor damage.</strong><p>Mike uses these to separate cleaning, preservation, ROI-safe updates, licensed-trade questions, and market ceiling.</p></article>
+        <article><span>Goal</span><strong>Sell, rent, keep, move in, or preserve for later.</strong><p>The same house can have a different right answer depending on the family goal and cash runway.</p></article>
+        {% elif page.module_key == 'belongings' %}
+        <article><span>Room photos</span><strong>Full rooms, likely valuable items, obvious junk, memory groups, tools, collectibles, and heir concerns.</strong><p>Rachel uses these to route items without forcing every grief decision at once.</p></article>
+        <article><span>Constraints</span><strong>What cannot be thrown away, what must go to heirs, storage limits, sale goals, and shipping needs.</strong><p>The plan is strongest when it knows what the family is not ready to decide.</p></article>
+        {% elif page.module_key == 'cleaning' %}
+        <article><span>Condition photos</span><strong>Smoke film, odor sources, pet damage, debris, floors, walls, cabinets, basement, and unsafe work zones.</strong><p>Cleaning becomes a staged scope instead of a vague promise.</p></article>
+        <article><span>End goal</span><strong>Clean enough to price, list, rent, restore, or move in.</strong><p>The right cleaning level depends on the next estate decision.</p></article>
+        {% elif page.module_key == 'records' %}
+        <article><span>Safe summaries</span><strong>Authority, will questions, deed/title status, bills, invoices, offers, sale notes, and donation/disposal records.</strong><p>Do not upload SSNs, full account numbers, payment cards, medical records, or full tax returns.</p></article>
+        <article><span>Professional questions</span><strong>REV-1500, deed transfer, deductible expenses, executor fee, deadlines, and title questions.</strong><p>Legacy organizes records for review; professionals make professional conclusions.</p></article>
+        {% elif page.module_key == 'money' %}
+        <article><span>Rough numbers</span><strong>Cash, mortgage, taxes, utilities, insurance, offer, car estimate, urgent bills, and monthly carry.</strong><p>Keith uses these to model runway, delay cost, and whether assets can fund the next decision point.</p></article>
+        <article><span>Goal</span><strong>Speed, preserve value, keep the home, rent, sell, or avoid personal spending.</strong><p>The money strategy should fit the actual family constraint, not a generic highest-dollar path.</p></article>
+        {% else %}
+        <article><span>Current facts</span><strong>Photos, rough costs, goals, authority questions, and what feels urgent.</strong><p>The strategy improves when the next missing fact is visible.</p></article>
+        <article><span>Decision point</span><strong>What you are trying to decide now.</strong><p>Keith can revise the artifact around the decision you actually need to make.</p></article>
+        {% endif %}
+      </div>
+    </section>
+
+    <section class="estate-module-briefing" aria-label="Module planning facts">
+      <article>
+        <span>Planning range</span>
+        <strong>{{ module.estimate_range }}</strong>
+        <p>{{ module.asset_offset }}</p>
+      </article>
+      <article data-credit-action="{{ module.credit_action.label|lower|replace(' ', '-') }}">
+        <span>Optional deeper work</span>
+        <strong>{{ module.credit_action.label }}</strong>
+        <p>{{ module.credit_action.output }}</p>
+        <small>{{ module.credit_action.credits }}</small>
+      </article>
+    </section>
+
+    <section class="estate-module-columns">
+      <div>
+        <h2>What Legacy does</h2>
+        <ul class="estate-module-list">
+          {% for item in module.legacy_does %}
+          <li>{{ item }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+      <div>
+        <h2>What you control</h2>
+        <ul class="estate-module-list">
+          {% for item in module.customer_controls %}
+          <li>{{ item }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </section>
+
+    <section class="estate-module-workflow" aria-labelledby="module-workflow-title">
+      <h2 id="module-workflow-title">How this module gets better</h2>
+      <div class="pack-workflow-strip">
+        {% for step in module.workflow %}
+        <article data-workflow-step="{{ loop.index }}">
+          <span>{{ "%02d"|format(loop.index) }}</span>
+          <strong>{{ step.title }}</strong>
+          <p>{{ step.text }}</p>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="estate-module-evidence" aria-label="Evidence and boundaries">
+      <details class="pack-evidence-drawer" open>
+        <summary>Sources, confidence, and missing review</summary>
+        <div>
+          {% for item in module.evidence %}
+          <p><b>{{ item.label }}:</b> {{ item.value }} <em>{{ item.confidence }}</em></p>
+          {% endfor %}
+        </div>
+      </details>
+      <article class="estate-module-boundary" data-review-boundary>
+        <span>Boundary</span>
+        <strong>Use this as a starting point.</strong>
+        <p>{{ module.boundary }}</p>
+      </article>
+    </section>
+
+    {% if page.module_key == 'records' %}
+    <section class="estate-module-records-extra" data-strategy-section="rev1500">
+      <h2>REV-1500 starter readiness</h2>
+      <p>{{ sample_estate_pack.rev1500_readiness.source_note }}</p>
+      <div class="strategy-record-table">
+        {% for item in sample_estate_pack.rev1500_readiness.categories %}
+        <div>
+          <strong>{{ item.label }}</strong>
+          <small>{{ item.status }}</small>
+          <p>{{ item.records }}</p>
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+
+    <section class="estate-module-reference" aria-label="Helpful related pages">
+      <a href="guide.html"><strong>Guide</strong><small>How the first strategy works.</small></a>
+      <a href="services.html"><strong>What Legacy can do</strong><small>House, belongings, cleaning, records, and people.</small></a>
+      <a href="pa-probate.html"><strong>PA records</strong><small>Probate and REV-1500 readiness.</small></a>
+      <a href="keith-story.html"><strong>Our story</strong><small>Why this process exists.</small></a>
+    </section>
+
+    <section class="mini-brief-next estate-module-next">
+      <article>
+        <span>Continue</span>
+        <strong>Return to the preliminary strategy.</strong>
+        <p><a href="estate-strategy-report.html">Back to strategy</a></p>
+      </article>
+      <article>
+        <span>Next</span>
+        <strong>Ask the specialist to revise this module.</strong>
+        <p><button type="button"
+                   data-context-ask
+                   data-specialist="{{ module.specialist }}"
+                   data-ask-topic="{{ module.title }}"
+                   data-context-summary="{{ module.recommendation }}"
+                   data-target-artifact="{{ sample_estate_pack.strategy_site.artifact_version }}">Ask {{ module.specialist|title }}</button></p>
+      </article>
+    </section>
+    {% else %}
+    <div class="mini-brief-hero">
+      {% if page.eyebrow %}<p class="brief-kicker">{{ page.eyebrow }}</p>{% endif %}
+      <h1>{{ page.title }}</h1>
+      <p>{{ page.description }}</p>
+    </div>
+    <div class="mini-brief-content">
+      {{ content | safe }}
+    </div>
+    {% endif %}
+  </main>
+
+  <div class="brief-audio-mini" data-brief-audio-player hidden aria-live="polite" aria-label="Brief audio player">
+    <button type="button" data-brief-audio-toggle>Pause</button>
+    <div>
+      <span data-brief-audio-state>Listening</span>
+      <strong data-brief-audio-title>Strategy audio</strong>
+    </div>
+    <button type="button" data-brief-audio-stop>Stop</button>
+  </div>
+
+  {% if module %}
+  {% set companion_specialist = module.specialist %}
+  {% set companion_topic = module.title %}
+  {% set companion_context = module.recommendation %}
+  {% set companion_artifact = sample_estate_pack.strategy_site.artifact_version %}
+  {% include 'components/strategy-companion.html' %}
+  {% endif %}
+</article>
+{% endblock %}

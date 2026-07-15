@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% from "macros/situation.html" import cost_details, final_cta, first_actions, help_list, reference_details, situation_hero, timeline_records, warning_details %}
+
+{% block content %}
+{{ situation_hero(page) }}
+
+<section class="section-spacing situation-page">
+    <div class="container">
+        <div class="content-page public-content situation-content">
+            {% if content %}
+            <div class="situation-narrative">
+                {{ content | safe }}
+            </div>
+            {% endif %}
+
+            {{ first_actions(page.first_actions) }}
+            {{ help_list(page.how_we_help) }}
+            {{ warning_details(page.common_mistakes) }}
+            {{ cost_details(page, features.show_pricing | default(false)) }}
+            {{ timeline_records(page) }}
+
+            {% if page.boundary %}
+            <aside class="situation-boundary">
+                <strong>Important boundary:</strong> {{ page.boundary }}
+            </aside>
+            {% endif %}
+
+            {{ reference_details(page) }}
+            {{ final_cta(page.contact_interest) }}
+        </div>
+    </div>
+</section>
+{% endblock %}

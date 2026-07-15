@@ -1,0 +1,15 @@
+{% from "macros/contact.html" import care_intake_form, contact_methods %}
+
+<section class="contact-form-section" id="contact">
+    <div class="container">
+        <div class="section-header text-center">
+            <h2 class="section-title">Talk to us</h2>
+            <p class="section-subtitle">Tell us what happened, or start with Keith first. When a person joins, they should see the same estate thread: money, house, belongings, timeline, photos, risks, and next step.</p>
+        </div>
+
+        <div class="contact-layout">
+            {{ care_intake_form(site, contact_intake) }}
+            {{ contact_methods(site) }}
+        </div>
+    </div>
+</section>

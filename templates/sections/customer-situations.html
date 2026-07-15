@@ -1,0 +1,17 @@
+{% from "macros/ui.html" import section_header, icon %}
+
+<section class="customer-situations section-spacing" id="start-here">
+    <div class="container">
+        {{ section_header('Start With Your Situation', 'Pick the closest one. You do not need the perfect label. Mike can help sort out the rest.') }}
+
+        <div class="situation-grid" aria-label="Inherited home customer situations">
+            {% for situation in situations.featured %}
+            <a class="situation-card" href="{{ situation.url }}" data-situation="{{ situation.id }}">
+                <span>{{ icon(situation.icon) }}</span>
+                <h3>{{ situation.title }}</h3>
+                <p>{{ situation.description }}</p>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</section>

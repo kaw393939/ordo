@@ -1,0 +1,49 @@
+{% set companion_key = companion_specialist|default('keith') %}
+{% set prompt = sample_estate_pack.specialist_prompts.get(companion_key, sample_estate_pack.specialist_prompts.keith) %}
+<div class="strategy-companion"
+     data-context-companion
+     data-default-specialist="{{ companion_key }}"
+     data-default-topic="{{ companion_topic|default('this strategy') }}"
+     data-default-context="{{ companion_context|default(page.description|default('Estate strategy context')) }}"
+     data-default-artifact="{{ companion_artifact|default(sample_estate_pack.strategy_site.artifact_version) }}">
+  <button class="strategy-companion-fab"
+          type="button"
+          data-context-ask
+          data-specialist="{{ companion_key }}"
+          data-ask-topic="{{ companion_topic|default('this strategy') }}"
+          data-context-summary="{{ companion_context|default(page.description|default('Estate strategy context')) }}"
+          data-target-artifact="{{ companion_artifact|default(sample_estate_pack.strategy_site.artifact_version) }}">
+    <span>{{ prompt.label }}</span>
+    <small>{{ prompt.role }}</small>
+  </button>
+  <section class="strategy-companion-panel"
+           data-companion-panel
+           role="dialog"
+           aria-modal="false"
+           aria-labelledby="strategy-companion-title"
+           hidden>
+    <header>
+      <div>
+        <span data-companion-eyebrow>{{ prompt.role }}</span>
+        <h2 id="strategy-companion-title" data-companion-title>{{ prompt.label }}</h2>
+      </div>
+      <button type="button" data-companion-close aria-label="Close specialist panel">Close</button>
+    </header>
+    <div class="strategy-companion-body">
+      <article>
+        <span>Context sent</span>
+        <p data-companion-context>{{ companion_context|default(page.description|default('Estate strategy context')) }}</p>
+      </article>
+      <article>
+        <span>Sample answer</span>
+        <p data-companion-answer>{{ prompt.sample_answer }}</p>
+      </article>
+      <div class="strategy-companion-actions">
+        <button type="button" data-assumption-change data-revision-label="Revise this assumption">Revise assumption</button>
+        <button type="button" data-assumption-change data-revision-label="Compare another path">Compare another path</button>
+        <button type="button" data-assumption-change data-revision-label="Add photos or records">Add photos / records</button>
+        <button type="button" data-handoff-preview data-specialist="{{ companion_key }}" data-ask-topic="review packet">Submit for review</button>
+      </div>
+    </div>
+  </section>
+</div>

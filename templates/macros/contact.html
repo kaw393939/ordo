@@ -1,0 +1,141 @@
+{% from "macros/ui.html" import icon %}
+
+{% macro care_intake_form(site, contact_intake) -%}
+<div class="form-container">
+    <div class="form-wrapper">
+        <h3>Tell us what is happening.</h3>
+        <p class="care-intake-lede">A few details help us understand the estate, the urgent decision, and whether a free strategy, a call, or another professional should come first.</p>
+        <p class="sensitive-data-note">Please do not include SSNs, passwords, PINs, payment cards, full account numbers, medical records, or full tax returns in this form.</p>
+        <p class="contact-context-note" data-contact-context hidden></p>
+
+        <form class="care-intake-form" action="https://formsubmit.co/{{ site.email }}" method="post" data-form="care-intake">
+            <input type="hidden" name="_subject" value="New Legacy Defenders request">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_next" value="{{ site.url }}/thank-you.html">
+            <input id="contact-interest-hidden" type="hidden" name="Requested interest" value="">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="contact-name">Name</label>
+                    <input id="contact-name" name="Name" type="text" autocomplete="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="contact-phone">Phone</label>
+                    <input id="contact-phone" name="Phone" type="tel" autocomplete="tel" required>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="contact-email">Email</label>
+                    <input id="contact-email" name="Email" type="email" autocomplete="email">
+                </div>
+                <div class="form-group">
+                    <label for="contact-location">Location or organization</label>
+                    <input id="contact-location" name="Location or organization" type="text" placeholder="City, county, organization, or project">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="contact-situation">What best describes the situation?</label>
+                <select id="contact-situation" name="Situation type">
+                    <option value="">Select one</option>
+                    {% for option in contact_intake.situations %}
+                    <option>{{ option }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="contact-role">Your role</label>
+                    <select id="contact-role" name="Role">
+                        <option value="">Select one</option>
+                        {% for option in contact_intake.roles %}
+                        <option>{{ option }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="contact-vacant">Is the home vacant?</label>
+                    <select id="contact-vacant" name="Home vacancy status">
+                        <option value="">Select one</option>
+                        {% for option in contact_intake.vacancy_statuses %}
+                        <option>{{ option }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="contact-urgent">What feels urgent?</label>
+                <select id="contact-urgent" name="Urgent issue">
+                    <option value="">Select one</option>
+                    {% for option in contact_intake.urgent_issues %}
+                    <option>{{ option }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="contact-message">What happened?</label>
+                <textarea id="contact-message" name="Situation" rows="6" placeholder="Tell us the basics: what happened, what property or belongings are involved, what decision is stuck, and what you are worried about most."></textarea>
+            </div>
+
+            <p class="form-sensitive-error" data-sensitive-data-error hidden></p>
+
+            <div class="form-group form-check-group">
+                <input id="contact-text-ok" name="Okay to text" type="checkbox" value="Yes">
+                <label for="contact-text-ok">It is okay to text me about this request.</label>
+            </div>
+
+            <div class="form-actions">
+                <button class="btn btn-primary" type="submit">
+                    {{ icon("fa-phone") }} Talk to us
+                </button>
+                <a class="btn btn-outline" href="index.html">
+                    {{ icon("fa-comments") }} Talk to Keith
+                </a>
+            </div>
+
+            <p class="form-note">This is only the first step. A useful first strategy helps decide whether you should keep working with Keith, talk to us, or bring in a professional before spending money.</p>
+        </form>
+    </div>
+</div>
+{%- endmacro %}
+
+{% macro contact_method(icon_name, title, body=None, href=None, link_text=None, icon_classes="fas") -%}
+<div class="contact-item">
+    <div class="contact-icon">
+        {{ icon(icon_name, icon_classes) }}
+    </div>
+    <div class="contact-details">
+        <h4>{{ title }}</h4>
+        {% if href %}
+        <a href="{{ href }}"{% if href.startswith("https://") %} target="_blank" rel="noopener"{% endif %}>{{ link_text }}</a>
+        {% else %}
+        <p>{{ body }}</p>
+        {% endif %}
+    </div>
+</div>
+{%- endmacro %}
+
+{% macro contact_methods(site) -%}
+<div class="contact-info">
+    <div class="contact-card">
+        {{ contact_method("fa-phone", "Call", href=("tel:+1" ~ site.phone), link_text=site.phone_display) }}
+        {{ contact_method("fa-envelope", "Email", href=("mailto:" ~ site.email), link_text=site.email) }}
+        {{ contact_method("fa-map-marker-alt", "Initial Area", body=(site.location.city ~ ", " ~ site.location.region ~ " and remote advisory projects")) }}
+        {{ contact_method("fa-clock", "Urgent Issues", body="Customer handoff, proposal deadlines, estate risk, provider coordination, and high-stakes decisions should be raised right away.") }}
+    </div>
+
+    <div class="trust-indicator">
+        <div class="trust-icon">
+            {{ icon("fa-shield-heart") }}
+        </div>
+        <div class="trust-text">
+            <h5>Confidential & Review-Led</h5>
+            <p>AI can help organize the work, but consequential decisions should stay visible, reviewable, and attached to a responsible person.</p>
+        </div>
+    </div>
+</div>
+{%- endmacro %}

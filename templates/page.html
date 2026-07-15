@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% from "macros/ui.html" import public_hero %}
+
+{% block content %}
+{{ public_hero(page) }}
+
+<section class="section-spacing">
+    <div class="container">
+        <div class="content-page public-content">
+            {{ content | safe }}
+        </div>
+    </div>
+</section>
+{% endblock %}

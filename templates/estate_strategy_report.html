@@ -1,0 +1,351 @@
+{% extends "base.html" %}
+
+{% block content %}
+{% set pack = sample_estate_pack %}
+{% set scenarios = pack.strategy_scenarios|default({}) %}
+{% set scenario_key = page.scenario_key|default(pack.preliminary_strategy.scenario_current|default('hidden-equity')) %}
+{% set strategy = scenarios.get(scenario_key, scenarios.get('hidden-equity')) %}
+{% set artifact_version = strategy.artifact_version|default('preliminary-estate-strategy') %}
+<article class="estate-strategy-site prequal-strategy"
+         aria-label="{{ strategy.label }}"
+         data-strategy-site
+         data-artifact-origin="{{ pack.artifact_origin }}"
+         data-artifact-version="{{ artifact_version }}"
+         data-scenario-key="{{ scenario_key }}"
+         data-brief-module="preliminary-estate-strategy">
+  <header class="prequal-topbar" aria-label="Preliminary strategy actions">
+    <a class="prequal-brand" href="legacy-defenders.html">
+      <span>Legacy Defenders</span>
+      <strong>{{ strategy.label }}</strong>
+    </a>
+    <div class="prequal-status" aria-label="Current estate status">
+      <span><small>Situation</small><b data-strategy-verdict>{{ strategy.verdict }}</b></span>
+      <span><small>First move</small><b data-strategy-next-move>{{ strategy.first_move }}</b></span>
+      <span><small>Confidence</small><b>{{ strategy.confidence }}</b></span>
+    </div>
+    <nav class="prequal-actions" aria-label="Report actions">
+      <a href="legacy-defenders.html?intent=start">Talk to Keith</a>
+      <button type="button" data-print-page>{{ pack.print_action }}</button>
+      <button type="button"
+              data-share-page
+              data-share-title="{{ pack.share_title }}"
+              data-share-text="{{ pack.share_text }}"
+              data-share-mailto="mailto:?subject=Preliminary%20Estate%20Strategy&body=Here%20is%20the%20Legacy%20Defenders%20sample%20strategy:%20estate-strategy-report.html">Share</button>
+    </nav>
+  </header>
+
+  <div class="prequal-shell">
+    <aside class="prequal-rail" aria-label="Strategy sections">
+      <a href="#answer" class="is-active"><span>01</span><strong>Answer</strong><small>The first safe move</small></a>
+      <a href="#math"><span>02</span><strong>Money</strong><small>Runway and value</small></a>
+      <a href="#legacy"><span>03</span><strong>Legacy</strong><small>How we could help</small></a>
+      <a href="#records"><span>04</span><strong>Records</strong><small>REV-1500 starter facts</small></a>
+      <a href="#details"><span>05</span><strong>Details</strong><small>Drill down only if useful</small></a>
+      <a href="#next"><span>06</span><strong>Next</strong><small>Talk or send for review</small></a>
+      <div class="prequal-rail-note">
+        <span>Sample</span>
+        <strong>{{ strategy.time_estimate }}</strong>
+        <p>{{ strategy.sample_note }}</p>
+      </div>
+    </aside>
+
+    <main class="prequal-main">
+      <section class="prequal-hero prequal-decision-hero"
+               id="answer"
+               data-strategy-section="answer"
+               data-scenario-key="{{ scenario_key }}">
+        <div class="prequal-hero-copy">
+          <p class="prequal-kicker">{{ strategy.verdict }}</p>
+          <h1>{{ strategy.headline }}</h1>
+          <p class="prequal-lede" data-strategy-verdict-summary>{{ strategy.short_answer }}</p>
+          <p class="prequal-hope">{{ strategy.hope }}</p>
+          <div class="prequal-primary-actions">
+            <a class="prequal-button prequal-button-primary" href="legacy-defenders.html?intent=start">Talk to Keith</a>
+            <a class="prequal-button" href="#legacy">See what Legacy could do</a>
+            <button type="button"
+                    data-context-ask
+                    data-specialist="{{ strategy.ask_prompts.summary.specialist|default('keith') }}"
+                    data-ask-topic="{{ strategy.ask_prompts.summary.topic|default('why this is the first move') }}"
+                    data-context-summary="{{ strategy.short_answer }}"
+                    data-scenario-key="{{ scenario_key }}"
+                    data-strategy-section="answer"
+                    data-target-artifact="{{ artifact_version }}">{{ strategy.ask_prompts.summary.label|default('Ask Keith why') }}</button>
+          </div>
+        </div>
+
+        <aside class="prequal-first-move" aria-label="What to do first">
+          <span>First move</span>
+          <strong>{{ strategy.first_move }}</strong>
+          <div class="prequal-action-grid">
+            <section>
+              <h2>Do next</h2>
+              <ul>
+                {% for item in strategy.do_next %}
+                <li>{{ item }}</li>
+                {% endfor %}
+              </ul>
+            </section>
+            <section class="is-warning">
+              <h2>Do not do yet</h2>
+              <ul>
+                {% for item in strategy.do_not_do_yet %}
+                <li>{{ item }}</li>
+                {% endfor %}
+              </ul>
+            </section>
+          </div>
+        </aside>
+      </section>
+
+      <section class="prequal-number-strip" aria-label="Estate snapshot numbers">
+        {% for metric in strategy.four_numbers %}
+        <article class="is-{{ metric.tone }}">
+          <span>{{ metric.label }}</span>
+          <strong>{{ metric.value }}</strong>
+          <p>{{ metric.note }}</p>
+        </article>
+        {% endfor %}
+      </section>
+
+      <section class="prequal-panel prequal-money" id="math" data-strategy-section="money" data-scenario-key="{{ scenario_key }}">
+        <div class="prequal-section-head">
+          <p class="prequal-kicker">Estate math</p>
+          <h2>{{ strategy.estate_math.title }}</h2>
+          <p>{{ strategy.estate_math.summary }}</p>
+        </div>
+        <div class="prequal-money-grid">
+          <article class="prequal-runway">
+            <span>Runway</span>
+            <strong>{{ strategy.estate_math.runway }}</strong>
+            <p>{{ strategy.estate_math.monthly_burn }} is the current burn estimate. The strategy should protect the next decision point, not guess.</p>
+            <div>
+              {% for source in strategy.estate_math.sources %}
+              <small>{{ source.label }} <b>{{ source.value }}</b></small>
+              {% endfor %}
+            </div>
+          </article>
+          <article class="prequal-equity">
+            <span>Value model</span>
+            <p>Floor: {{ strategy.estate_math.current_floor }}. Test: {{ strategy.estate_math.target_to_test }}.</p>
+            {% for bar in strategy.estate_math.bars %}
+            <div class="is-{{ bar.tone }} width-{{ bar.width }}">
+              <small>{{ bar.label }}</small>
+              <b></b>
+              <strong>{{ bar.value }}</strong>
+            </div>
+            {% endfor %}
+          </article>
+        </div>
+        <div class="prequal-inline-actions">
+          <button type="button"
+                  data-context-ask
+                  data-specialist="{{ strategy.ask_prompts.money.specialist|default('keith') }}"
+                  data-ask-topic="{{ strategy.ask_prompts.money.topic|default('estate math') }}"
+                  data-context-summary="{{ strategy.estate_math.summary }}"
+                  data-scenario-key="{{ scenario_key }}"
+                  data-strategy-section="money"
+                  data-target-artifact="{{ artifact_version }}">{{ strategy.ask_prompts.money.label|default('Ask Keith about the estate math') }}</button>
+          <a href="keith-funding-plan.html">Open money details</a>
+        </div>
+      </section>
+
+      <section class="prequal-panel prequal-funding" id="funding" data-strategy-section="funding" data-scenario-key="{{ scenario_key }}">
+        <div class="prequal-section-head">
+          <p class="prequal-kicker">How estate assets could help pay</p>
+          <h2>{{ strategy.asset_funding_strategy.title }}</h2>
+          <p>{{ strategy.asset_funding_strategy.summary }}</p>
+        </div>
+        <ol class="prequal-plain-list">
+          {% for step in strategy.asset_funding_strategy.steps %}
+          <li>{{ step }}</li>
+          {% endfor %}
+        </ol>
+      </section>
+
+      <section class="prequal-panel prequal-legacy" id="legacy" data-strategy-section="legacy" data-scenario-key="{{ scenario_key }}">
+        <div class="prequal-section-head">
+          <p class="prequal-kicker">What Legacy could do</p>
+          <h2>{{ strategy.legacy_recommendation.path }}</h2>
+          <p>{{ strategy.legacy_recommendation.title }}: {{ strategy.legacy_recommendation.estimate }}.</p>
+        </div>
+        <div class="prequal-recommendation-grid">
+          <article>
+            <span>What we would do</span>
+            <ul>
+              {% for item in strategy.legacy_recommendation.what_it_does %}
+              <li>{{ item }}</li>
+              {% endfor %}
+            </ul>
+          </article>
+          <article>
+            <span>How assets may help</span>
+            <p>{{ strategy.legacy_recommendation.estate_assets }}</p>
+          </article>
+          <article>
+            <span>Your control</span>
+            <p>{{ strategy.legacy_recommendation.customer_controls }}</p>
+          </article>
+          <article>
+            <span>Needs review</span>
+            <p>{{ strategy.legacy_recommendation.review_required }}</p>
+          </article>
+        </div>
+        <div class="prequal-inline-actions">
+          <a href="{{ strategy.legacy_recommendation.cta_url }}">{{ strategy.legacy_recommendation.cta_label }}</a>
+          <button type="button"
+                  data-context-ask
+                  data-specialist="{{ strategy.ask_prompts.legacy.specialist|default('keith') }}"
+                  data-ask-topic="{{ strategy.ask_prompts.legacy.topic|default('Legacy help') }}"
+                  data-context-summary="{{ strategy.legacy_recommendation.path }}: {{ strategy.legacy_recommendation.estimate }}"
+                  data-scenario-key="{{ scenario_key }}"
+                  data-strategy-section="legacy"
+                  data-target-artifact="{{ artifact_version }}">{{ strategy.ask_prompts.legacy.label|default('Ask Keith what Legacy would do') }}</button>
+        </div>
+      </section>
+
+      <section class="prequal-panel prequal-diy" id="diy" data-strategy-section="diy" data-scenario-key="{{ scenario_key }}">
+        <div class="prequal-section-head">
+          <p class="prequal-kicker">If you want to do more yourself</p>
+          <h2>{{ strategy.diy_option.title }}</h2>
+          <p>{{ strategy.diy_option.summary }}</p>
+        </div>
+        <ol class="prequal-plain-list">
+          {% for step in strategy.diy_option.steps %}
+          <li>{{ step }}</li>
+          {% endfor %}
+        </ol>
+      </section>
+
+      <section class="prequal-panel prequal-records" id="records" data-strategy-section="records" data-scenario-key="{{ scenario_key }}">
+        <div class="prequal-section-head">
+          <p class="prequal-kicker">Records for professional review</p>
+          <h2>{{ strategy.records_for_professional_review.title }}</h2>
+          <p>{{ strategy.records_for_professional_review.summary }}</p>
+        </div>
+        <div class="prequal-record-spine">
+          {% for category in strategy.records_for_professional_review.categories %}
+          <article>
+            <span>{{ category.label }}</span>
+            <p>{{ category.facts }}</p>
+          </article>
+          {% endfor %}
+        </div>
+        <div class="prequal-record-links">
+          {% for link in strategy.records_for_professional_review.links %}
+          <a href="{{ link.url }}" target="_blank" rel="noopener">{{ link.label }}</a>
+          {% endfor %}
+        </div>
+        <p class="prequal-boundary">Legacy organizes facts, photos, estimates, and records for review. We do not provide legal, tax, appraisal, lending, brokerage, insurance, or licensed-trade advice through this preliminary strategy.</p>
+        <div class="prequal-inline-actions">
+          <a href="keith-records-packet.html">Open records details</a>
+          <button type="button"
+                  data-context-ask
+                  data-specialist="{{ strategy.ask_prompts.records.specialist|default('rodlena') }}"
+                  data-ask-topic="{{ strategy.ask_prompts.records.topic|default('records for professional review') }}"
+                  data-context-summary="{{ strategy.records_for_professional_review.summary }}"
+                  data-scenario-key="{{ scenario_key }}"
+                  data-strategy-section="records"
+                  data-target-artifact="{{ artifact_version }}">{{ strategy.ask_prompts.records.label|default('Prepare for professional review') }}</button>
+        </div>
+      </section>
+
+      <section class="prequal-panel prequal-inputs" id="inputs" data-strategy-section="inputs" data-scenario-key="{{ scenario_key }}">
+        <div class="prequal-section-head">
+          <p class="prequal-kicker">What we still need from you</p>
+          <h2>Keep it rough. Do not upload sensitive numbers.</h2>
+          <p>Photos and rough facts are enough for this first strategy. Please do not upload SSNs, passwords, payment cards, full account numbers, medical records, or full tax returns.</p>
+        </div>
+        <div class="prequal-photo-list">
+          {% for fact in strategy.missing_facts %}
+          <article>
+            <span>{{ "%02d"|format(loop.index) }}</span>
+            <p>{{ fact }}</p>
+          </article>
+          {% endfor %}
+        </div>
+      </section>
+
+      <section class="prequal-panel prequal-details" id="details" data-strategy-section="details" data-scenario-key="{{ scenario_key }}">
+        <div class="prequal-section-head">
+          <p class="prequal-kicker">Details if you want them</p>
+          <h2>Drill into only the part that matters now.</h2>
+          <p>Keith can keep the main answer short and open the deeper page only when you need more detail.</p>
+        </div>
+        <div class="prequal-detail-links">
+          {% for link in strategy.detail_links %}
+          <a href="{{ link.url }}">
+            <strong>{{ link.label }}</strong>
+            <span>{{ link.note }}</span>
+          </a>
+          {% endfor %}
+        </div>
+      </section>
+
+      <section class="prequal-panel prequal-next" id="next" data-strategy-section="next" data-scenario-key="{{ scenario_key }}" data-handoff-packet>
+        <div>
+          <p class="prequal-kicker">Next step</p>
+          <h2>Ready to have us look this over?</h2>
+          <p>Keith can package this draft with the key numbers, missing facts, photo checklist, records questions, and the kind of help requested.</p>
+        </div>
+        <div class="prequal-packet">
+          <ul>
+            <li>Scenario: {{ strategy.verdict }}.</li>
+            <li>First move: {{ strategy.first_move }}.</li>
+            <li>Legacy path: {{ strategy.legacy_recommendation.path }}.</li>
+            <li>Records: {{ strategy.records_for_professional_review.title }}.</li>
+          </ul>
+          <div class="prequal-primary-actions">
+            <button type="button"
+                    class="prequal-button prequal-button-primary"
+                    data-handoff-preview
+                    data-specialist="{{ strategy.ask_prompts.handoff.specialist|default('keith') }}"
+                    data-ask-topic="{{ strategy.ask_prompts.handoff.topic|default('prequalification packet') }}"
+                    data-context-summary="{{ strategy.short_answer }}"
+                    data-scenario-key="{{ scenario_key }}"
+                    data-strategy-section="next"
+                    data-target-artifact="{{ artifact_version }}">{{ strategy.ask_prompts.handoff.label|default('Preview review packet') }}</button>
+            <a class="prequal-button" href="human-help.html?interest=Preliminary%20Estate%20Strategy#contact">Talk to us</a>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <section class="strategy-print-only" aria-label="Printable preliminary estate strategy">
+    <h1>{{ strategy.label }}</h1>
+    <p><strong>Situation:</strong> {{ strategy.verdict }}</p>
+    <p><strong>Answer:</strong> {{ strategy.short_answer }}</p>
+    <p><strong>First move:</strong> {{ strategy.first_move }}</p>
+    <h2>Key numbers</h2>
+    <ul>
+      {% for metric in strategy.four_numbers %}
+      <li><strong>{{ metric.label }}:</strong> {{ metric.value }}. {{ metric.note }}</li>
+      {% endfor %}
+    </ul>
+    <h2>Do next</h2>
+    <ul>
+      {% for item in strategy.do_next %}
+      <li>{{ item }}</li>
+      {% endfor %}
+    </ul>
+    <h2>Do not do yet</h2>
+    <ul>
+      {% for item in strategy.do_not_do_yet %}
+      <li>{{ item }}</li>
+      {% endfor %}
+    </ul>
+    <h2>Legacy recommendation</h2>
+    <p>{{ strategy.legacy_recommendation.path }}: {{ strategy.legacy_recommendation.estimate }}.</p>
+    <h2>Records for professional review</h2>
+    <p>{{ strategy.records_for_professional_review.summary }}</p>
+    <h2>Boundary</h2>
+    <p>{{ pack.prepared_from }}</p>
+  </section>
+
+  {% set companion_specialist = 'keith' %}
+  {% set companion_topic = 'this preliminary estate strategy' %}
+  {% set companion_context = strategy.short_answer %}
+  {% set companion_artifact = artifact_version %}
+  {% include 'components/strategy-companion.html' %}
+</article>
+{% endblock %}

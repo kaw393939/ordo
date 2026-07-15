@@ -1,0 +1,439 @@
+/* Estate Strategy Brief decision memo */
+.page-estate-strategy-report .estate-decision-brief {
+    min-height: 100dvh;
+}
+
+.page-estate-strategy-report .decision-brief-top {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: grid;
+    grid-template-columns: minmax(12rem, auto) minmax(0, 1fr) auto;
+    gap: 1rem;
+    align-items: center;
+    min-height: 4.4rem;
+    padding: 0.72rem clamp(1rem, 2.5vw, 2rem);
+    border-bottom: 1px solid var(--pack-line);
+    background: rgba(13, 15, 18, 0.88);
+    backdrop-filter: blur(20px);
+}
+
+.page-estate-strategy-report .decision-brief-brand {
+    display: grid;
+    gap: 0.08rem;
+    color: var(--pack-text);
+    text-decoration: none;
+}
+
+.page-estate-strategy-report .decision-brief-brand span,
+.page-estate-strategy-report .decision-brief-status small,
+.page-estate-strategy-report .benefit-snapshot span,
+.page-estate-strategy-report .decision-sequence span,
+.page-estate-strategy-report .decision-section-head .brief-kicker,
+.page-estate-strategy-report .choice-row span,
+.page-estate-strategy-report .legacy-option span {
+    color: var(--pack-green);
+    font-size: 0.72rem;
+    font-weight: var(--font-weight-bold);
+    letter-spacing: 0;
+    line-height: 1.1;
+    text-transform: uppercase;
+}
+
+.page-estate-strategy-report .decision-brief-brand strong,
+.page-estate-strategy-report .decision-brief-status strong,
+.page-estate-strategy-report .decision-sequence strong,
+.page-estate-strategy-report .choice-row strong,
+.page-estate-strategy-report .legacy-option strong,
+.page-estate-strategy-report .input-list strong {
+    color: var(--pack-text);
+}
+
+.page-estate-strategy-report .decision-brief-brand strong {
+    font-size: 1.05rem;
+    line-height: 1.05;
+}
+
+.page-estate-strategy-report .decision-brief-status,
+.page-estate-strategy-report .decision-brief-actions,
+.page-estate-strategy-report .decision-actions,
+.page-estate-strategy-report .decision-next-actions,
+.page-estate-strategy-report .detail-link-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.page-estate-strategy-report .decision-brief-status {
+    justify-content: center;
+}
+
+.page-estate-strategy-report .decision-brief-status span {
+    display: inline-flex;
+    gap: 0.38rem;
+    align-items: baseline;
+    min-height: 2rem;
+    padding: 0.36rem 0.68rem;
+    border: 1px solid var(--pack-line);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.035);
+}
+
+.page-estate-strategy-report .decision-brief-actions {
+    justify-content: end;
+}
+
+.page-estate-strategy-report .decision-brief-actions a,
+.page-estate-strategy-report .decision-brief-actions button,
+.page-estate-strategy-report .detail-link-list a {
+    min-height: 2.25rem;
+    padding: 0.48rem 0.78rem;
+    border: 1px solid var(--pack-line);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.035);
+    color: var(--pack-text);
+    font: inherit;
+    font-weight: var(--font-weight-bold);
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.page-estate-strategy-report .decision-brief-actions a {
+    border-color: rgba(102, 214, 187, 0.38);
+    background: rgba(102, 214, 187, 0.11);
+}
+
+.page-estate-strategy-report .decision-brief-main {
+    width: min(88rem, calc(100vw - clamp(1rem, 4vw, 4rem)));
+    margin: 0 auto;
+    padding: clamp(1.6rem, 4vw, 4rem) 0 clamp(4rem, 6vw, 6rem);
+}
+
+.page-estate-strategy-report .decision-answer {
+    display: grid;
+    grid-template-columns: minmax(0, 1.28fr) minmax(18rem, 0.72fr);
+    gap: clamp(1.2rem, 4vw, 4rem);
+    align-items: center;
+    padding: clamp(1.2rem, 3vw, 2.6rem) 0 clamp(1rem, 3vw, 2rem);
+}
+
+.page-estate-strategy-report .decision-answer-copy,
+.page-estate-strategy-report .decision-section-head,
+.page-estate-strategy-report .decision-next > div:first-child {
+    display: grid;
+    gap: 0.72rem;
+}
+
+.page-estate-strategy-report .decision-answer h1 {
+    max-width: 13.5ch;
+    margin: 0;
+    color: var(--pack-text);
+    font-size: clamp(3rem, 5.7vw, 5.6rem);
+    font-weight: var(--font-weight-extrabold);
+    letter-spacing: 0;
+    line-height: 0.98;
+}
+
+.page-estate-strategy-report .decision-lede {
+    max-width: 56ch;
+    margin: 0;
+    color: var(--pack-text);
+    font-size: clamp(1.12rem, 1.55vw, 1.45rem);
+    line-height: 1.46;
+}
+
+.page-estate-strategy-report .decision-relief,
+.page-estate-strategy-report .decision-section-head p,
+.page-estate-strategy-report .decision-next p,
+.page-estate-strategy-report .decision-case-note p,
+.page-estate-strategy-report .decision-case-note small {
+    max-width: 64ch;
+    margin: 0;
+    color: var(--pack-soft);
+    font-size: clamp(0.98rem, 1.05vw, 1.08rem);
+    line-height: 1.52;
+}
+
+.page-estate-strategy-report .decision-case-note,
+.page-estate-strategy-report .benefit-snapshot article,
+.page-estate-strategy-report .choice-row,
+.page-estate-strategy-report .legacy-option,
+.page-estate-strategy-report .decision-evidence,
+.page-estate-strategy-report .proof-section,
+.page-estate-strategy-report .decision-next {
+    border: 1px solid var(--pack-line);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.026);
+}
+
+.page-estate-strategy-report .decision-case-note {
+    display: grid;
+    gap: 0.55rem;
+    padding: clamp(1rem, 2vw, 1.35rem);
+    border-color: rgba(102, 214, 187, 0.25);
+    background: rgba(102, 214, 187, 0.06);
+}
+
+.page-estate-strategy-report .benefit-snapshot,
+.page-estate-strategy-report .choice-list,
+.page-estate-strategy-report .legacy-option-list,
+.page-estate-strategy-report .input-list {
+    display: grid;
+    gap: 0.72rem;
+}
+
+.page-estate-strategy-report .benefit-snapshot {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin: clamp(1rem, 2vw, 1.5rem) 0;
+}
+
+.page-estate-strategy-report .benefit-snapshot article {
+    display: grid;
+    gap: 0.35rem;
+    min-width: 0;
+    padding: 1rem;
+}
+
+.page-estate-strategy-report .benefit-snapshot strong {
+    font-size: clamp(1.5rem, 2.4vw, 2.35rem);
+    line-height: 1;
+}
+
+.page-estate-strategy-report .benefit-snapshot small,
+.page-estate-strategy-report .decision-sequence p,
+.page-estate-strategy-report .choice-row p,
+.page-estate-strategy-report .choice-row small,
+.page-estate-strategy-report .legacy-option p,
+.page-estate-strategy-report .legacy-option dd,
+.page-estate-strategy-report .input-list p,
+.page-estate-strategy-report .decision-evidence p {
+    margin: 0;
+    color: var(--pack-muted);
+    line-height: 1.45;
+}
+
+.page-estate-strategy-report .decision-sequence {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+    margin: clamp(0.8rem, 2vw, 1.25rem) 0 clamp(2rem, 4vw, 3.5rem);
+    border: 1px solid var(--pack-line);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.page-estate-strategy-report .decision-sequence article {
+    display: grid;
+    gap: 0.35rem;
+    padding: 1rem;
+    border-right: 1px solid var(--pack-line);
+    background: rgba(255, 255, 255, 0.022);
+}
+
+.page-estate-strategy-report .decision-sequence article:last-child {
+    border-right: 0;
+}
+
+.page-estate-strategy-report .decision-section {
+    display: grid;
+    gap: clamp(1rem, 2vw, 1.35rem);
+    padding: clamp(1.8rem, 4vw, 3.5rem) 0;
+    border-top: 1px solid var(--pack-line);
+}
+
+.page-estate-strategy-report .decision-section h2,
+.page-estate-strategy-report .decision-next h2 {
+    max-width: 18ch;
+    margin: 0;
+    color: var(--pack-text);
+    font-size: clamp(1.85rem, 3vw, 3.25rem);
+    font-weight: var(--font-weight-extrabold);
+    letter-spacing: 0;
+    line-height: 1.03;
+}
+
+.page-estate-strategy-report .choice-row {
+    display: grid;
+    grid-template-columns: minmax(13rem, 0.82fr) minmax(0, 1fr) minmax(0, 1fr) minmax(12rem, 0.9fr);
+    gap: 1rem;
+    align-items: center;
+    min-width: 0;
+    padding: 1rem;
+}
+
+.page-estate-strategy-report .choice-recommended {
+    border-color: rgba(102, 214, 187, 0.38);
+    background: rgba(102, 214, 187, 0.06);
+}
+
+.page-estate-strategy-report .choice-row strong {
+    display: block;
+    font-size: clamp(1.05rem, 1.45vw, 1.32rem);
+    line-height: 1.15;
+}
+
+.page-estate-strategy-report .choice-row p,
+.page-estate-strategy-report .legacy-option p,
+.page-estate-strategy-report .legacy-option dd {
+    color: var(--pack-soft);
+}
+
+.page-estate-strategy-report .legacy-option {
+    display: grid;
+    grid-template-columns: minmax(16rem, 0.55fr) minmax(0, 1fr) auto;
+    gap: 1rem;
+    align-items: start;
+    min-width: 0;
+    padding: 1rem;
+}
+
+.page-estate-strategy-report .legacy-option strong {
+    display: block;
+    margin-top: 0.25rem;
+    font-size: clamp(1.1rem, 1.5vw, 1.42rem);
+    line-height: 1.12;
+}
+
+.page-estate-strategy-report .legacy-option dl {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0;
+}
+
+.page-estate-strategy-report .legacy-option dt {
+    color: var(--pack-green);
+    font-size: 0.72rem;
+    font-weight: var(--font-weight-bold);
+    text-transform: uppercase;
+}
+
+.page-estate-strategy-report .legacy-option a,
+.page-estate-strategy-report .proof-section a {
+    color: var(--pack-text);
+    font-weight: var(--font-weight-bold);
+    text-decoration: underline;
+    text-underline-offset: 0.24em;
+}
+
+.page-estate-strategy-report .input-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.page-estate-strategy-report .input-list article {
+    display: grid;
+    gap: 0.42rem;
+    padding: 1rem;
+    border-top: 2px solid rgba(102, 214, 187, 0.35);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.026);
+}
+
+.page-estate-strategy-report .decision-evidence summary {
+    padding: 0.88rem 1rem;
+    color: var(--pack-soft);
+    font-weight: var(--font-weight-bold);
+    cursor: pointer;
+}
+
+.page-estate-strategy-report .decision-evidence div {
+    display: grid;
+    gap: 0.5rem;
+    padding: 0 1rem 1rem;
+}
+
+.page-estate-strategy-report .proof-section,
+.page-estate-strategy-report .decision-next {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(18rem, 0.75fr);
+    gap: 1rem;
+    align-items: center;
+    padding: clamp(1rem, 2vw, 1.25rem);
+}
+
+.page-estate-strategy-report .decision-next {
+    margin-top: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.page-estate-strategy-report .decision-next-actions {
+    justify-content: end;
+}
+
+@media (max-width: 76rem) {
+    .page-estate-strategy-report .decision-brief-top,
+    .page-estate-strategy-report .decision-answer,
+    .page-estate-strategy-report .proof-section,
+    .page-estate-strategy-report .decision-next {
+        grid-template-columns: 1fr;
+    }
+
+    .page-estate-strategy-report .decision-brief-status,
+    .page-estate-strategy-report .decision-brief-actions,
+    .page-estate-strategy-report .decision-next-actions {
+        justify-content: start;
+    }
+
+    .page-estate-strategy-report .benefit-snapshot,
+    .page-estate-strategy-report .decision-sequence,
+    .page-estate-strategy-report .input-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .page-estate-strategy-report .choice-row,
+    .page-estate-strategy-report .legacy-option {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 44rem) {
+    .page-estate-strategy-report .decision-brief-main {
+        width: min(100% - 1rem, 88rem);
+        padding-top: 1rem;
+    }
+
+    .page-estate-strategy-report .decision-brief-status,
+    .page-estate-strategy-report .decision-brief-actions button:last-child {
+        display: none;
+    }
+
+    .page-estate-strategy-report .decision-answer h1 {
+        font-size: clamp(2.55rem, 12vw, 3.75rem);
+    }
+
+    .page-estate-strategy-report .decision-lede {
+        font-size: 1.05rem;
+    }
+
+    .page-estate-strategy-report .benefit-snapshot,
+    .page-estate-strategy-report .decision-sequence,
+    .page-estate-strategy-report .input-list {
+        grid-template-columns: 1fr;
+    }
+
+    .page-estate-strategy-report .decision-sequence article {
+        border-right: 0;
+        border-bottom: 1px solid var(--pack-line);
+    }
+
+    .page-estate-strategy-report .decision-sequence article:last-child {
+        border-bottom: 0;
+    }
+
+    .page-estate-strategy-report .decision-section h2,
+    .page-estate-strategy-report .decision-next h2 {
+        font-size: clamp(1.65rem, 8vw, 2.35rem);
+    }
+}
+
+@media print {
+    .page-estate-strategy-report .decision-brief-top,
+    .page-estate-strategy-report .decision-brief-main,
+    .page-estate-strategy-report .brief-audio-mini {
+        display: none !important;
+    }
+
+    .page-estate-strategy-report .pack-print-only h2 {
+        margin: 1rem 0 0.35rem;
+        font-size: 15pt;
+    }
+}

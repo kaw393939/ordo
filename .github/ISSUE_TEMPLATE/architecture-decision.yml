@@ -1,0 +1,47 @@
+name: Architecture or policy decision
+description: Request a durable decision before implementation crosses an important boundary.
+title: "[Decision] "
+labels:
+  - type:decision
+  - state:needs-human-decision
+body:
+  - type: textarea
+    id: decision
+    attributes:
+      label: Decision required
+      description: State the decision in plain language.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Context and evidence
+      description: Explain why the decision is needed now and cite relevant contracts, code, tests, research, or prototypes.
+    validations:
+      required: true
+  - type: textarea
+    id: recommendation
+    attributes:
+      label: Recommended option
+      description: Give the recommendation, consequences, and why it best fits current constraints.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Include meaningful tradeoffs rather than cosmetic variants.
+    validations:
+      required: true
+  - type: textarea
+    id: reversibility
+    attributes:
+      label: Reversibility and effect of delay
+      description: Explain migration cost, rollback, compatibility, and what happens if the decision is postponed.
+    validations:
+      required: true
+  - type: textarea
+    id: review
+    attributes:
+      label: Prototype or review evidence
+      description: Link the visible evidence Keith should examine before deciding.

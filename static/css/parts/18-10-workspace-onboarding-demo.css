@@ -1,0 +1,651 @@
+/* Chat-first estate strategy workspace */
+.page-home .header,
+.page-home .scroll-top {
+    display: none !important;
+}
+.page-home #main-content {
+    min-height: 100vh;
+    overflow: visible;
+}
+.strategy-app-section {
+    --strategy-bg: #0f1014;
+    --strategy-panel: #17181d;
+    --strategy-panel-2: #1f2027;
+    --strategy-panel-3: #24262e;
+    --strategy-line: rgba(255, 255, 255, 0.1);
+    --strategy-line-strong: rgba(255, 255, 255, 0.18);
+    --strategy-text: #f4f1ea;
+    --strategy-muted: #a8a39a;
+    --strategy-soft: #d5d0c5;
+    --strategy-green: #54c6a5;
+    --strategy-green-dark: #1f6d5e;
+    --strategy-coral: #ff6b6b;
+    --strategy-amber: #f4b45f;
+    --strategy-blue: #8fb7ff;
+    --strategy-user: #eaf8f5;
+    --strategy-user-text: #13201d;
+    --strategy-ai: #202229;
+    height: 100vh;
+    min-height: 0;
+    overflow: hidden;
+    background: linear-gradient(180deg, #111217 0%, var(--strategy-bg) 100%);
+    color: var(--strategy-text);
+}
+.strategy-shell {
+    display: grid;
+    grid-template-rows: auto auto auto minmax(0, 1fr) auto;
+    gap: 0.55rem;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    min-height: 0;
+    margin: 0 auto;
+    padding: 0.55rem;
+}
+.strategy-app-bar,
+.strategy-status-strip,
+.strategy-mobile-areas,
+.strategy-layout,
+.strategy-decision-deck {
+    min-width: 0;
+}
+.strategy-app-bar {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 1rem;
+    align-items: center;
+    min-height: 3.75rem;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid var(--strategy-line);
+    border-radius: 8px;
+    background: rgba(23, 24, 29, 0.92);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+    backdrop-filter: blur(18px);
+}
+.strategy-brand {
+    display: grid;
+    gap: 0.08rem;
+    color: var(--strategy-text);
+    text-decoration: none;
+}
+.strategy-brand span,
+.strategy-status-strip span,
+.strategy-thread-card span,
+.strategy-plan-versions span,
+.strategy-safety-note span,
+.strategy-chat-header span,
+.strategy-step-card span,
+.strategy-progress-card span,
+.strategy-money-card span,
+.strategy-belongings-card span,
+.strategy-handoff-card span,
+.strategy-artifact-card span,
+.strategy-message-label,
+.strategy-card-kicker {
+    color: var(--strategy-green);
+    font-size: 0.72rem;
+    font-weight: var(--font-weight-bold);
+    letter-spacing: 0;
+    text-transform: uppercase;
+}
+.strategy-brand strong {
+    color: var(--strategy-text);
+    font-size: 1rem;
+    line-height: 1.1;
+}
+.strategy-app-nav,
+.strategy-app-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    align-items: center;
+}
+.strategy-app-nav {
+    justify-content: center;
+}
+.strategy-app-nav a,
+.strategy-icon-button,
+.strategy-human-button {
+    min-height: 2.35rem;
+    padding: 0.55rem 0.75rem;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    color: var(--strategy-soft);
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: var(--font-weight-semibold);
+    line-height: 1.1;
+    text-decoration: none;
+    cursor: pointer;
+}
+.strategy-app-nav a,
+.strategy-icon-button {
+    background: transparent;
+}
+.strategy-app-nav a:hover,
+.strategy-icon-button:hover {
+    border-color: var(--strategy-line);
+    background: var(--strategy-panel-2);
+    color: var(--strategy-text);
+}
+.strategy-app-nav a[href="#strategy-chat"] {
+    border-color: var(--strategy-line);
+    background: var(--strategy-panel-2);
+    color: var(--strategy-text);
+}
+.strategy-human-button {
+    border-color: rgba(84, 198, 165, 0.45);
+    background: rgba(84, 198, 165, 0.14);
+    color: var(--strategy-text);
+}
+.strategy-status-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.75rem;
+}
+.strategy-mobile-areas {
+    display: none;
+}
+.strategy-status-strip article,
+.strategy-sidebar,
+.strategy-chat-main,
+.strategy-context-rail {
+    border: 1px solid var(--strategy-line);
+    border-radius: 8px;
+    background: rgba(23, 24, 29, 0.9);
+}
+.strategy-status-strip article {
+    min-width: 0;
+    padding: 0.75rem;
+}
+.strategy-status-strip strong {
+    display: block;
+    margin: 0.12rem 0;
+    color: var(--strategy-text);
+    font-size: clamp(1.15rem, 2vw, 1.62rem);
+    line-height: 1.05;
+}
+.strategy-status-strip article:first-child strong {
+    color: var(--strategy-green);
+}
+.strategy-status-strip small {
+    display: block;
+    color: var(--strategy-muted);
+    line-height: 1.3;
+}
+.strategy-layout {
+    display: grid;
+    grid-template-columns: minmax(13.5rem, 0.13fr) minmax(46rem, 1.45fr) minmax(18rem, 0.22fr);
+    gap: 0.55rem;
+    min-height: 0;
+    overflow: hidden;
+}
+.strategy-sidebar,
+.strategy-context-rail {
+    display: grid;
+    align-content: start;
+    gap: 0.75rem;
+    min-width: 0;
+    min-height: 0;
+    padding: 0.75rem;
+    overflow: auto;
+}
+.strategy-sidebar {
+    background: #15161b;
+}
+.strategy-thread-card,
+.strategy-plan-versions,
+.strategy-safety-note,
+.strategy-view-card,
+.strategy-progress-card,
+.strategy-money-card,
+.strategy-belongings-card,
+.strategy-handoff-card,
+.strategy-artifact-card {
+    display: grid;
+    gap: 0.55rem;
+    min-width: 0;
+    padding: 0.75rem;
+    border: 1px solid var(--strategy-line);
+    border-radius: 8px;
+    background: var(--strategy-panel-2);
+}
+.strategy-thread-card strong,
+.strategy-view-card strong,
+.strategy-progress-card strong,
+.strategy-belongings-card strong,
+.strategy-handoff-card strong,
+.strategy-artifact-card strong {
+    display: block;
+    color: var(--strategy-text);
+    line-height: 1.18;
+}
+.strategy-thread-card small,
+.strategy-view-card p,
+.strategy-safety-note p,
+.strategy-handoff-card p,
+.strategy-artifact-card p {
+    margin: 0;
+    color: var(--strategy-muted);
+    font-size: 0.88rem;
+    line-height: 1.42;
+}
+.strategy-area-list,
+.strategy-plan-versions {
+    display: grid;
+    gap: 0.38rem;
+}
+.strategy-area-list button,
+.strategy-plan-versions button {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.6rem;
+    align-items: center;
+    min-height: 2.5rem;
+    padding: 0.55rem 0.65rem;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--strategy-soft);
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: var(--font-weight-semibold);
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+}
+.strategy-area-list b {
+    color: var(--strategy-muted);
+    font-size: 0.7rem;
+    font-weight: var(--font-weight-semibold);
+}
+.strategy-area-list button.is-active,
+.strategy-area-list button:not([disabled]):hover,
+.strategy-plan-versions button.is-current,
+.strategy-plan-versions button:hover {
+    border-color: var(--strategy-line);
+    background: var(--strategy-panel-3);
+    color: var(--strategy-text);
+}
+.strategy-area-list button.is-active b,
+.strategy-plan-versions button.is-current {
+    color: var(--strategy-green);
+}
+.strategy-area-list button[disabled],
+.strategy-mobile-areas button[disabled] {
+    opacity: 0.46;
+    cursor: not-allowed;
+}
+.strategy-area-list button[disabled] b {
+    color: var(--strategy-muted);
+}
+.strategy-area-list button.is-unlocked:not(.is-active) b {
+    color: var(--strategy-green);
+}
+.strategy-view-card ul {
+    display: grid;
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.strategy-view-card li {
+    margin: 0;
+    padding: 0.5rem 0.58rem;
+    border: 1px solid var(--strategy-line);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.045);
+    color: var(--strategy-soft);
+    font-size: 0.84rem;
+    line-height: 1.3;
+}
+.strategy-chat-main {
+    display: grid;
+    grid-template-rows: auto auto minmax(0, 1fr) auto;
+    gap: 0.75rem;
+    min-width: 0;
+    min-height: 0;
+    padding: clamp(0.75rem, 1.35vw, 1.15rem) clamp(0.8rem, 2.2vw, 1.75rem);
+    background: #121318;
+    overflow: hidden;
+}
+.strategy-chat-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 1rem;
+    align-items: start;
+    padding: 0.25rem 0.2rem 0;
+}
+.strategy-chat-header h1 {
+    max-width: 48rem;
+    margin: 0.15rem 0 0;
+    color: var(--strategy-text);
+    font-size: clamp(1.35rem, 2vw, 1.9rem);
+    line-height: 1.08;
+}
+.strategy-chat-header p {
+    max-width: 52rem;
+    margin: 0.45rem 0 0;
+    color: var(--strategy-muted);
+    font-size: clamp(0.98rem, 1.4vw, 1.08rem);
+    line-height: 1.45;
+}
+.strategy-step-card {
+    display: grid;
+    justify-items: end;
+    min-width: 7rem;
+    padding: 0.65rem 0.75rem;
+    border: 1px solid var(--strategy-line);
+    border-radius: 8px;
+    background: var(--strategy-panel-2);
+}
+.strategy-step-card strong {
+    color: var(--strategy-text);
+    font-size: 1.35rem;
+    line-height: 1.05;
+}
+.strategy-quick-starts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+}
+.strategy-quick-starts button,
+.strategy-quick-starts a {
+    min-height: 2.25rem;
+    padding: 0.48rem 0.7rem;
+    border: 1px solid var(--strategy-line);
+    border-radius: 999px;
+    background: var(--strategy-panel-2);
+    color: var(--strategy-soft);
+    font: inherit;
+    font-size: 0.88rem;
+    font-weight: var(--font-weight-semibold);
+    line-height: 1.1;
+    text-decoration: none;
+    cursor: pointer;
+}
+.strategy-quick-starts button:hover,
+.strategy-quick-starts a:hover {
+    border-color: rgba(84, 198, 165, 0.45);
+    color: var(--strategy-text);
+}
+.strategy-composer {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 0.6rem;
+    align-items: center;
+    padding: 0.6rem;
+    border: 1px solid var(--strategy-line-strong);
+    border-radius: 14px;
+    background: #24252b;
+    box-shadow: 0 -14px 40px rgba(0, 0, 0, 0.18);
+}
+.strategy-compose-tools {
+    display: flex;
+    gap: 0.35rem;
+}
+.strategy-compose-tools button,
+.strategy-send-button {
+    display: grid;
+    place-items: center;
+    min-width: 2.45rem;
+    min-height: 2.45rem;
+    padding: 0 0.7rem;
+    border: 0;
+    border-radius: 10px;
+    background: #30323a;
+    color: var(--strategy-text);
+    font: inherit;
+    font-size: 0.82rem;
+    font-weight: var(--font-weight-bold);
+    cursor: pointer;
+}
+.strategy-compose-box {
+    min-height: 2.7rem;
+    padding: 0.76rem 0.3rem;
+    color: var(--strategy-muted);
+    line-height: 1.35;
+}
+.strategy-send-button {
+    background: var(--strategy-text);
+    color: #111217;
+}
+.strategy-context-rail {
+    background: #15161b;
+}
+.strategy-progress-card b {
+    display: block;
+    height: 0.55rem;
+    overflow: hidden;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+}
+.strategy-progress-card i {
+    display: block;
+    width: 6%;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--strategy-green), var(--strategy-amber), var(--strategy-coral));
+    transition: width 280ms ease;
+}
+.strategy-money-card .strategy-mini-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.strategy-mini-grid p {
+    margin: 0;
+    padding: 0.58rem;
+    border: 1px solid var(--strategy-line);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.04);
+}
+.strategy-belongings-card ul,
+.strategy-decision-deck ul {
+    display: grid;
+    gap: 0.45rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.strategy-belongings-card li,
+.strategy-decision-deck li {
+    margin: 0;
+    padding: 0.58rem 0.62rem;
+    border: 1px solid var(--strategy-line);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.045);
+    color: var(--strategy-soft);
+    font-size: 0.86rem;
+    line-height: 1.35;
+}
+.strategy-handoff-card button,
+.strategy-artifact-card a {
+    min-height: 2.45rem;
+    padding: 0.65rem 0.75rem;
+    border: 1px solid rgba(84, 198, 165, 0.45);
+    border-radius: 8px;
+    background: rgba(84, 198, 165, 0.14);
+    color: var(--strategy-text);
+    font: inherit;
+    font-weight: var(--font-weight-bold);
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+.strategy-artifact-card {
+    opacity: 0.66;
+}
+.strategy-artifact-card.is-ready {
+    border-color: rgba(84, 198, 165, 0.6);
+    background: rgba(84, 198, 165, 0.12);
+    opacity: 1;
+}
+.strategy-decision-deck {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.5rem;
+}
+.strategy-report-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.45rem;
+}
+.strategy-decision-deck details {
+    min-width: 0;
+    max-height: 8.5rem;
+    overflow: auto;
+    padding: 0.55rem 0.65rem;
+    border: 1px solid var(--strategy-line);
+    border-radius: 8px;
+    background: rgba(23, 24, 29, 0.9);
+}
+.strategy-decision-deck summary {
+    color: var(--strategy-green);
+    font-size: 0.78rem;
+    font-weight: var(--font-weight-bold);
+    cursor: pointer;
+}
+@media (max-width: 1280px) {
+    .strategy-layout {
+        grid-template-columns: minmax(0, 1fr) minmax(18rem, 0.28fr);
+    }
+    .strategy-sidebar {
+        display: none;
+    }
+    .strategy-mobile-areas {
+        display: flex;
+        gap: 0.4rem;
+        overflow-x: auto;
+        padding: 0.1rem 0 0.2rem;
+    }
+    .strategy-mobile-areas button {
+        flex: 0 0 auto;
+        min-height: 2.15rem;
+        padding: 0.45rem 0.68rem;
+        border: 1px solid var(--strategy-line);
+        border-radius: 999px;
+        background: var(--strategy-panel-2);
+        color: var(--strategy-soft);
+        font: inherit;
+        font-size: 0.84rem;
+        font-weight: var(--font-weight-semibold);
+    }
+    .strategy-mobile-areas button.is-active {
+        border-color: rgba(84, 198, 165, 0.5);
+        background: rgba(84, 198, 165, 0.14);
+        color: var(--strategy-text);
+    }
+    .strategy-status-strip,
+    .strategy-decision-deck {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+@media (max-width: 860px) {
+    .strategy-app-section {
+        height: auto;
+        min-height: 100dvh;
+        overflow: visible;
+    }
+    .strategy-shell {
+        display: grid;
+        grid-template-rows: auto auto auto auto auto;
+        height: auto;
+        min-height: 0;
+        padding: 0.5rem;
+    }
+    .strategy-app-bar,
+    .strategy-chat-header,
+    .strategy-layout,
+    .strategy-status-strip,
+    .strategy-decision-deck {
+        grid-template-columns: 1fr;
+    }
+    .strategy-app-bar,
+    .strategy-status-strip,
+    .strategy-layout {
+        margin-bottom: 0.6rem;
+    }
+    .strategy-status-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.45rem;
+    }
+    .strategy-status-strip article {
+        padding: 0.62rem;
+    }
+    .strategy-status-strip strong {
+        font-size: 1.05rem;
+    }
+    .strategy-app-nav {
+        justify-content: start;
+    }
+    .strategy-app-actions {
+        justify-content: stretch;
+    }
+    .strategy-app-actions button {
+        flex: 1 1 auto;
+    }
+    .strategy-chat-main {
+        min-height: 0;
+        overflow: visible;
+    }
+    .strategy-chat-header h1 {
+        font-size: 1.35rem;
+    }
+    .strategy-chat-header p {
+        font-size: 0.92rem;
+    }
+    .strategy-chat-header,
+    .strategy-quick-starts {
+        gap: 0.5rem;
+    }
+    .strategy-step-card {
+        justify-items: start;
+        padding: 0.52rem 0.62rem;
+    }
+    .page-home .strategy-messages {
+        overflow: visible;
+    }
+    .page-home .strategy-message,
+    .page-home .strategy-message.is-user {
+        grid-template-columns: 1.75rem minmax(0, 1fr);
+        max-width: 100%;
+    }
+    .page-home .strategy-message.is-user .strategy-avatar {
+        order: 0;
+    }
+    .strategy-inline-grid,
+    .strategy-upload-grid,
+    .strategy-route-grid,
+    .strategy-option-grid,
+    .strategy-process-grid,
+    .strategy-report-preview,
+    .strategy-money-card .strategy-mini-grid {
+        grid-template-columns: 1fr;
+    }
+    .page-home .strategy-item-row {
+        grid-template-columns: 1fr;
+    }
+    .strategy-composer {
+        grid-template-columns: 1fr auto;
+    }
+    .strategy-compose-tools {
+        grid-column: 1 / -1;
+    }
+    .strategy-context-rail {
+        display: none;
+    }
+    .strategy-decision-deck {
+        grid-template-columns: 1fr;
+        overflow: auto;
+    }
+    .strategy-decision-deck details:not([open]) {
+        max-height: 2.4rem;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .page-home .strategy-message.is-new {
+        animation: none;
+    }
+    .strategy-progress-card i {
+        transition: none;
+    }
+}

@@ -1,0 +1,200 @@
+.mini-brief-shell {
+    --brief-bg: #0d0f12;
+    --brief-panel: #13161b;
+    --brief-panel-2: #1a1e25;
+    --brief-line: rgba(255, 255, 255, 0.085);
+    --brief-line-strong: rgba(255, 255, 255, 0.16);
+    --brief-text: #f6f2eb;
+    --brief-soft: #d8d1c5;
+    --brief-muted: #beb6aa;
+    --brief-green: #66d6bb;
+    --brief-ink: #10151b;
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 82% 10%, rgba(102, 214, 187, 0.11), transparent 25rem),
+        linear-gradient(180deg, #101318 0%, #0d0f12 100%);
+    color: var(--brief-text);
+}
+
+.mini-brief-shell *,
+.mini-brief-shell *::before,
+.mini-brief-shell *::after {
+    box-sizing: border-box;
+}
+
+.mini-brief-top {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: grid;
+    grid-template-columns: minmax(12rem, 1fr) auto;
+    gap: 1rem;
+    align-items: center;
+    min-height: 4.4rem;
+    padding: 0.8rem clamp(1rem, 3vw, 2rem);
+    border-bottom: 1px solid var(--brief-line);
+    background: rgba(13, 15, 18, 0.92);
+    backdrop-filter: blur(18px);
+}
+
+.mini-brief-main {
+    width: min(72rem, calc(100vw - 2rem));
+    margin: 0 auto;
+    padding: clamp(1.2rem, 4vw, 3.2rem) 0 4rem;
+}
+
+.mini-brief-hero {
+    display: grid;
+    gap: 0.7rem;
+    max-width: 56rem;
+    margin-bottom: 1rem;
+}
+
+.mini-brief-hero h1 {
+    max-width: 18ch;
+    margin: 0;
+    color: var(--brief-text);
+    font-size: clamp(2.2rem, 6vw, 4.7rem);
+    font-weight: var(--font-weight-extrabold);
+    line-height: 0.98;
+    letter-spacing: 0;
+}
+
+.mini-brief-hero p {
+    max-width: 64ch;
+    margin: 0;
+    color: var(--brief-soft);
+    font-size: clamp(1.02rem, 1.5vw, 1.2rem);
+    line-height: 1.55;
+}
+
+.mini-brief-content {
+    display: grid;
+    gap: 0.85rem;
+    container-type: inline-size;
+}
+
+.mini-brief-content h2 {
+    max-width: 24ch;
+    margin: 1.2rem 0 0.2rem;
+    color: var(--brief-text);
+    font-size: clamp(1.55rem, 3vw, 2.5rem);
+    line-height: 1.08;
+    letter-spacing: 0;
+}
+
+.mini-brief-content p,
+.mini-brief-content li {
+    color: var(--brief-soft);
+    font-size: 1rem;
+    line-height: 1.58;
+}
+
+.mini-brief-content a {
+    color: var(--brief-text);
+    font-weight: var(--font-weight-bold);
+    text-decoration: underline;
+    text-underline-offset: 0.22em;
+}
+
+.mini-brief-grid,
+.mini-brief-funding,
+.mini-brief-next {
+    display: grid;
+    gap: 0.72rem;
+}
+
+.mini-brief-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.mini-brief-funding {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.mini-brief-next {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.mini-card,
+.mini-brief-funding article,
+.mini-brief-next article,
+.mini-callout {
+    min-width: 0;
+    padding: 1rem;
+    border: 1px solid var(--brief-line);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.035);
+}
+
+.mini-card.is-recommended,
+.mini-callout {
+    border-color: rgba(102, 214, 187, 0.32);
+    background: rgba(102, 214, 187, 0.07);
+}
+
+.mini-card span,
+.mini-brief-funding span,
+.mini-brief-next span,
+.mini-callout span {
+    color: var(--brief-green);
+    font-size: 0.75rem;
+    font-weight: var(--font-weight-bold);
+    text-transform: uppercase;
+}
+
+.mini-card strong,
+.mini-brief-funding strong,
+.mini-brief-next strong,
+.mini-callout strong {
+    display: block;
+    margin: 0.22rem 0;
+    color: var(--brief-text);
+    line-height: 1.18;
+}
+
+.mini-card p,
+.mini-brief-funding p,
+.mini-brief-next p,
+.mini-callout p {
+    margin: 0;
+}
+
+.mini-brief-content details {
+    border: 1px solid var(--brief-line);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.026);
+}
+
+.mini-brief-content summary {
+    padding: 0.85rem 1rem;
+    color: var(--brief-text);
+    font-weight: var(--font-weight-bold);
+    cursor: pointer;
+}
+
+.mini-brief-content details > *:not(summary) {
+    margin: 0;
+    padding: 0 1rem 1rem;
+}
+
+@container (max-width: 42rem) {
+    .mini-brief-grid,
+    .mini-brief-funding,
+    .mini-brief-next {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 56rem) {
+    .mini-brief-top {
+        position: static;
+        grid-template-columns: 1fr;
+    }
+
+    .mini-brief-top .brief-app-actions {
+        display: grid;
+        grid-template-columns: 1fr;
+    }
+}
+

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% from "macros/ui.html" import public_hero %}
+
+{% block content %}
+{{ public_hero(page, stats=page.stats) }}
+<div class="contact-page-copy">
+    <div class="container">
+        <div class="content-page public-content">
+            {{ content | safe }}
+        </div>
+    </div>
+</div>
+{% include "sections/contact-form.html" %}
+{% endblock %}

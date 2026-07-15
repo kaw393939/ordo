@@ -1,0 +1,53 @@
+{% from "macros/ui.html" import section_header, contact_cta, icon %}
+
+<section class="services services-simple" id="services">
+    <div class="container">
+        {{ section_header('Three Ways We Make This Lighter', 'Most families need a clear first move before they need a full service menu.') }}
+
+        <div class="service-path-grid" aria-label="Legacy Defenders simplified service path">
+            <article class="service-path-card">
+                <span>{{ icon("fa-shield-heart") }}</span>
+                <p class="ld-kicker">First</p>
+                <h3>Stabilize the home</h3>
+                <p>We identify urgent concerns early: bills, access, utilities, insurance, vacancy, damage, and who needs to be called.</p>
+                <ul>
+                    <li>Free first strategy and local visit when useful</li>
+                    <li>Simple cost and risk picture</li>
+                    <li>Clear next-step plan</li>
+                </ul>
+            </article>
+
+            <article class="service-path-card">
+                <span>{{ icon("fa-boxes-stacked") }}</span>
+                <p class="ld-kicker">Then</p>
+                <h3>Sort belongings with care</h3>
+                <p>Protect memories, documents, and useful items while choosing a clear route for everything else.</p>
+                <ul>
+                    <li>Photos, notes, QR tags when useful</li>
+                    <li>Storage, shipping, donation, and disposal routing</li>
+                    <li>Clear item handling fees</li>
+                </ul>
+            </article>
+
+            <article class="service-path-card">
+                <span>{{ icon("fa-house-chimney") }}</span>
+                <p class="ld-kicker">When ready</p>
+                <h3>Prepare the next move</h3>
+                <p>Once the house is clearer, coordinate the approved work that prepares the next choice.</p>
+                <ul>
+                    <li>Trusted local provider coordination</li>
+                    <li>Cleaning, repairs, maintenance, and records</li>
+                    <li>Records for executor and professional review</li>
+                </ul>
+            </article>
+        </div>
+
+        <div class="service-path-note">
+            <p class="ld-kicker">Important boundary</p>
+            <p>We do not replace your attorney, CPA, lender, realtor, appraiser, insurance professional, or licensed trades. We organize the house-side work so everyone has clearer information.</p>
+            <div class="page-action-buttons">
+                {{ contact_cta("Legacy Defenders Services") }}
+            </div>
+        </div>
+    </div>
+</section>

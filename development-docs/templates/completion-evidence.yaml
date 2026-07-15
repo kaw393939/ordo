@@ -1,0 +1,33 @@
+schema_version: 1
+feature_id: replace-me
+milestone_id: replace-me
+status: awaiting_human_review
+
+revisions:
+  base: null
+  completed: null
+
+delivered_outcomes: []
+changed_paths: []
+durable_decisions: []
+generated_catalogs: []
+
+verification:
+  commands: []
+  acceptance_results: []
+  eval_results: []
+  accessibility_results: []
+  security_results: []
+  recovery_results: []
+
+review:
+  artifact: null
+  scenario_version: null
+  fixture_version: null
+  reviewer: null
+  reviewed_on: null
+  decision: pending
+  comments: null
+
+known_limitations: []
+deferred_work: []

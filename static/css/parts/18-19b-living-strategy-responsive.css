@@ -1,0 +1,88 @@
+﻿@media (max-width: 1120px) {
+    .living-service-grid,
+    .living-detail-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .living-path-list article,
+    .living-option-focus {
+        grid-template-columns: 1fr;
+        align-items: start;
+    }
+}
+
+@media (max-width: 920px) {
+    .living-topbar {
+        position: static;
+        grid-template-columns: 1fr;
+    }
+
+    .living-status,
+    .living-actions {
+        justify-content: start;
+    }
+
+    .living-hero,
+    .living-money-layout,
+    .living-handoff {
+        grid-template-columns: 1fr;
+        min-height: auto;
+    }
+
+    .living-metrics,
+    .living-intake-grid,
+    .living-sequence,
+    .living-photo-grid,
+    .living-record-list,
+    .living-source-grid,
+    .living-delay-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 560px) {
+    .living-main {
+        width: min(100% - 1rem, 44rem);
+        padding-top: 1rem;
+    }
+
+    .living-hero h1 {
+        font-size: clamp(2.35rem, 13vw, 3.35rem);
+        line-height: 0.98;
+    }
+
+    .living-metrics,
+    .living-intake-grid,
+    .living-sequence,
+    .living-photo-grid,
+    .living-record-list,
+    .living-source-grid,
+    .living-delay-strip,
+    .living-path-list dl,
+    .living-option-focus dl,
+    .living-service-grid,
+    .living-detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .living-panel {
+        padding: 0.9rem;
+    }
+
+    .living-waterfall div {
+        grid-template-columns: 1fr;
+        gap: 0.35rem;
+    }
+
+    .living-waterfall strong {
+        text-align: left;
+    }
+}
+
+@media print {
+    .living-topbar,
+    .living-main,
+    .strategy-companion {
+        display: none !important;
+    }
+}

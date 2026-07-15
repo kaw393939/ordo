@@ -1,0 +1,13 @@
+{
+  "name": "elixir-streaming-chat-e2e",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "npm run test:js && npm run test:e2e",
+    "test:js": "node --check priv/static/app.js",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.55.0"
+  }
+}

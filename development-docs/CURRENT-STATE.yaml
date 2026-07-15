@@ -1,0 +1,42 @@
+schema_version: 1
+updated_on: 2026-07-15
+
+project:
+  name: Agentic Business Appliance
+  repository: https://github.com/kaw393939/ordo
+  pages: https://kaw393939.github.io/ordo/
+  canonical_knowledge_base: agentic-appliance/
+  development_control_plane: development-docs/
+  generated_site_output: docs/
+  historical_archive: archive/
+
+current_milestone:
+  id: development-readiness
+  title: Prepare the repository for nearly autonomous development
+  status: awaiting_human_review
+  outcome: >-
+    Keith and a future coding agent can understand the product, architecture,
+    roadmap, development process, archive boundary, and human review model
+    without relying on conversation history.
+  detailed_tracker: agentic-appliance/project-control/phase-tracker.md
+  review_artifact: development-docs/reviews/2026-07-15-development-readiness.md
+
+runtime:
+  status: not_started
+  intended_stack: Elixir, Phoenix, LiveView, SQLite WAL
+  next_phase: Phase 3 - Elixir Runtime Skeleton
+  prototypes_are_authoritative: false
+
+next_decision:
+  id: runtime-home-and-name
+  question: Choose the canonical location and application name for the Elixir runtime.
+  required_before: Milestone 1 - Appliance Boots Reliably
+
+autonomy:
+  may_continue_within_approved_milestone: true
+  must_stop_at_human_product_review: true
+  source_template: development-docs/templates/feature-request.yaml
+
+known_constraints:
+  - The docs/ directory is generated site output and must not become source documentation.
+  - Runtime specifications and the Consulting Starter Pack are ready for review but not implemented.

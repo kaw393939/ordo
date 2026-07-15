@@ -1,0 +1,16 @@
+# Agentic Business Appliance Lab
+
+User-agent: *
+Allow: /
+
+Disallow: /admin/
+Disallow: /private/
+Disallow: /internal/
+Disallow: /internal-info.html
+Disallow: /founder-plan.html
+Disallow: /founder-*.html
+Disallow: /ux-*.html
+Disallow: /*.json$
+Disallow: /*.log$
+
+Sitemap: https://legsontheground.com/sitemap.xml

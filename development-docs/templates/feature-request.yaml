@@ -1,0 +1,32 @@
+schema_version: 1
+feature_id: replace-me
+title: Replace with an outcome
+requested_by: human
+status: proposed
+
+outcome: >-
+  Describe what a customer, owner, operator, or developer will be able to do.
+
+why_it_matters: >-
+  Describe the customer and business value.
+
+users: []
+in_scope: []
+out_of_scope: []
+
+constraints:
+  architecture: []
+  security_privacy: []
+  accessibility: []
+  compatibility: []
+  resource_budget: []
+
+acceptance_expectations: []
+human_review_scenario: null
+dependencies: []
+open_decisions: []
+
+approval:
+  approved_for_spec: false
+  approved_by: null
+  approved_on: null

@@ -1,0 +1,229 @@
+home_scouting_services:
+  - id: estate-workspace
+    title: "Preliminary Estate Strategy"
+    price: "Free"
+    icon: "fa-table-columns"
+    popular: true
+    psychological_appeal: "Get The Whole Situation Onto One Screen"
+    description: "A low-friction online starting point for executors, heirs, and planning parents who need a preliminary strategy, checklists, photos, documents, costs, deadlines, and next-step education before paying for human help."
+    journey_phase: home_scouting
+    what_you_get: "A mobile-friendly first strategy for the house, belongings, documents, deadlines, tasks, costs, and the first Estate Math scenario. The Estate Workspace becomes the ongoing account after the preliminary strategy."
+    features:
+      - "Guided intake and chat"
+      - "House Vision screen for current photos, intended look, progress, and service categories"
+      - "Free preliminary strategy with bonus credits possible after a short call"
+      - "First 48 hours and first 30 days task lists"
+      - "Document vault prompts for bills, notices, deeds, mortgage, insurance, photos, and receipts"
+      - "Basic Estate Math inputs for sell-fast, cleanout, rent-ready, market-ready, restomod, or hold paths"
+      - "Deadline reminders for inheritance tax timing, bills, insurance, utilities, lawn/code, and provider tasks"
+      - "Escalation paths for paid review, home visit, provider coordination, records package, or professional help"
+
+  - id: house-vision
+    title: "House Vision & Restomod Planning"
+    price: "Credits + paid review when useful"
+    icon: "fa-wand-magic-sparkles"
+    popular: true
+    psychological_appeal: "See What The House Could Become"
+    description: "A hopeful but practical planning workflow that uses house photos, preview concepts, Estate Math, and provider categories to compare sale-ready, rent-ready, move-in, retirement, and restomod paths."
+    journey_phase: home_scouting
+    what_you_get: "Current-state photos, intended-result concepts, progress views, rough service categories, and questions for contractor or realtor review."
+    features:
+      - "Current house, intended look, and progress photo views"
+      - "Concept previews for kitchens, baths, lighting, paint, floors, tile, layout, and finishes"
+      - "Preserve-quality-materials notes for wood floors, trim, doors, masonry, and old-house character"
+      - "Market-rate estimate research as planning data, not quotes or appraisals"
+      - "Licensed trade flags for electrical, plumbing, HVAC, structural, and permit-sensitive work"
+      - "Compare best-sale-condition, rent-ready, restomod, hold, or family-use outcomes"
+
+  - id: care-plan
+    title: "Estate Math Home Visit"
+    price: "Paid visit, credit terms confirmed before scheduling"
+    icon: "fa-calculator"
+    popular: true
+    psychological_appeal: "Understand The Costs Before Spending Big"
+    description: "A low-friction first paid human step for overwhelmed executors and heirs who need someone local to see the home and explain the practical next move."
+    journey_phase: home_scouting
+    what_you_get: "An Estate Math Snapshot for urgent property needs, belongings, repairs, storage, provider coordination, funding questions, and next decisions."
+    features:
+      - "Workspace review before or after the visit"
+      - "Talk to us when a person should help"
+      - "Home and belongings walkthrough"
+      - "Urgency review: mortgage, taxes, utilities, insurance, lawn, access, smoke, safety"
+      - "Initial cost categories, belongings bottleneck, and likely provider needs"
+      - "Priority list for the first 7, 30, and 90 days"
+      - "Appraisal, title/deed, insurance, and professional-record questions identified"
+      - "Possible asset-offset paths identified when authority is clear"
+      - "Visit credit terms confirmed before scheduling"
+
+  - id: property-stabilization
+    title: "Property Maintenance & Stabilization"
+    price: "Project based"
+    icon: "fa-shield-heart"
+    popular: false
+    psychological_appeal: "Stop Small Problems From Growing"
+    description: "Immediate coordination for vacant or at-risk inherited homes that still need maintenance while decisions are pending."
+    journey_phase: home_scouting
+    what_you_get: "A safer, more stable property and clearer record of what is happening while estate decisions are being made."
+    features:
+      - "Lock, access, and key coordination"
+      - "Lawn/code issue coordination"
+      - "Utility status, basic condition, and carrying-cost notes"
+      - "Mortgage, tax, insurance, and bill-pressure questions identified"
+      - "Photo reports for executor records"
+      - "Urgent repair and vacant-home maintenance triage"
+
+  - id: financing-readiness
+    title: "Funding, Carrying-Cost & Value Readiness"
+    price: "Included in visit/scope or custom"
+    icon: "fa-file-invoice-dollar"
+    popular: false
+    psychological_appeal: "Look For Ways The Estate Can Fund The Work"
+    description: "A practical review of whether estate equity, saleable items, vehicles, equipment, estate funds, appraised value, or future sale proceeds may support urgent bills, maintenance, cleanout, storage, repairs, or market-ready preparation."
+    journey_phase: home_scouting
+    what_you_get: "A documented scope that can be reviewed by the executor, attorney, lender, CPA, realtor, or appraiser."
+    features:
+      - "Rough project budget"
+      - "Mortgage, utility, tax, insurance, and maintenance pressure timeline"
+      - "Equity and lien questions identified"
+      - "Saleable-asset questions identified, including vehicles or belongings"
+      - "Sell-fast, clear-and-list, rent-ready, market-ready, restomod, or hold scenarios"
+      - "Sale, refinance, estate funds, or third-party financing options framed for professional review"
+
+settling_up_services:
+  - id: qr-inventory
+    title: "Inventory, Memories & Family Decisions"
+    price: "$750-$1,750 setup + labor"
+    icon: "fa-qrcode"
+    popular: true
+    psychological_appeal: "Decide Once, Track Everything"
+    description: "A care-led process for belongings that carry memories, market value, family meaning, and storage decisions."
+    journey_phase: settling_up
+    what_you_get: "Photos, QR tags, item status, and a route for each important item."
+    features:
+      - "Keep, sell, donate, discard, store, deliver, return, or research/appraise"
+      - "Color-coded QR tags tied to photos, item notes, and location"
+      - "Executor-controlled estate storage separated from Legacy central processing storage"
+      - "Item identification and sold-comps research using credits after the free preliminary strategy when useful"
+      - "Photo record of handled items"
+      - "Heir distribution notes"
+      - "Executor control with heir-visible item assignments"
+      - "Executor-visible inventory and status records"
+      - "Sentimental items protected from rushed decisions"
+      - "Research, sold-comps, and executor-ready item records when useful"
+      - "Customer-visible statuses for photographed, stored, listed, sold, shipped, donated, returned, or needs-decision items"
+
+  - id: storage-routing
+    title: "Heir Distribution, Storage, Shipping & Donation"
+    price: "Handling + pass-through costs"
+    icon: "fa-boxes-stacked"
+    popular: false
+    psychological_appeal: "Clear The House Without Losing Control"
+    description: "Move items to the right heir, storage unit, sale workflow, donation route, disposal route, or return-to-house location so the home can be cleaned, repaired, photographed, sold, rented, or used."
+    journey_phase: settling_up
+    what_you_get: "A tracked flow for client storage, sale storage, shipping, donation, disposal, and heir pickup or delivery."
+    features:
+      - "Client-controlled storage for kept items"
+      - "Legacy central processing storage for approved clean, pack, ship, sale-support, restoration, or distribution work"
+      - "Optional sorting help at storage when memory decisions need more time"
+      - "Heir screens for approved items, pickup, shipping, handling, and delivery status"
+      - "Central sale storage for approved sale items"
+      - "Return-to-house routing when items should come back after repairs"
+      - "Donation and disposal coordination"
+      - "Pickup, delivery, and shipping coordination for heirs"
+      - "Asset-sale routing designed to help offset approved estate costs where appropriate"
+      - "30/60/90-day review rules and monthly storage accountability"
+
+  - id: item-processing
+    title: "Item Prep, Research & Sale Support"
+    price: "Small/medium/large item pricing"
+    icon: "fa-camera"
+    popular: false
+    psychological_appeal: "Recover Value Without A Bargain-Hunter Estate Sale"
+    description: "Cleaning, photos, research, listing support, packing, shipping coordination, and sale records for approved items."
+    journey_phase: settling_up
+    what_you_get: "A documented process for saleable items outside the family home."
+    features:
+      - "Central sale storage intake"
+      - "Cleaning and photo preparation"
+      - "Marketplace/listing support"
+      - "Estate keeps proceeds after approved fees and pass-through costs, with scheduled settlement overages when applicable"
+      - "Sold-comps, sale timing, and pricing guidance from real sales data where available"
+      - "Small, medium, large, and specialty item handling options"
+      - "Expert review, restoration coordination, and optional additional insurance where appropriate"
+      - "Vehicle advertising and buyer-meeting coordination when authorized; estate remains seller"
+      - "Packing, shipping, or delivery coordination"
+      - "Planning estimates, not appraisals or sale guarantees"
+      - "Flat handling model by default; no percentage of item sales unless a separate written scope says otherwise"
+      - "Sale, donation, return, and executor records"
+
+  - id: provider-coordination
+    title: "Provider Coordination"
+    price: "Project based management fee or approved margin"
+    icon: "fa-handshake"
+    popular: false
+    psychological_appeal: "Do Not Build A Provider Network While Grieving"
+    description: "Centralized coordination for the local services the executor would otherwise have to find, compare, schedule, and monitor alone."
+    journey_phase: settling_up
+    what_you_get: "Clear scopes, scheduling support, provider communication, photo updates, invoices, and preferred pricing where available."
+    features:
+      - "Moving, cleaning, storage, disposal, donation, lawn, maintenance, and repair coordination"
+      - "Provider scopes compared before work begins"
+      - "Preferred or volume-informed pricing used where available"
+      - "Provider portal workflow for scope, schedule, access, photos, invoice, and completion status"
+      - "Progress photos and service records"
+      - "Invoices and receipts organized for the executor"
+      - "Licensed trades routed to qualified providers when needed"
+
+support_services:
+  - id: market-ready-prep
+    title: "Market-Ready Home Prep"
+    price: "Typical projects: $20K-$28K"
+    icon: "fa-paint-roller"
+    popular: true
+    psychological_appeal: "Turn Chaos Into A Sellable Home"
+    description: "Cleanout, cleaning, paint, minor fixes, and practical prep after belongings are cleared."
+    journey_phase: support
+    what_you_get: "A clearer, cleaner, more marketable or livable home."
+    features:
+      - "Deep cleaning and reset"
+      - "Painting and minor drywall/trim fixes"
+      - "Basic handyman work where licensing is not required"
+      - "Flooring refresh coordination"
+      - "Licensed plumber/electrician coordination when needed"
+      - "Before/after documentation"
+    disclaimer: "Pricing examples are not guarantees. Every home, estate, and scope is different."
+
+  - id: serious-recovery
+    title: "Serious Recovery / Restomod"
+    price: "Custom: $35K-$100K+"
+    icon: "fa-hammer"
+    popular: false
+    psychological_appeal: "Modernize Without Overbuilding"
+    description: "For smoke damage, hoarding, deferred maintenance, dated kitchens/baths, old systems, or heavier repair needs."
+    journey_phase: support
+    what_you_get: "A value-conscious modernization plan based on what helps the home sell, rent, or work for the family."
+    features:
+      - "Smoke reset and heavy cleaning coordination"
+      - "Kitchen, bath, tile, lighting, paint, drywall, and finish planning"
+      - "Restore wood floors, trim, doors, and character where practical"
+      - "Electrical, plumbing, HVAC, structural, and permit-sensitive work routed to licensed contractors"
+      - "Practical upgrades buyers, renters, or future family use may expect"
+      - "Preview concepts before the estate approves major work"
+      - "Now / intended / progress photos, budget discipline, receipts, and scope records"
+
+  - id: pre-need
+    title: "Prearranged Legacy Readiness Plan"
+    price: "Planning fee + future discount"
+    icon: "fa-folder-tree"
+    popular: false
+    psychological_appeal: "Make Help Automatic For Your Heirs"
+    description: "For living parents and families who want the home, belongings, documents, funding options, and wishes understood before a death or crisis."
+    journey_phase: support
+    what_you_get: "A documented activation plan and care team that already understands the house when the family needs support."
+    features:
+      - "Home and belongings walkthrough"
+      - "Important document/location checklist"
+      - "Sentimental item instructions"
+      - "Activation contacts and family communication notes"
+      - "Estimated service phases, likely funding paths, and preferred providers"
+      - "Family meeting support and priority activation options"

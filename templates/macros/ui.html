@@ -1,0 +1,106 @@
+{#
+  Shared UI macros for templates.
+  Keep output HTML identical to inlined markup.
+#}
+
+{% macro section_header(title, subtitle) -%}
+<div class="section-header">
+    <h2 class="section-title">{{ title }}</h2>
+    <p class="section-subtitle">{{ subtitle }}</p>
+</div>
+{%- endmacro %}
+
+{% macro icon(name, classes="fas", label=None) -%}
+<i class="{{ classes }} {{ name }}"{% if label %} aria-label="{{ label }}"{% else %} aria-hidden="true"{% endif %}></i>
+{%- endmacro %}
+
+{% macro hero_media(hero, figure_class) -%}
+{% if hero and hero.image %}
+<figure class="{{ figure_class }}">
+    <img src="{{ hero.image }}" alt="{{ hero.alt }}" loading="eager" decoding="async">
+    {% if hero.caption %}
+    <figcaption>{{ hero.caption }}</figcaption>
+    {% endif %}
+</figure>
+{% endif %}
+{%- endmacro %}
+
+{% macro public_hero(page, stats=None, content_class="public-content") -%}
+<section class="page-hero public-page-hero">
+    <div class="container">
+        <div class="public-hero-grid{% if not page.hero or not page.hero.image %} public-hero-grid-centered{% endif %}">
+            <div class="hero-content">
+                {% if page.eyebrow %}
+                <p class="hero-eyebrow">{{ page.eyebrow }}</p>
+                {% endif %}
+                <h1 class="hero-title">{{ page.title }}</h1>
+                <p class="hero-description">{{ page.description }}</p>
+                {{ action_buttons(page.hero_actions) }}
+                {% set hero_stats = stats if stats is not none else page.stats %}
+                {% if hero_stats %}
+                <div class="hero-stats">
+                    {% for stat in hero_stats %}
+                    <div class="stat">
+                        <span class="stat-number">{{ stat.number }}</span>
+                        <span class="stat-label">{{ stat.label }}</span>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+
+            {{- hero_media(page.hero, "public-hero-media") }}
+        </div>
+    </div>
+</section>
+{%- endmacro %}
+
+{% macro cta_content(title, body, href, button_text, button_class, data_cta=None, data_section=None, extra_attrs="") -%}
+<div class="cta-content">
+    <h3>{{ title }}</h3>
+    <p>{{ body }}</p>
+    <a href="{{ href }}" class="{{ button_class }}"{% if data_cta %} data-cta="{{ data_cta }}"{% endif %}{% if data_section %} data-section="{{ data_section }}"{% endif %}{% if extra_attrs %} {{ extra_attrs | safe }}{% endif %}>
+       {{ button_text }}
+    </a>
+</div>
+{%- endmacro %}
+
+{% macro cta_link(href, classes, text, icon_name=None, icon_classes="fas", data_cta=None, data_section=None, data_service=None, data_phase=None, data_package=None, data_psychology=None, extra_attrs="") -%}
+<a href="{{ href }}" class="{{ classes }}"{% if data_cta %} data-cta="{{ data_cta }}"{% endif %}{% if data_section %} data-section="{{ data_section }}"{% endif %}{% if data_service %} data-service="{{ data_service }}"{% endif %}{% if data_phase %} data-phase="{{ data_phase }}"{% endif %}{% if data_package %} data-package="{{ data_package }}"{% endif %}{% if data_psychology %} data-psychology="{{ data_psychology }}"{% endif %}{% if extra_attrs %} {{ extra_attrs | safe }}{% endif %}>
+  {% if icon_name %}{{ icon(icon_name, icon_classes) }} {% endif %}{{ text }}
+</a>
+{%- endmacro %}
+
+{% macro contact_cta(interest, classes="btn btn-primary", text="Talk to us", icon=None, data_cta=None, data_section=None, data_service=None, data_phase=None, data_package=None, data_psychology=None, extra_attrs="") -%}
+{{ cta_link(
+    ('human-help.html?interest=' ~ (interest | urlencode) ~ '#contact'),
+    classes,
+    text,
+    icon_name=icon,
+    data_cta=data_cta,
+    data_section=data_section,
+    data_service=data_service,
+    data_phase=data_phase,
+    data_package=data_package,
+    data_psychology=data_psychology,
+    extra_attrs=extra_attrs
+) }}
+{%- endmacro %}
+
+{% macro action_buttons(actions, wrapper_class="hero-actions", data_section=None) -%}
+{% if actions %}
+<div class="{{ wrapper_class }}">
+    {% for action in actions %}
+    {{ cta_link(
+        action.url,
+        ('btn ' ~ (action.style | default('btn-primary'))),
+        action.text,
+        icon_name=action.icon | default(None),
+        data_cta=action.cta | default(None),
+        data_section=data_section,
+        extra_attrs=('data-destination="' ~ action.url ~ '"' if data_section else '')
+    ) }}
+    {% endfor %}
+</div>
+{% endif %}
+{%- endmacro %}
